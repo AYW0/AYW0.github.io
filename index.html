@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Alexander Wang</title>
   <meta name="description" content="Alexander Wang — PhD student in Human-Computer Interaction at Carnegie Mellon University, researching adaptive media and music.">
-  <link rel="stylesheet" href="/assets/css/home.css?v=21">
+  <link rel="stylesheet" href="/assets/css/home.css?v=25">
+<style>ol.areas{list-style:none;margin:0 0 1em;padding-left:0;}ol.areas li{margin:.45em 0}</style>
 </head>
 <body>
 
@@ -45,14 +46,17 @@
       </p>
       <p>
 Generative AI's growing ability to generate and transform multimedia content, even at runtime,
-opens up new possibilities for dynamic, interactive, and responsive forms of art and storytelling.
+opens up <strong>new possibilities for dynamic, interactive, and context-sensitive forms of art and storytelling.</strong>
+A key challenge in realizing this is ensuring that the work <strong>maintains the creator's voice and intent, even as it adapts to diverse runtime contexts</strong>.
 My research explores these possibilities across three complementary areas:
-<strong>advancing computational methods</strong> for media generation, transformation, and interaction;
-<strong>developing creator control mechanisms and authoring tools</strong> that enable creators to express
-their creative intent, shape how media responds and evolves, and maintain control over its behavior
-across diverse runtime contexts; and <strong>understanding audience experiences</strong> by studying how
-people experience and engage with these emerging forms of media, including their preferences,
-expectations, and concerns. My work in adaptive music has been published at premier HCI venues
+      </p>
+      <ol class="areas">
+        <li><strong>(1) Advancing computational methods</strong> that enable expressive and verifiable control over media generation and transformation.</li>
+        <li><strong>(2) Developing creator-facing tools</strong> and authoring mechanisms that move beyond producing a single static artifact to creating a space of possible experiences, enabling creators to remain in control of how their work adapts across runtime contexts.</li>
+        <li><strong>(3) Understanding audience experiences</strong> by studying how people experience and engage with these emerging forms of media, including their preferences, expectations, and concerns.</li>
+      </ol>
+      <p>
+My work in adaptive music has been published at premier HCI venues
 including ACM CHI and UIST, with a Best Paper Honorable Mention at CHI 2024.
 
       </p>
@@ -253,9 +257,10 @@ including ACM CHI and UIST, with a Best Paper Honorable Mention at CHI 2024.
       </article>
     </section>
 
-    <section class="home-section">
-      <h2>Games</h2>
-      <div class="home-gallery">
+    <div class="home-split">
+      <section class="home-section">
+        <h2>Games</h2>
+        <div class="home-gallery home-gallery-row">
         <figure class="home-game">
           <div class="vplayer" data-youtube="S6svORjH-wM">
             <video class="vplayer-poster" src="/clips/temporal.mp4" autoplay muted loop playsinline preload="metadata"></video>
@@ -270,12 +275,11 @@ including ACM CHI and UIST, with a Best Paper Honorable Mention at CHI 2024.
           </div>
           <figcaption class="home-game-title">Liminality</figcaption>
         </figure>
-      </div>
-    </section>
-
-    <section class="home-section">
-      <h2>Audiovisual Performances</h2>
-      <div class="home-gallery">
+        </div>
+      </section>
+      <section class="home-section">
+        <h2>Audiovisual Performances</h2>
+        <div class="home-gallery home-gallery-row">
         <figure class="home-game">
           <div class="vplayer" data-youtube="X8OLT4gt0vA">
             <video class="vplayer-poster" src="/clips/trauma.mp4" autoplay muted loop playsinline preload="metadata"></video>
@@ -290,8 +294,9 @@ including ACM CHI and UIST, with a Best Paper Honorable Mention at CHI 2024.
           </div>
           <figcaption class="home-game-title">Floating</figcaption>
         </figure>
-      </div>
-    </section>
+        </div>
+      </section>
+    </div>
 
     <footer class="home-footer">
       <span>© <span id="home-year"></span> Alexander Wang</span>

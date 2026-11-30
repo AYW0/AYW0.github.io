@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap");
 /* Shared styles for project / demo pages (e.g. /maringba/, /musicassistant/).
    Self-contained, matches the /home/ aesthetic. */
 
@@ -18,7 +19,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-weight: 300;
   font-size: 17px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -159,7 +161,7 @@ a:hover { border-bottom-color: var(--accent); }
   border-radius: 8px;
   padding: 1.1rem 1.2rem;
   overflow-x: auto;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: Roboto, sans-serif;
   font-size: 0.82rem;
   line-height: 1.6;
   color: #2b2d31;
@@ -445,7 +447,7 @@ table.mtx { border-collapse: collapse; width: 100%; min-width: 520px; }
 /* ---- "Try it": small live widgets on the project pages ---- */
 .try { border: 1px solid var(--rule); border-radius: 14px; background: #fff; padding: 1.1rem 1.2rem 0.9rem; box-shadow: 4px 4px 0 rgba(34,48,90,0.08); }
 .try-row { display: flex; align-items: baseline; gap: 0.8rem; margin-bottom: 0.7rem; }
-.try-lab { flex: 0 0 5.2rem; font: 600 0.72rem ui-monospace, Menlo, monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+.try-lab { flex: 0 0 5.2rem; font: 600 0.72rem Roboto, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
 .try-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .try-chips button { font: inherit; font-size: 0.86rem; color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 999px; padding: 0.25rem 0.8rem; cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s; }
 .try-chips button:hover { border-color: #22305a; transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--paper, #22305a); }
@@ -459,14 +461,14 @@ table.mtx { border-collapse: collapse; width: 100%; min-width: 520px; }
 .try-go { flex: none; font: 600 0.92rem inherit; font-family: inherit; color: #fff; background: var(--paper, #22305a); border: 0; border-radius: 999px; padding: 0.5rem 1.1rem; cursor: pointer; box-shadow: 3px 3px 0 #22305a; transition: transform .1s, box-shadow .1s; }
 .try-go:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #22305a; }
 .try-go:disabled { opacity: 0.4; cursor: default; }
-.try-status { margin: 0.6rem 0 0; font: 0.8rem ui-monospace, Menlo, monospace; color: var(--muted); min-height: 1.2em; }
+.try-status { margin: 0.6rem 0 0; font: 0.8rem Roboto, sans-serif; color: var(--muted); min-height: 1.2em; }
 @media (max-width: 620px) { .try-row { flex-direction: column; gap: 0.35rem; } .try-note { margin-left: 0; } }
 
 /* MultiVerse: the steering pipeline (controls + persona → LLM → lyrics), light version */
 .try-mv { display: flex; flex-direction: column; }
 .try-mv .mp-in { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .try-mv .mp-box { background: #fafbfc; border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; min-width: 0; }
-.try-mv .mp-h { display: flex; align-items: center; gap: 6px; font: 600 0.7rem ui-monospace, Menlo, monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
+.try-mv .mp-h { display: flex; align-items: center; gap: 6px; font: 600 0.7rem Roboto, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; }
 .try-mv .mp-hint { margin-left: auto; text-transform: none; letter-spacing: 0; color: #1d8a96; }
 .try-mv .mp-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
 .try-mv .mp-tabs button { flex: 1; font: 600 0.85rem inherit; font-family: inherit; color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 4px 0; cursor: pointer; }
@@ -528,10 +530,10 @@ table.mtx { border-collapse: collapse; width: 100%; min-width: 520px; }
 .lv-msg i { font-style: normal; }
 .lv-seg.now { transform: scale(1.08); }
 .lv-msg.now { transform: scale(1.14); }
-.lv-inst { display: block; font: 600 0.7rem ui-monospace, Menlo, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); margin-bottom: 0.3rem; }
+.lv-inst { display: block; font: 600 0.7rem Roboto, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); margin-bottom: 0.3rem; }
 .lv .try-ring { background: var(--paper, #e0479e); }
 .lv.singing .try-ring { box-shadow: 0 0 0 3px rgba(224,71,158,0.25); }
-.lv-time { flex: none; font: 0.8rem ui-monospace, Menlo, monospace; color: var(--muted); min-width: 2.6rem; text-align: right; }
+.lv-time { flex: none; font: 0.8rem Roboto, sans-serif; color: var(--muted); min-width: 2.6rem; text-align: right; }
 @media (max-width: 620px) { .lv-line { font-size: 1.15rem; } }
 
 /* teaser figure up front, kept short */
@@ -542,12 +544,12 @@ table.mtx { border-collapse: collapse; width: 100%; min-width: 520px; }
 
 /* the homepage's light story touch, carried onto the project pages */
 .proj-section h2 {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-weight: 600; letter-spacing: 0.14em; color: #22305a; opacity: 0.8;
+  font-family: Roboto, sans-serif; font-weight: 600; letter-spacing: 0.14em; color: #22305a; opacity: 0.8;
   border-bottom: 0; padding-bottom: 0.6rem;
   background: radial-gradient(circle, rgba(34,48,90,0.35) 0.9px, transparent 1.2px) left bottom / 6px 6px repeat-x;
 }
 .proj-title { color: #22305a; }
-.proj-venue { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 0.82rem; }
+.proj-venue { font-family: Roboto, sans-serif; font-size: 0.82rem; }
 .proj-btn { transition: transform .15s, box-shadow .15s, background .15s; border-color: #22305a; color: #22305a; }
 .proj-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--paper, #22305a); background: #fff; border-bottom-color: #22305a; }
 .proj-story { text-align: center; margin: -0.8rem 0 1.8rem; }
@@ -617,12 +619,12 @@ body { background-image: radial-gradient(circle, color-mix(in srgb, var(--paper)
 /* Musical Agents: edit mode (?edit) */
 .lv-mark { position: absolute; top: 2px; bottom: 2px; background: rgba(34,48,90,0.35); border-radius: 3px; }
 .lv-edit { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px dashed var(--rule); font-size: 0.85rem; }
-.lv-help { margin: 0 0 0.6rem; color: var(--muted); } .lv-help kbd { font: 0.75rem ui-monospace, Menlo, monospace; border: 1px solid var(--rule); border-radius: 4px; padding: 0 4px; }
+.lv-help { margin: 0 0 0.6rem; color: var(--muted); } .lv-help kbd { font: 0.75rem Roboto, sans-serif; border: 1px solid var(--rule); border-radius: 4px; padding: 0 4px; }
 .lv-row { display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.4rem; flex-wrap: wrap; }
-.lv-k { flex: 0 0 4.6rem; font: 600 0.72rem ui-monospace, Menlo, monospace; color: var(--paper); text-transform: uppercase; }
+.lv-k { flex: 0 0 4.6rem; font: 600 0.72rem Roboto, sans-serif; color: var(--paper); text-transform: uppercase; }
 .lv-row button { font: inherit; font-size: 0.78rem; background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 0.15rem 0.45rem; cursor: pointer; }
 .lv-row button:hover { border-color: #22305a; }
-.lv-row input[type=number] { width: 4.6rem; font: 0.8rem ui-monospace, Menlo, monospace; border: 1px solid var(--rule); border-radius: 6px; padding: 0.15rem 0.3rem; }
+.lv-row input[type=number] { width: 4.6rem; font: 0.8rem Roboto, sans-serif; border: 1px solid var(--rule); border-radius: 6px; padding: 0.15rem 0.3rem; }
 .lv-row input[type=text] { flex: 1 1 14rem; font: inherit; font-size: 0.85rem; border: 1px solid var(--rule); border-radius: 6px; padding: 0.2rem 0.45rem; }
 .lv-dl { background: #22305a !important; color: #fff; border-color: #22305a !important; }
 /* the message, word by word */
@@ -659,3 +661,5 @@ a.proj-story .ps-short { display: none; }
 /* the story invite sits centred on the home button's row */
 .proj-top { display: grid; grid-template-columns: 38px 1fr 38px; align-items: center; gap: 0.6rem; }
 .proj-top a.proj-story { justify-self: center; }
+
+strong, b { font-weight: 900; }
