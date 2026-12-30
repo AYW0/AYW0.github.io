@@ -1,0 +1,81 @@
+{
+ "focus": {
+  "math": [
+   "O1",
+   "F0",
+   "S1",
+   "O3",
+   "P4a",
+   "P4",
+   "P6",
+   "P6b",
+   "PS",
+   "I1",
+   "L4"
+  ],
+  "evaluation": [
+   "E1",
+   "E1b",
+   "E1c",
+   "M6a",
+   "M6b",
+   "N0",
+   "W1a",
+   "W1b",
+   "W1c",
+   "N2a",
+   "N2b",
+   "N2c",
+   "N3",
+   "E2",
+   "E3",
+   "M5a",
+   "M5b",
+   "M5c",
+   "M5d",
+   "M5e",
+   "M5f",
+   "M5g",
+   "E4"
+  ],
+  "demos": [
+   "L3",
+   "P5",
+   "P6",
+   "P6b",
+   "PS",
+   "P7",
+   "P8",
+   "V1",
+   "V2",
+   "U1",
+   "U2",
+   "U3",
+   "U4",
+   "U5",
+   "P9",
+   "P10",
+   "P10b",
+   "P11",
+   "P12",
+   "PL",
+   "PLb",
+   "PLc",
+   "PLd",
+   "P13",
+   "P14",
+   "PW"
+  ]
+ },
+ "names": {
+  "general": "General",
+  "math": "Implementation focus",
+  "evaluation": "Evaluation focus",
+  "demos": "Video example focus"
+ },
+ "topics": {
+  "math": "the formulation and implementation",
+  "evaluation": "the user study and the technical evaluation",
+  "demos": "the video examples"
+ }
+}

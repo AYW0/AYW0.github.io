@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MultiCut</title>
+  <meta name="description" content="MultiCut: Creating Video Variations at Scale through Policy-Based Authoring (CHI 2027).">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap">
+  <style>
+    /* cinematic product page: the wall of outputs runs behind the title, glass over black, one violet */
+    :root { color-scheme: dark; --bg: #050508; --ink: #f5f4fb; --muted: #9b9bb3; --violet: #a78bfa; --violet2: #7c5cf0; --violet3: #5b3fd0;
+      --glass: rgba(18,17,30,0.55); --glass2: rgba(28,26,44,0.7); --edge: rgba(167,139,250,0.22); --edge2: rgba(255,255,255,0.08);
+      --display: "Roboto", -apple-system, sans-serif; --body: "Roboto", -apple-system, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)); }
+    /* top bar, glass */
+    .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: 60px; display: flex; align-items: center; background: rgba(5,5,8,0.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--edge2); }
+    .bar .wrap { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .mark { font-family: var(--display); font-size: 21px; font-weight: 700; letter-spacing: -0.02em; } .mark i { font-style: normal; color: var(--violet); }
+    .bar nav { display: flex; gap: 24px; font-size: 14px; font-weight: 500; color: var(--muted); } .bar nav a:hover { color: var(--ink); }
+    /* the hero: the wall of outputs, dimmed and tinted, with the title over it */
+    .hero { position: relative; min-height: 86vh; display: flex; align-items: flex-end; overflow: hidden; }
+    .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; filter: saturate(0.85); }
+    .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(80% 70% at 30% 40%, rgba(124,92,240,0.28), transparent 70%); mix-blend-mode: screen; pointer-events: none; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(5,5,8,0.35) 0%, rgba(5,5,8,0.15) 40%, rgba(5,5,8,0.85) 80%, var(--bg) 100%); pointer-events: none; }
+    .hero .wrap { position: relative; z-index: 2; width: 100%; padding-bottom: 64px; padding-top: 140px; }
+    /* the title page is the explainer's title slide itself: the same 960 x 540 layout and styles, scaled to the screen over the wall */
+    .hero { min-height: 100vh; display: block; }
+    .hero { background: #0b0c10; } .hero video { opacity: 0.55; filter: none; }   /* the wall as in the video: 55% over #0b0c10 */
+    .hero::before { background: none; }
+    .hero::after { background: linear-gradient(to bottom, rgba(5,5,8,0) 0%, rgba(5,5,8,0) 36%, rgba(5,5,8,0.4) 52%, rgba(5,5,8,0.78) 68%, rgba(5,5,8,0.95) 82%, var(--bg) 94%); }   /* a long fade from the wall into the space below */
+    .hero .wrap { position: absolute; inset: 0; padding: 0; width: auto; max-width: none; }
+    /* the home button of the other project pages, in this page's dark palette */
+    .home { position: fixed; z-index: 20; top: calc(18px + env(safe-area-inset-top, 0px)); left: max(18px, env(safe-area-inset-left, 0px)); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: rgba(11,12,16,0.78); border: 1.5px solid rgba(245,244,251,0.55); box-shadow: 3px 3px 0 var(--violet2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: transform .15s, box-shadow .15s, background .15s; }
+    .home svg { width: 19px; height: 19px; fill: #f5f4fb; }
+    .home:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--violet2); background: rgba(124,92,240,0.28); }
+    .topbar { position: absolute; z-index: 20; top: 0; left: 0; right: 0; height: calc(64px + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); display: flex; align-items: center; padding-left: max(18px, env(safe-area-inset-left, 0px)); background: rgba(5,5,8,0.72); border-bottom: 1px solid rgba(255,255,255,0.07); backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2); }
+    .topbar .home { position: static; }
+    .ttlstage { position: absolute; left: 50%; top: 50%; width: 960px; height: 540px; transform: translate(-50%, -50%) scale(var(--s, 1)); }
+    .ttlstage .over { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse 44% 38% at 50% 50%, rgba(11,12,16,0.97) 38%, rgba(11,12,16,0.75) 62%, rgba(11,12,16,0) 100%); }   /* the video's title overlay, unchanged */
+    .ttlstage .ttl { text-align: center; font-family: "Roboto", system-ui, sans-serif; }
+    .ttlstage h1 { margin: 0; font-size: 56px; font-weight: 900; color: #f5f4fb; line-height: 1; letter-spacing: -0.02em; max-width: none; text-shadow: none; }
+    .ttlstage h1 i { font-style: normal; color: var(--violet); }
+    .ttlstage p { margin: 8px 0 0; font-size: 19px; color: #f5f4fb; font-weight: 300; }
+    .ttlstage .authors { margin-top: 12px; font-size: 15px; font-weight: 700; color: #f5f4fb; }
+    .ttlstage .affil { margin-top: 4px; font-size: 13px; color: var(--muted); }
+    .ttlstage .affil small { display: block; margin-top: 2px; font-size: 12px; }
+    .ttlstage.narrow { width: 520px; } .ttlstage.narrow .over { background: radial-gradient(ellipse 60% 46% at 50% 50%, rgba(11,12,16,0.97) 45%, rgba(11,12,16,0.75) 68%, rgba(11,12,16,0) 100%); } .ttlstage.narrow .logos { flex-wrap: wrap; gap: 14px 18px; }   /* phones: the same slide, narrower, so the text wraps instead of shrinking */
+    .hero .down { position: absolute; left: 50%; bottom: max(28px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 6px; color: #f5f4fb; text-decoration: none; font: 500 14px/1 "Roboto", system-ui, sans-serif; letter-spacing: 0.02em; opacity: 0.9; transition: opacity 0.3s; }
+    .hero .down:hover { opacity: 1; } .hero .down span { padding: 10px 18px; border-radius: 999px; background: rgba(11,12,16,0.72); border: 1px solid rgba(255,255,255,0.14); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .hero .down svg { width: 26px; height: 26px; fill: none; stroke: #f5f4fb; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: nudge 2.2s ease-in-out infinite; }
+    @keyframes nudge { 0%, 100% { transform: translateY(0); opacity: 0.6; } 50% { transform: translateY(6px); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .hero .down svg { animation: none; } }
+    .ttlstage .logos { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 14px; }
+    .ttlstage .logos img { height: 30px; width: auto; display: block; opacity: 0.92; } .ttlstage .logos img.hcii { height: 44px; } .ttlstage .logos img.chi { height: 46px; margin-left: 6px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; padding: 13px 20px; border-radius: 12px; border: 1px solid var(--edge2); background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: border-color 0.15s, background 0.15s, transform 0.15s; }
+    .btn:hover { border-color: var(--edge); transform: translateY(-1px); } .btn.p { background: var(--violet3); border-color: var(--violet2); } .btn.p:hover { background: var(--violet2); }
+    .btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* ── the film: a cluster of the variations as lights, the chosen one playing in the middle ── */
+    .film { margin-top: -10px; } .film::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 440px; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, var(--bg) 0%, var(--bg) 10%, rgba(5,5,8,0.95) 22%, rgba(5,5,8,0.78) 40%, rgba(5,5,8,0.4) 64%, rgba(5,5,8,0) 100%); }   /* the stars fade in below the title */
+    .film::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 440px; z-index: 1; pointer-events: none; background: linear-gradient(to top, var(--bg) 0%, var(--bg) 10%, rgba(5,5,8,0.95) 22%, rgba(5,5,8,0.78) 40%, rgba(5,5,8,0.4) 64%, rgba(5,5,8,0) 100%); }   /* and fade out above the variations */
+    .film { position: relative; z-index: 3; width: 100vw; margin-left: 50%; transform: translateX(-50%); padding: 300px 0 400px; }
+    #cosmos { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .film .stagewrap { position: relative; z-index: 2; width: min(1000px, 100vw - 44px); margin: 0 auto; }
+    .player.hidden { opacity: 0; } .player { transition: opacity 0.45s ease; }
+    .player { position: relative; z-index: 2; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 50px 140px rgba(0,0,0,0.85), 0 0 0 1px var(--edge2), 0 0 140px rgba(124,92,240,0.3); }
+    .player video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: #000; cursor: pointer; }
+    .big { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(124,92,240,0.9); box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 60px rgba(124,92,240,0.6); display: flex; align-items: center; justify-content: center; transition: transform 0.15s, opacity 0.2s; }
+    .big svg { width: 34px; height: 34px; fill: #fff; margin-left: 4px; } .big:hover { transform: scale(1.06); } .player.playing .big { opacity: 0; pointer-events: none; }
+    .chrome { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 18px 14px; background: linear-gradient(to top, rgba(5,5,8,0.92), rgba(5,5,8,0.5) 55%, transparent); transition: opacity 0.25s; }
+    .player.playing:not(:hover) .chrome { opacity: 0; }
+    .chrome .row { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+    .chrome .pp { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; flex: none; } .chrome .pp svg { width: 16px; height: 16px; fill: #fff; } .chrome .pp:hover { background: var(--violet3); }
+    .chrome .t { font-family: var(--display); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; } .chrome .t span { color: var(--muted); font-weight: 500; }
+    .chrome .name { font-family: var(--display); font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; } .chrome .name i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--violet)); box-shadow: 0 0 10px var(--c, var(--violet)); }
+    .chrome .sp { flex: 1; }
+    .chrome .ic { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--ink); opacity: 0.85; } .chrome .ic:hover { background: rgba(255,255,255,0.1); opacity: 1; } .chrome .ic svg { width: 18px; height: 18px; fill: currentColor; }
+    /* a plain timeline; in a focus version the stretches about its topic glow in its colour */
+    .bar2 { position: relative; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.16); cursor: pointer; transition: height 0.15s; }
+    .chrome:hover .bar2 { height: 9px; }
+    .bar2 .hl { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--c); opacity: 0.55; box-shadow: 0 0 10px var(--c); }
+    .bar2 .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 3px; background: rgba(255,255,255,0.85); mix-blend-mode: screen; }
+    .bar2 .knob { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #fff; opacity: 0; transition: opacity 0.15s; } .chrome:hover .bar2 .knob { opacity: 1; }
+    .tip { position: absolute; bottom: 100%; margin-bottom: 10px; transform: translateX(-50%); padding: 6px 10px; border-radius: 8px; background: rgba(10,9,18,0.92); border: 1px solid var(--edge); font-family: var(--display); font-size: 12px; font-weight: 700; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.12s; }
+    .tip.on { opacity: 1; } .tip span { color: var(--muted); font-weight: 500; margin-left: 6px; }
+    .focusnote { position: absolute; left: 18px; top: 16px; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(10,9,18,0.7); border: 1px solid var(--edge2); font-family: var(--display); font-size: 12px; font-weight: 700; backdrop-filter: blur(8px); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+    .focusnote.on { opacity: 1; } .focusnote i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+    /* the light under the pointer: its name, length and what it is about */
+    #now { display: none; }
+    .plab { position: absolute; z-index: 4; transform: translateX(-50%); pointer-events: none; white-space: nowrap; font: 500 13px/1 var(--body); color: var(--ink); letter-spacing: 0.01em; text-shadow: 0 1px 8px rgba(0,0,0,0.9); opacity: 0; display: flex; align-items: center; gap: 7px; }
+    .plab i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+    .plab { transition: color 0.4s; } .plab.hov { color: #fff; } .plab.now { left: 50%; top: calc(100% + 16px); font-size: 15px; transition: opacity 0.35s; }
+    .orbtip { position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, calc(-100% - 18px)); padding: 9px 13px; border-radius: 12px; background: rgba(10,9,18,0.9); border: 1px solid var(--edge); backdrop-filter: blur(10px); white-space: nowrap; opacity: 0; transition: opacity 0.15s; }
+    .orbtip.on { opacity: 1; } .orbtip b { display: block; font-family: var(--display); font-size: 15px; } .orbtip span { font-size: 12px; color: var(--muted); } .orbtip em { font-style: normal; color: var(--c); }
+    .hint { position: relative; z-index: 2; margin: 18px auto 0; text-align: center; font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    @media (max-width: 760px) { .bar nav { gap: 14px; font-size: 13px; } .bar nav a.x { display: none; } .hero .wrap { padding-top: 110px; } .chrome .name, .chrome .t span { display: none; } .film { padding: 40px 0 70px; } }
+    .sugg { display: none; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+    .sugg button { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: var(--glass); border: 1px solid var(--edge2); font-family: var(--display); font-size: 12px; font-weight: 700; }
+    .sugg button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+    @media (max-width: 899px) { .sugg { display: flex; } }
+    /* the variations at the bottom: the full explainer, MultiCut, and every cut it produced */
+    .flow { margin-top: 120px; }
+    .flow-row { display: grid; grid-template-columns: 200px 40px 200px 40px 1fr; align-items: center; gap: 0; }
+    .flow figure { margin: 0; }
+    .flow figcaption, .flow .ghead { font-family: var(--display); font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 10px; text-align: center; }
+    .flow .node img { display: block; width: 100%; border-radius: 10px; border: 1px solid var(--edge2); }
+    .flow .arrow { height: 2px; margin: 0 6px; background: linear-gradient(90deg, rgba(167,139,250,0.2), var(--violet)); position: relative; }
+    .flow .arrow::after { content: ""; position: absolute; right: -2px; top: -5px; border: 6px solid transparent; border-left-color: var(--violet); }
+    .vthumb { position: relative; display: block; width: 100%; border-radius: 9px; overflow: hidden; border: 1px solid var(--edge2); transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s; }
+    .vthumb img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 0 !important; border-radius: 0 !important; }
+    .vthumb:hover { transform: translateY(-2px); border-color: var(--c, var(--violet)); box-shadow: 0 0 22px color-mix(in srgb, var(--c, #a78bfa) 45%, transparent); }
+    .vthumb.on { border-color: var(--c, var(--violet)); box-shadow: 0 0 0 1px var(--c, var(--violet)), 0 0 26px color-mix(in srgb, var(--c, #a78bfa) 55%, transparent); }
+    .vthumb .len { position: absolute; right: 5px; bottom: 5px; padding: 1px 6px; border-radius: 5px; background: rgba(0,0,0,0.75); font-family: var(--display); font-size: 11px; font-weight: 700; }
+    #vgrid { display: grid; grid-template-columns: auto repeat(var(--cols, 6), 1fr); gap: 8px 8px; align-items: center; }
+    #vgrid .ghead { margin: 0 0 2px; } #vgrid .rlab { font-family: var(--display); font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 7px; white-space: nowrap; padding-right: 6px; }
+    #vgrid .rlab i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+    @media (max-width: 1000px) { .flow-row { grid-template-columns: 1fr; gap: 18px; } .flow .arrow { width: 2px; height: 28px; margin: 0 auto; background: linear-gradient(180deg, rgba(167,139,250,0.2), var(--violet)); } .flow .arrow::after { right: -5px; top: auto; bottom: -10px; border-left-color: transparent; border-top-color: var(--violet); } .flow .node.master, .flow .node.mc { max-width: 320px; margin: 0 auto; } #vgrid { overflow-x: auto; } }
+    .gplayer { margin: 34px auto 0; max-width: 880px; }
+    .gplayer video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 14px; border: 1px solid var(--edge2); box-shadow: 0 30px 90px rgba(0,0,0,0.6); }
+    .gname { margin-top: 10px; text-align: center; font-family: var(--display); font-size: 14px; font-weight: 700; display: flex; justify-content: center; align-items: center; gap: 8px; } .gname i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+    /* the idea */
+    .idea { margin-top: 120px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    @media (max-width: 860px) { .idea { grid-template-columns: 1fr; gap: 28px; } }
+    .idea h2 { margin: 0; font-family: var(--display); font-size: clamp(26px, 3.2vw, 38px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+    .idea p { margin: 18px 0 0; color: var(--muted); font-size: 17px; line-height: 1.7; max-width: 58ch; }
+    .idea .fig { padding: 10px; border-radius: 16px; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px var(--edge2); } .idea .fig img { display: block; width: 100%; max-width: 100%; border-radius: 8px; }
+    .sec { font-family: var(--display); font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 30px; text-align: center; }
+    .examples { margin-top: 120px; }
+    .exgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+    .ex { margin: 0; min-width: 0; } .ex video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; border: 1px solid var(--edge2); }
+    .ex figcaption { margin-top: 10px; display: flex; flex-direction: column; gap: 3px; } .ex figcaption b { font-size: 15px; font-weight: 500; color: var(--ink); } .ex figcaption span { font-size: 13px; color: var(--muted); }
+    @media (max-width: 760px) { .exgrid { grid-template-columns: 1fr; } }
+    #vgrid .ghead { white-space: nowrap; }
+    .gscroll { min-width: 0; }
+    @media (max-width: 899px) { .plab:not(.now) { display: none; } }   /* the panes beside the player only exist on wide screens */
+    @media (max-width: 760px) { .flow-row > * { min-width: 0; } .gscroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; } #vgrid { min-width: 660px; gap: 8px 10px; } #vgrid .rlab { position: sticky; left: 0; z-index: 1; background: var(--bg); padding: 6px 8px 6px 0; } }   /* phones: the grid keeps readable thumbnails and scrolls sideways, row names stay put */
+    .cite { margin: 110px 0 100px; }
+    .cite h2 { font-family: var(--display); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--violet); margin: 0 0 12px; }
+    .cite pre { margin: 0; padding: 20px 22px; border-radius: 16px; background: var(--glass); border: 1px solid var(--edge2); font-size: 13px; line-height: 1.6; color: var(--muted); overflow-x: auto; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .big, .tip { transition: none; } .hero video { display: none; } }
+  </style>
+</head>
+<body>
+<div class="topbar"><a class="home" href="/" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.2v-5.6H9.2V21H4a1 1 0 0 1-1-1z"/></svg></a></div>
+
+<header class="hero">
+  <video src="/multicut/walkthrough/clips/wall.mp4" poster="/multicut/walkthrough/clips/wall.jpg" muted loop autoplay playsinline preload="auto"></video>
+  <div class="wrap">
+    <div class="ttlstage" id="ttlstage"><div class="over"><div class="ttl">
+      <h1>Multi<i>Cut</i></h1>
+      <p>Creating Video Variations at Scale through Policy-Based Authoring</p>
+      <p class="authors">Alexander Wang, Chris Donahue, David Lindlbauer, Mackenzie Leake</p>
+      <p class="affil">Carnegie Mellon University and Adobe Research<small>Work done during an internship at Adobe</small></p>
+      <div class="logos"><img class="cmu" src="/multicut/walkthrough/art/cmu.svg" alt="Carnegie Mellon University"><img class="hcii" src="/multicut/walkthrough/art/hcii.png" alt="Human-Computer Interaction Institute"><img src="/multicut/walkthrough/art/adobe.svg" alt="Adobe"><img class="chi" src="/multicut/walkthrough/art/chi2027_w.svg" alt="CHI 2027"></div>
+    </div></div></div>
+    <a class="down" href="#film" aria-label="Watch the video"><span>Watch the video</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="film" id="film">
+    <canvas id="cosmos" aria-hidden="true"></canvas>
+    <div class="stagewrap" id="stagewrap">
+      <div class="player" id="player">
+        <video id="video" playsinline preload="metadata"></video>
+        <button class="big" id="big" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        <div class="chrome">
+          <div class="bar2" id="bar2"><div class="fill" id="fill"></div><div class="knob" id="knob"></div><div class="tip" id="tip"></div></div>
+          <div class="row">
+            <button class="pp" id="pp" aria-label="Play or pause"><svg id="ppi" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="t"><b id="tcur">0:00</b> <span id="tdur">/ 0:00</span></div>
+            <div class="name" id="now"></div>
+            <div class="sp"></div>
+            <button class="ic" id="mute" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06A7 7 0 0 1 19 12a7 7 0 0 1-5 6.71v2.06A9 9 0 0 0 21 12a9 9 0 0 0-7-8.77z"/></svg></button>
+            <button class="ic" id="fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="orbtip" id="orbtip"><b></b><span></span></div>
+      <div class="sugg" id="sugg"></div>
+    </div>
+  </section>
+
+  <section class="idea">
+    <div>
+      <h2>One video in, many edits out</h2>
+      <p>Video creators often need to produce multiple variations of the same content for different audiences and platforms, yet current video editing workflows remain centered on producing a single output. We formulate the problem of creating controllable edited video variations as a multi-objective optimization problem. Our system, MultiCut, enables creators to edit many videos together by authoring reusable editing policies and efficiently review the outputs.</p>
+    </div>
+    <div class="fig"><img src="teaser-fig.png" alt="A creator turns a 25-minute food vlog into many short teasers by writing policies for food, duration, bites and rating"></div>
+  </section>
+
+  <section class="flow" id="variations">
+    <h2 class="sec">All MultiCut variations</h2>
+    <div class="flow-row">
+      <figure class="node master"><button class="vthumb" data-master="1"><img src="/multicut/walkthrough/clips/wall.jpg" alt=""><span class="len" id="masterlen">13:00</span></button><figcaption>Full explainer</figcaption></figure>
+      <div class="arrow"></div>
+      <figure class="node mc"><img src="/multicut/walkthrough/clips/ui_explainer_zoom.jpg" alt=""><figcaption>MultiCut</figcaption></figure>
+      <div class="arrow"></div>
+      <div class="gscroll"><div class="node grid" id="vgrid"></div></div>
+    </div>
+    <div class="gplayer"><video id="gvideo" controls playsinline preload="metadata"></video><div class="gname" id="gname"></div></div>
+  </section>
+
+  <section class="examples" id="examples">
+    <h2 class="sec">Example outputs</h2>
+    <div class="exgrid">
+      <figure class="ex"><video src="/multicut/examples/clips/_featured/food_spots.mp4" poster="/multicut/examples/clips/_featured/food_spots.jpg" controls playsinline preload="none"></video><figcaption><b>Amsterdam Food Tour</b><span>Vleminckx Frites · 15 s</span></figcaption></figure>
+      <figure class="ex"><video src="/multicut/examples/clips/_featured/anime.mp4" poster="/multicut/examples/clips/_featured/anime.jpg" controls playsinline preload="none"></video><figcaption><b>Winter 2026 Anime Tier List</b><span>Jujutsu Kaisen S3 · 1 min</span></figcaption></figure>
+      <figure class="ex"><video src="/multicut/examples/clips/_featured/semanticadapt.mp4" poster="/multicut/examples/clips/_featured/semanticadapt.jpg" controls playsinline preload="none"></video><figcaption><b>SemanticAdapt · UIST 2021</b><span>Must cover every section · 2 min</span></figcaption></figure>
+      <figure class="ex"><video src="/multicut/examples/clips/_featured/music_lecture.mp4" poster="/multicut/examples/clips/_featured/music_lecture.jpg" controls playsinline preload="none"></video><figcaption><b>MIT 21M.383 · Music Theory</b><span>Novice summary · 5 min</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="cite">
+    <h2>Citation</h2>
+    <pre>@inproceedings{wang2027multicut,
+  author    = {Wang, Alexander and Donahue, Chris and Lindlbauer, David and Leake, Mackenzie},
+  title     = {MultiCut: Creating Video Variations at Scale through Policy-Based Authoring},
+  booktitle = {Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  year      = {2027}
+}</pre>
+  </section>
+</main>
+<script>(function(){var s=document.getElementById("ttlstage");function f(){var w=innerWidth,hh=innerHeight,n=w<760;s.classList.toggle("narrow",n);s.style.setProperty("--s",(n?w/560:Math.min(w/960,hh/540)).toFixed(4));}f();addEventListener("resize",f);})();</script>
+<script type="module" src="cosmos.js?v=24"></script>
+</body>
+</html>

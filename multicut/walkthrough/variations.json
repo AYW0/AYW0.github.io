@@ -1,0 +1,1826 @@
+{
+ "generated": "30 Dec 2026, 17:44",
+ "cells": [
+  {
+   "name": "general_30_s",
+   "audience": "general",
+   "duration": "30 s",
+   "seconds": 30.0,
+   "lines": [
+    "T1",
+    "O1b",
+    "P6",
+    "PS",
+    "P14",
+    "PW",
+    "TY"
+   ],
+   "file": "variations/general_30_s.mp4",
+   "poster": "variations/general_30_s.jpg",
+   "starts": {
+    "T1": 2.0,
+    "O1b": 5.78,
+    "P6": 11.57,
+    "PS": 18.22,
+    "P14": 21.93,
+    "PW": 25.35,
+    "TY": 28.0
+   },
+   "segments": [
+    [
+     0.0,
+     5.78
+    ],
+    [
+     29.74,
+     35.53
+    ],
+    [
+     138.66,
+     145.31
+    ],
+    [
+     152.2,
+     155.91
+    ],
+    [
+     465.31,
+     471.38
+    ],
+    [
+     769.66,
+     771.59
+    ]
+   ]
+  },
+  {
+   "name": "math_30_s",
+   "audience": "math",
+   "duration": "30 s",
+   "seconds": 30.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "O1b",
+    "P14",
+    "PW"
+   ],
+   "file": "variations/math_30_s.mp4",
+   "poster": "variations/math_30_s.jpg",
+   "starts": {
+    "T1": 1.02,
+    "P1": 5.1,
+    "P3": 12.89,
+    "O1b": 18.07,
+    "P14": 23.86,
+    "PW": 27.28
+   },
+   "segments": [
+    [
+     0.98,
+     19.05
+    ],
+    [
+     29.74,
+     35.53
+    ],
+    [
+     465.31,
+     471.38
+    ]
+   ]
+  },
+  {
+   "name": "evaluation_30_s",
+   "audience": "evaluation",
+   "duration": "30 s",
+   "seconds": 30.0,
+   "lines": [
+    "T1",
+    "O1b",
+    "P14",
+    "E3",
+    "E4"
+   ],
+   "file": "variations/evaluation_30_s.mp4",
+   "poster": "variations/evaluation_30_s.jpg",
+   "starts": {
+    "T1": 0.0,
+    "O1b": 3.78,
+    "P14": 9.57,
+    "E3": 12.69,
+    "E4": 19.78
+   },
+   "segments": [
+    [
+     2.0,
+     5.78
+    ],
+    [
+     29.74,
+     35.53
+    ],
+    [
+     465.31,
+     468.43
+    ],
+    [
+     614.15,
+     621.24
+    ],
+    [
+     689.46,
+     699.61
+    ]
+   ]
+  },
+  {
+   "name": "demos_30_s",
+   "audience": "demos",
+   "duration": "30 s",
+   "seconds": 30.6,
+   "lines": [
+    "T1",
+    "P1",
+    "O1b",
+    "P7",
+    "P14",
+    "PW"
+   ],
+   "file": "variations/demos_30_s.mp4",
+   "poster": "variations/demos_30_s.jpg",
+   "starts": {
+    "T1": 0.0,
+    "P1": 4.08,
+    "O1b": 11.57,
+    "P7": 17.36,
+    "P14": 24.68,
+    "PW": 28.1
+   },
+   "segments": [
+    [
+     2.0,
+     13.57
+    ],
+    [
+     29.74,
+     35.53
+    ],
+    [
+     172.71,
+     180.03
+    ],
+    [
+     465.31,
+     471.14
+    ]
+   ]
+  },
+  {
+   "name": "general_1_min",
+   "audience": "general",
+   "duration": "1 min",
+   "seconds": 60.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "O1b",
+    "U4",
+    "U5",
+    "P14",
+    "F1"
+   ],
+   "file": "variations/general_1_min.mp4",
+   "poster": "variations/general_1_min.jpg",
+   "starts": {
+    "T1": 1.01,
+    "P1": 5.09,
+    "P3": 12.88,
+    "O1b": 18.06,
+    "U4": 23.85,
+    "U5": 28.37,
+    "P14": 41.35,
+    "F1": 44.47
+   },
+   "segments": [
+    [
+     0.99,
+     19.05
+    ],
+    [
+     29.74,
+     35.53
+    ],
+    [
+     268.14,
+     285.64
+    ],
+    [
+     465.31,
+     468.43
+    ],
+    [
+     754.14,
+     769.6
+    ]
+   ]
+  },
+  {
+   "name": "math_1_min",
+   "audience": "math",
+   "duration": "1 min",
+   "seconds": 59.7,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "O1b",
+    "L1",
+    "L2",
+    "L4",
+    "F1"
+   ],
+   "file": "variations/math_1_min.mp4",
+   "poster": "variations/math_1_min.jpg",
+   "starts": {
+    "T1": 2.0,
+    "P1": 6.08,
+    "P3": 13.87,
+    "O1b": 19.05,
+    "L1": 24.84,
+    "L2": 30.72,
+    "L4": 38.43,
+    "F1": 44.17
+   },
+   "segments": [
+    [
+     0.0,
+     19.05
+    ],
+    [
+     29.74,
+     35.53
+    ],
+    [
+     45.07,
+     58.66
+    ],
+    [
+     64.99,
+     70.73
+    ],
+    [
+     754.14,
+     769.61
+    ]
+   ]
+  },
+  {
+   "name": "evaluation_1_min",
+   "audience": "evaluation",
+   "duration": "1 min",
+   "seconds": 60.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "E1",
+    "E2",
+    "F1"
+   ],
+   "file": "variations/evaluation_1_min.mp4",
+   "poster": "variations/evaluation_1_min.jpg",
+   "starts": {
+    "T1": 1.65,
+    "P1": 5.73,
+    "P3": 13.52,
+    "E1": 18.7,
+    "E2": 28.23,
+    "F1": 44.47
+   },
+   "segments": [
+    [
+     0.35,
+     19.05
+    ],
+    [
+     471.68,
+     481.21
+    ],
+    [
+     597.61,
+     613.85
+    ],
+    [
+     754.14,
+     769.6
+    ]
+   ]
+  },
+  {
+   "name": "demos_1_min",
+   "audience": "demos",
+   "duration": "1 min",
+   "seconds": 60.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "L1",
+    "L2",
+    "P7",
+    "P8",
+    "F1"
+   ],
+   "file": "variations/demos_1_min.mp4",
+   "poster": "variations/demos_1_min.jpg",
+   "starts": {
+    "T1": 1.25,
+    "P1": 5.33,
+    "P3": 13.12,
+    "L1": 18.3,
+    "L2": 24.18,
+    "P7": 31.89,
+    "P8": 39.51,
+    "F1": 44.47
+   },
+   "segments": [
+    [
+     0.75,
+     19.05
+    ],
+    [
+     45.07,
+     58.66
+    ],
+    [
+     172.71,
+     185.29
+    ],
+    [
+     754.14,
+     769.6
+    ]
+   ]
+  },
+  {
+   "name": "general_2_min",
+   "audience": "general",
+   "duration": "2 min",
+   "seconds": 120.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "D1",
+    "O1b",
+    "P5",
+    "P6",
+    "P6b",
+    "PS",
+    "P7",
+    "U4",
+    "U5",
+    "P14",
+    "F1"
+   ],
+   "file": "variations/general_2_min.mp4",
+   "poster": "variations/general_2_min.jpg",
+   "starts": {
+    "T1": 1.34,
+    "P1": 5.42,
+    "P3": 13.21,
+    "D1": 18.69,
+    "O1b": 29.08,
+    "P5": 34.87,
+    "P6": 42.48,
+    "P6b": 49.43,
+    "PS": 56.02,
+    "P7": 76.53,
+    "U4": 83.85,
+    "U5": 88.37,
+    "P14": 101.35,
+    "F1": 104.47
+   },
+   "segments": [
+    [
+     0.66,
+     35.53
+    ],
+    [
+     131.05,
+     180.03
+    ],
+    [
+     268.14,
+     285.64
+    ],
+    [
+     465.31,
+     468.43
+    ],
+    [
+     754.14,
+     769.6
+    ]
+   ]
+  },
+  {
+   "name": "math_2_min",
+   "audience": "math",
+   "duration": "2 min",
+   "seconds": 120.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "O1b",
+    "O2",
+    "L1",
+    "L2",
+    "L4",
+    "O1",
+    "F0",
+    "S1",
+    "O3",
+    "P4a",
+    "I1",
+    "F1"
+   ],
+   "file": "variations/math_2_min.mp4",
+   "poster": "variations/math_2_min.jpg",
+   "starts": {
+    "T1": 1.46,
+    "P1": 5.54,
+    "P3": 13.33,
+    "O1b": 18.51,
+    "O2": 24.6,
+    "L1": 33.84,
+    "L2": 39.72,
+    "L4": 47.43,
+    "O1": 53.47,
+    "F0": 62.71,
+    "S1": 66.4,
+    "O3": 70.14,
+    "P4a": 75.86,
+    "I1": 88.29,
+    "F1": 104.47
+   },
+   "segments": [
+    [
+     0.54,
+     19.05
+    ],
+    [
+     29.74,
+     58.66
+    ],
+    [
+     64.99,
+     105.85
+    ],
+    [
+     114.57,
+     130.75
+    ],
+    [
+     754.14,
+     769.6
+    ]
+   ]
+  },
+  {
+   "name": "evaluation_2_min",
+   "audience": "evaluation",
+   "duration": "2 min",
+   "seconds": 120.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "E1",
+    "M6b",
+    "E2",
+    "E3",
+    "M5b",
+    "M5c",
+    "M5d",
+    "M5e",
+    "E4",
+    "F1"
+   ],
+   "file": "variations/evaluation_2_min.mp4",
+   "poster": "variations/evaluation_2_min.jpg",
+   "starts": {
+    "T1": 0.0,
+    "P1": 4.08,
+    "P3": 11.87,
+    "E1": 17.05,
+    "M6b": 26.58,
+    "E2": 30.41,
+    "E3": 46.95,
+    "M5b": 54.04,
+    "M5c": 62.17,
+    "M5d": 70.3,
+    "M5e": 83.48,
+    "E4": 94.47,
+    "F1": 104.93
+   },
+   "segments": [
+    [
+     2.0,
+     19.05
+    ],
+    [
+     471.68,
+     481.21
+    ],
+    [
+     527.86,
+     531.69
+    ],
+    [
+     597.61,
+     621.24
+    ],
+    [
+     631.98,
+     672.41
+    ],
+    [
+     689.46,
+     699.92
+    ],
+    [
+     754.14,
+     769.14
+    ]
+   ]
+  },
+  {
+   "name": "demos_2_min",
+   "audience": "demos",
+   "duration": "2 min",
+   "seconds": 120.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "L1",
+    "L2",
+    "L3",
+    "P5",
+    "P6",
+    "P6b",
+    "PS",
+    "P8",
+    "P9",
+    "P13",
+    "P14",
+    "PW",
+    "F1"
+   ],
+   "file": "variations/demos_2_min.mp4",
+   "poster": "variations/demos_2_min.jpg",
+   "starts": {
+    "T1": 0.1,
+    "P1": 4.18,
+    "P3": 11.97,
+    "L1": 17.15,
+    "L2": 23.03,
+    "L3": 31.04,
+    "P5": 36.77,
+    "P6": 44.38,
+    "P6b": 51.33,
+    "PS": 57.92,
+    "P8": 78.13,
+    "P9": 83.09,
+    "P13": 86.57,
+    "P14": 98.4,
+    "PW": 101.82,
+    "F1": 104.47
+   },
+   "segments": [
+    [
+     1.9,
+     19.05
+    ],
+    [
+     45.07,
+     64.69
+    ],
+    [
+     131.05,
+     172.41
+    ],
+    [
+     180.33,
+     185.29
+    ],
+    [
+     344.23,
+     347.71
+    ],
+    [
+     453.48,
+     471.38
+    ],
+    [
+     754.14,
+     769.6
+    ]
+   ]
+  },
+  {
+   "name": "general_3_min",
+   "audience": "general",
+   "duration": "3 min",
+   "seconds": 180.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "D1",
+    "O1b",
+    "L1",
+    "L2",
+    "P5",
+    "P6",
+    "P6b",
+    "PS",
+    "P7",
+    "P8",
+    "U4",
+    "U5",
+    "P14",
+    "K2",
+    "K2b",
+    "K2c",
+    "K3",
+    "F1"
+   ],
+   "file": "variations/general_3_min.mp4",
+   "poster": "variations/general_3_min.jpg",
+   "starts": {
+    "T1": 0.0,
+    "P1": 4.08,
+    "P3": 11.87,
+    "D1": 17.35,
+    "O1b": 27.74,
+    "L1": 33.53,
+    "L2": 39.41,
+    "P5": 47.12,
+    "P6": 54.73,
+    "P6b": 61.68,
+    "PS": 68.27,
+    "P7": 88.78,
+    "P8": 96.4,
+    "U4": 101.36,
+    "U5": 105.88,
+    "P14": 118.86,
+    "K2": 121.98,
+    "K2b": 127.58,
+    "K2c": 133.86,
+    "K3": 147.9,
+    "F1": 164.86
+   },
+   "segments": [
+    [
+     2.0,
+     35.53
+    ],
+    [
+     45.07,
+     58.66
+    ],
+    [
+     131.05,
+     185.29
+    ],
+    [
+     268.14,
+     285.64
+    ],
+    [
+     465.31,
+     468.43
+    ],
+    [
+     711.26,
+     769.21
+    ]
+   ]
+  },
+  {
+   "name": "math_3_min",
+   "audience": "math",
+   "duration": "3 min",
+   "seconds": 180.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "D1",
+    "O1b",
+    "O2",
+    "L1",
+    "L2",
+    "L4",
+    "O1",
+    "F0",
+    "S1",
+    "O3",
+    "P4a",
+    "P4",
+    "I1",
+    "P5",
+    "P6",
+    "P6b",
+    "PS",
+    "F1"
+   ],
+   "file": "variations/math_3_min.mp4",
+   "poster": "variations/math_3_min.jpg",
+   "starts": {
+    "T1": 0.39,
+    "P1": 4.47,
+    "P3": 12.26,
+    "D1": 17.74,
+    "O1b": 28.13,
+    "O2": 34.22,
+    "L1": 43.46,
+    "L2": 49.34,
+    "L4": 57.05,
+    "O1": 63.09,
+    "F0": 72.33,
+    "S1": 76.02,
+    "O3": 79.76,
+    "P4a": 85.48,
+    "P4": 98.21,
+    "I1": 106.63,
+    "P5": 123.11,
+    "P6": 130.72,
+    "P6b": 137.67,
+    "PS": 144.26,
+    "F1": 164.47
+   },
+   "segments": [
+    [
+     1.61,
+     58.66
+    ],
+    [
+     64.99,
+     172.41
+    ],
+    [
+     754.14,
+     769.6
+    ]
+   ]
+  },
+  {
+   "name": "evaluation_3_min",
+   "audience": "evaluation",
+   "duration": "3 min",
+   "seconds": 180.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "E1",
+    "M6b",
+    "N0",
+    "W1a",
+    "W1b",
+    "W1c",
+    "N2a",
+    "N2b",
+    "N2c",
+    "N3",
+    "E3",
+    "M5b",
+    "E4",
+    "K2",
+    "K2b",
+    "K2c",
+    "K3",
+    "F1"
+   ],
+   "file": "variations/evaluation_3_min.mp4",
+   "poster": "variations/evaluation_3_min.jpg",
+   "starts": {
+    "T1": 0.18,
+    "P1": 4.26,
+    "P3": 12.05,
+    "E1": 17.23,
+    "M6b": 26.76,
+    "N0": 30.89,
+    "W1a": 32.7,
+    "W1b": 40.43,
+    "W1c": 50.41,
+    "N2a": 56.82,
+    "N2b": 65.14,
+    "N2c": 74.48,
+    "N3": 83.8,
+    "E3": 96.21,
+    "M5b": 103.3,
+    "E4": 111.13,
+    "K2": 121.59,
+    "K2b": 127.19,
+    "K2c": 133.47,
+    "K3": 147.51,
+    "F1": 164.47
+   },
+   "segments": [
+    [
+     1.82,
+     19.05
+    ],
+    [
+     471.68,
+     481.21
+    ],
+    [
+     527.86,
+     597.31
+    ],
+    [
+     614.15,
+     621.24
+    ],
+    [
+     631.98,
+     639.81
+    ],
+    [
+     689.46,
+     699.92
+    ],
+    [
+     711.26,
+     769.6
+    ]
+   ]
+  },
+  {
+   "name": "demos_3_min",
+   "audience": "demos",
+   "duration": "3 min",
+   "seconds": 180.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "P5",
+    "P6",
+    "P6b",
+    "PS",
+    "P7",
+    "P8",
+    "V1",
+    "U1",
+    "U2",
+    "U3",
+    "P9",
+    "P13",
+    "P14",
+    "PW",
+    "F1"
+   ],
+   "file": "variations/demos_3_min.mp4",
+   "poster": "variations/demos_3_min.jpg",
+   "starts": {
+    "T1": 0.0,
+    "P1": 4.08,
+    "P3": 11.87,
+    "L1": 17.05,
+    "L2": 22.93,
+    "L3": 30.94,
+    "L4": 36.97,
+    "P5": 42.71,
+    "P6": 50.32,
+    "P6b": 57.27,
+    "PS": 63.86,
+    "P7": 84.37,
+    "P8": 91.99,
+    "V1": 97.25,
+    "U1": 122.46,
+    "U2": 128.2,
+    "U3": 136.14,
+    "P9": 143.66,
+    "P13": 147.14,
+    "P14": 158.97,
+    "PW": 162.39,
+    "F1": 165.04
+   },
+   "segments": [
+    [
+     2.0,
+     19.05
+    ],
+    [
+     45.07,
+     70.73
+    ],
+    [
+     131.05,
+     210.8
+    ],
+    [
+     246.64,
+     267.84
+    ],
+    [
+     344.23,
+     347.71
+    ],
+    [
+     453.48,
+     471.38
+    ],
+    [
+     754.14,
+     769.03
+    ]
+   ]
+  },
+  {
+   "name": "general_4_min",
+   "audience": "general",
+   "duration": "4 min",
+   "seconds": 240.1,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "D1",
+    "O1b",
+    "L1",
+    "L2",
+    "P5",
+    "P6",
+    "P6b",
+    "PS",
+    "P7",
+    "P8",
+    "V1",
+    "U4",
+    "U5",
+    "P9",
+    "P13",
+    "P14",
+    "E3",
+    "E4",
+    "K2",
+    "K2b",
+    "K2c",
+    "K3",
+    "F1"
+   ],
+   "file": "variations/general_4_min.mp4",
+   "poster": "variations/general_4_min.jpg",
+   "starts": {
+    "T1": 1.24,
+    "P1": 5.32,
+    "P3": 13.11,
+    "D1": 18.59,
+    "O1b": 28.98,
+    "L1": 34.77,
+    "L2": 40.65,
+    "P5": 48.36,
+    "P6": 55.97,
+    "P6b": 62.92,
+    "PS": 69.51,
+    "P7": 90.02,
+    "P8": 97.64,
+    "V1": 102.9,
+    "U4": 128.11,
+    "U5": 132.63,
+    "P9": 145.61,
+    "P13": 149.09,
+    "P14": 160.92,
+    "E3": 164.04,
+    "E4": 171.13,
+    "K2": 181.59,
+    "K2b": 187.19,
+    "K2c": 193.47,
+    "K3": 207.51,
+    "F1": 224.47
+   },
+   "segments": [
+    [
+     0.76,
+     35.53
+    ],
+    [
+     45.07,
+     58.66
+    ],
+    [
+     131.05,
+     210.8
+    ],
+    [
+     268.14,
+     285.64
+    ],
+    [
+     344.23,
+     347.71
+    ],
+    [
+     453.48,
+     468.43
+    ],
+    [
+     614.15,
+     621.24
+    ],
+    [
+     689.46,
+     699.92
+    ],
+    [
+     711.26,
+     769.6
+    ]
+   ]
+  },
+  {
+   "name": "math_4_min",
+   "audience": "math",
+   "duration": "4 min",
+   "seconds": 240.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "D1",
+    "O1b",
+    "O2",
+    "L1",
+    "L2",
+    "L4",
+    "O1",
+    "F0",
+    "S1",
+    "O3",
+    "P4a",
+    "P4",
+    "I1",
+    "P5",
+    "P6",
+    "P6b",
+    "PS",
+    "E1",
+    "E1b",
+    "E2",
+    "K3",
+    "F1"
+   ],
+   "file": "variations/math_4_min.mp4",
+   "poster": "variations/math_4_min.jpg",
+   "starts": {
+    "T1": 1.75,
+    "P1": 5.83,
+    "P3": 13.62,
+    "D1": 19.1,
+    "O1b": 29.49,
+    "O2": 35.58,
+    "L1": 44.82,
+    "L2": 50.7,
+    "L4": 58.41,
+    "O1": 64.45,
+    "F0": 73.69,
+    "S1": 77.38,
+    "O3": 81.12,
+    "P4a": 86.84,
+    "P4": 99.57,
+    "I1": 107.99,
+    "P5": 124.47,
+    "P6": 132.08,
+    "P6b": 139.03,
+    "PS": 145.62,
+    "E1": 165.83,
+    "E1b": 175.66,
+    "E2": 191.27,
+    "K3": 207.51,
+    "F1": 224.47
+   },
+   "segments": [
+    [
+     0.25,
+     58.66
+    ],
+    [
+     64.99,
+     172.41
+    ],
+    [
+     471.68,
+     497.12
+    ],
+    [
+     597.61,
+     613.85
+    ],
+    [
+     737.18,
+     769.6
+    ]
+   ]
+  },
+  {
+   "name": "evaluation_4_min",
+   "audience": "evaluation",
+   "duration": "4 min",
+   "seconds": 240.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "E1",
+    "M6b",
+    "N0",
+    "W1a",
+    "W1b",
+    "W1c",
+    "N2a",
+    "N2b",
+    "N2c",
+    "N3",
+    "E2",
+    "E3",
+    "M5a",
+    "M5b",
+    "M5c",
+    "M5d",
+    "M5e",
+    "E4",
+    "K2",
+    "K2b",
+    "K2c",
+    "K3",
+    "F1"
+   ],
+   "file": "variations/evaluation_4_min.mp4",
+   "poster": "variations/evaluation_4_min.jpg",
+   "starts": {
+    "T1": 0.0,
+    "P1": 4.08,
+    "P3": 11.87,
+    "E1": 17.05,
+    "M6b": 26.58,
+    "N0": 30.71,
+    "W1a": 32.52,
+    "W1b": 40.25,
+    "W1c": 50.23,
+    "N2a": 56.64,
+    "N2b": 64.96,
+    "N2c": 74.3,
+    "N3": 83.62,
+    "E2": 96.33,
+    "E3": 112.87,
+    "M5a": 120.26,
+    "M5b": 130.7,
+    "M5c": 138.83,
+    "M5d": 146.96,
+    "M5e": 160.14,
+    "E4": 171.13,
+    "K2": 181.59,
+    "K2b": 187.19,
+    "K2c": 193.47,
+    "K3": 207.51,
+    "F1": 224.47
+   },
+   "segments": [
+    [
+     2.0,
+     19.05
+    ],
+    [
+     471.68,
+     481.21
+    ],
+    [
+     527.86,
+     672.41
+    ],
+    [
+     689.46,
+     699.92
+    ],
+    [
+     711.26,
+     769.6
+    ]
+   ]
+  },
+  {
+   "name": "demos_4_min",
+   "audience": "demos",
+   "duration": "4 min",
+   "seconds": 240.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "O1b",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "P5",
+    "P6",
+    "P6b",
+    "PS",
+    "P7",
+    "P8",
+    "V1",
+    "V2",
+    "U1",
+    "U2",
+    "U3",
+    "U4",
+    "U5",
+    "P9",
+    "P13",
+    "P14",
+    "PW",
+    "F1"
+   ],
+   "file": "variations/demos_4_min.mp4",
+   "poster": "variations/demos_4_min.jpg",
+   "starts": {
+    "T1": 0.0,
+    "P1": 4.08,
+    "P3": 11.87,
+    "O1b": 17.05,
+    "L1": 22.84,
+    "L2": 28.72,
+    "L3": 36.73,
+    "L4": 42.76,
+    "P5": 48.5,
+    "P6": 56.11,
+    "P6b": 63.06,
+    "PS": 69.65,
+    "P7": 90.16,
+    "P8": 97.78,
+    "V1": 103.04,
+    "V2": 128.55,
+    "U1": 164.09,
+    "U2": 169.83,
+    "U3": 177.77,
+    "U4": 185.59,
+    "U5": 190.11,
+    "P9": 203.09,
+    "P13": 206.57,
+    "P14": 218.4,
+    "PW": 221.82,
+    "F1": 224.47
+   },
+   "segments": [
+    [
+     2.0,
+     19.05
+    ],
+    [
+     29.74,
+     35.53
+    ],
+    [
+     45.07,
+     70.73
+    ],
+    [
+     131.05,
+     285.64
+    ],
+    [
+     344.23,
+     347.71
+    ],
+    [
+     453.48,
+     471.38
+    ],
+    [
+     754.14,
+     769.6
+    ]
+   ]
+  },
+  {
+   "name": "general_5_min",
+   "audience": "general",
+   "duration": "5 min",
+   "seconds": 300.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "D1",
+    "O1b",
+    "O2",
+    "L1",
+    "L2",
+    "P5",
+    "P6",
+    "P6b",
+    "PS",
+    "P7",
+    "P8",
+    "V1",
+    "U4",
+    "U5",
+    "P9",
+    "P13",
+    "P14",
+    "PW",
+    "E1",
+    "E2",
+    "E3",
+    "M5b",
+    "M5f",
+    "E4",
+    "K2",
+    "K2b",
+    "K2c",
+    "K3",
+    "F1",
+    "TY"
+   ],
+   "file": "variations/general_5_min.mp4",
+   "poster": "variations/general_5_min.jpg",
+   "starts": {
+    "T1": 1.05,
+    "P1": 5.13,
+    "P3": 12.92,
+    "D1": 18.4,
+    "O1b": 28.79,
+    "O2": 34.88,
+    "L1": 44.12,
+    "L2": 50.0,
+    "P5": 57.71,
+    "P6": 65.32,
+    "P6b": 72.27,
+    "PS": 78.86,
+    "P7": 99.37,
+    "P8": 106.99,
+    "V1": 112.25,
+    "U4": 137.46,
+    "U5": 141.98,
+    "P9": 154.96,
+    "P13": 158.44,
+    "P14": 170.27,
+    "PW": 173.69,
+    "E1": 176.64,
+    "E2": 186.17,
+    "E3": 202.71,
+    "M5b": 209.8,
+    "M5f": 217.63,
+    "E4": 228.13,
+    "K2": 238.59,
+    "K2b": 244.19,
+    "K2c": 250.47,
+    "K3": 264.51,
+    "F1": 281.47,
+    "TY": 296.99
+   },
+   "segments": [
+    [
+     0.95,
+     58.66
+    ],
+    [
+     131.05,
+     210.8
+    ],
+    [
+     268.14,
+     285.64
+    ],
+    [
+     344.23,
+     347.71
+    ],
+    [
+     453.48,
+     481.21
+    ],
+    [
+     597.61,
+     621.24
+    ],
+    [
+     631.98,
+     639.81
+    ],
+    [
+     672.71,
+     683.21
+    ],
+    [
+     689.46,
+     699.92
+    ],
+    [
+     711.26,
+     772.6
+    ]
+   ]
+  },
+  {
+   "name": "math_5_min",
+   "audience": "math",
+   "duration": "5 min",
+   "seconds": 300.1,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "O1b",
+    "O2",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "O1",
+    "F0",
+    "S1",
+    "O3",
+    "P4a",
+    "P4",
+    "I1",
+    "P5",
+    "P6",
+    "P6b",
+    "PS",
+    "P8",
+    "V2",
+    "E1",
+    "E1b",
+    "E2",
+    "K2",
+    "K2b",
+    "K2c",
+    "K3",
+    "F1"
+   ],
+   "file": "variations/math_5_min.mp4",
+   "poster": "variations/math_5_min.jpg",
+   "starts": {
+    "T1": 0.0,
+    "P1": 4.08,
+    "P3": 11.87,
+    "O1b": 17.05,
+    "O2": 23.14,
+    "L1": 32.38,
+    "L2": 38.26,
+    "L3": 46.27,
+    "L4": 52.3,
+    "O1": 58.34,
+    "F0": 67.58,
+    "S1": 71.27,
+    "O3": 75.01,
+    "P4a": 80.73,
+    "P4": 93.46,
+    "I1": 101.88,
+    "P5": 118.36,
+    "P6": 125.97,
+    "P6b": 132.92,
+    "PS": 139.51,
+    "P8": 159.72,
+    "V2": 164.68,
+    "E1": 199.92,
+    "E1b": 209.75,
+    "E2": 225.36,
+    "K2": 241.6,
+    "K2b": 247.2,
+    "K2c": 253.48,
+    "K3": 267.52,
+    "F1": 284.48
+   },
+   "segments": [
+    [
+     2.0,
+     19.05
+    ],
+    [
+     29.74,
+     172.41
+    ],
+    [
+     180.33,
+     185.29
+    ],
+    [
+     211.1,
+     246.34
+    ],
+    [
+     471.68,
+     497.12
+    ],
+    [
+     597.61,
+     613.85
+    ],
+    [
+     711.26,
+     769.59
+    ]
+   ]
+  },
+  {
+   "name": "evaluation_5_min",
+   "audience": "evaluation",
+   "duration": "5 min",
+   "seconds": 300.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "E1",
+    "E1b",
+    "M6a",
+    "M6b",
+    "N0",
+    "W1a",
+    "W1b",
+    "W1c",
+    "N2a",
+    "N2b",
+    "N2c",
+    "N3",
+    "E2",
+    "E3",
+    "M5a",
+    "M5b",
+    "M5c",
+    "M5d",
+    "M5e",
+    "M5f",
+    "M5g",
+    "E4",
+    "K1",
+    "K2",
+    "K2b",
+    "K2c",
+    "K3",
+    "F1"
+   ],
+   "file": "variations/evaluation_5_min.mp4",
+   "poster": "variations/evaluation_5_min.jpg",
+   "starts": {
+    "T1": 0.0,
+    "P1": 4.08,
+    "P3": 11.87,
+    "E1": 17.05,
+    "E1b": 26.88,
+    "M6a": 42.49,
+    "M6b": 58.78,
+    "N0": 62.91,
+    "W1a": 64.72,
+    "W1b": 72.45,
+    "W1c": 82.43,
+    "N2a": 88.84,
+    "N2b": 97.16,
+    "N2c": 106.5,
+    "N3": 115.82,
+    "E2": 128.53,
+    "E3": 145.07,
+    "M5a": 152.46,
+    "M5b": 162.9,
+    "M5c": 171.03,
+    "M5d": 179.16,
+    "M5e": 192.34,
+    "M5f": 203.63,
+    "M5g": 214.43,
+    "E4": 220.38,
+    "K1": 231.14,
+    "K2": 242.18,
+    "K2b": 247.78,
+    "K2c": 254.06,
+    "K3": 268.1,
+    "F1": 285.06
+   },
+   "segments": [
+    [
+     2.0,
+     19.05
+    ],
+    [
+     471.68,
+     497.12
+    ],
+    [
+     511.57,
+     769.01
+    ]
+   ]
+  },
+  {
+   "name": "demos_5_min",
+   "audience": "demos",
+   "duration": "5 min",
+   "seconds": 300.0,
+   "lines": [
+    "T1",
+    "P1",
+    "P3",
+    "L1",
+    "L2",
+    "L3",
+    "P5",
+    "P6",
+    "P6b",
+    "PS",
+    "P7",
+    "P8",
+    "V1",
+    "U1",
+    "U2",
+    "U3",
+    "U4",
+    "U5",
+    "P9",
+    "P10",
+    "P10b",
+    "P11",
+    "P12",
+    "PL",
+    "PLb",
+    "PLc",
+    "PLd",
+    "P13",
+    "P14",
+    "PW",
+    "F1"
+   ],
+   "file": "variations/demos_5_min.mp4",
+   "poster": "variations/demos_5_min.jpg",
+   "starts": {
+    "T1": 1.9,
+    "P1": 5.98,
+    "P3": 13.77,
+    "L1": 18.95,
+    "L2": 24.83,
+    "L3": 32.84,
+    "P5": 38.57,
+    "P6": 46.18,
+    "P6b": 53.13,
+    "PS": 59.72,
+    "P7": 80.23,
+    "P8": 87.85,
+    "V1": 93.11,
+    "U1": 118.32,
+    "U2": 124.06,
+    "U3": 132.0,
+    "U4": 139.82,
+    "U5": 144.34,
+    "P9": 157.32,
+    "P10": 161.1,
+    "P10b": 166.27,
+    "P11": 238.87,
+    "P12": 243.98,
+    "PL": 252.0,
+    "PLb": 255.41,
+    "PLc": 257.99,
+    "PLd": 261.23,
+    "P13": 266.57,
+    "P14": 278.4,
+    "PW": 281.82,
+    "F1": 284.47
+   },
+   "segments": [
+    [
+     0.1,
+     19.05
+    ],
+    [
+     45.07,
+     64.69
+    ],
+    [
+     131.05,
+     210.8
+    ],
+    [
+     246.64,
+     285.64
+    ],
+    [
+     344.23,
+     471.38
+    ],
+    [
+     754.14,
+     769.6
+    ]
+   ]
+  }
+ ],
+ "durations": [
+  "30 s",
+  "1 min",
+  "2 min",
+  "3 min",
+  "4 min",
+  "5 min"
+ ],
+ "audiences": [
+  "general",
+  "math",
+  "evaluation",
+  "demos"
+ ],
+ "texts": {
+  "T1": "We present MultiCut, a tool for creating video variations at scale.",
+  "P1": "Starting from a single input video, creators often need to create variations for different audiences, such as ones with different durations and topics.",
+  "P3": "However, manually creating these variations is tedious and can become impractical at scale.",
+  "D1": "We introduce the concept of policy-based authoring, where a policy is a reusable specification of one desired quality of the output edit, such as its duration, content, or structure.",
+  "O1b": "MultiCut takes as input a single video and outputs many different output edits based on creator-authored policies.",
+  "O2": "MultiCut preprocesses the input video by transcribing the dialogue and splitting the video into non overlapping clips at the sentence boundary.",
+  "L1": "Our policies act on labels that can be scored by LLMs, to enable expressive customization of editing goals.",
+  "L2": "For example, a creator can define a label for “rating”, where they give their final verdict of the dish.",
+  "L3": "Or define a label for “explicit” to detect clips with profanity.",
+  "L4": "MultiCut can also score graded labels with a score between zero and one, such as how informative a clip is.",
+  "O1": "MultiCut formulates video editing as a mixed-integer linear program to guarantee that every variation satisfies creator-specified constraints, while optimizing for their soft objectives.",
+  "F0": "Formally, the clips of the source video are indexed one to n.",
+  "S1": "Each clip i is then assigned a score s for every label j.",
+  "O3": "The edit is represented as a binary vector x, where clip i is kept if x i equals one.",
+  "P4a": "Every policy is either a hard requirement, such as require exactly fifteen seconds or must end on a clip with the rating label, or a soft objective, such as prefer a duration between ten and twenty seconds or prefer more informative clips.",
+  "P4": "We present a catalog of video editing policies that enables creators to express their editorial intent as formal representations suitable for optimization.",
+  "I1": "Preprocessing uses ffmpeg for audio extraction and rendering, a source separation model to isolate speech, PySceneDetect for scene changes, and Gemini 2.5 Pro for transcription and label scoring. Each variation is solved as a two-stage mixed-integer linear program with PuLP and the CBC solver.",
+  "P5": "Creators can define policies for videos that are exactly fifteen seconds long, ends on rating of the dish, along with other desired qualities.",
+  "P6": "MultiCut converts policies to an optimization problem so that all hard policies are guaranteed while optimizing for soft objectives.",
+  "P6b": "MultiCut maximizes the weighted sum of the soft terms subject to all hard constraints, as a mixed-integer linear program.",
+  "PS": "solving for the optimal arrangement of clips to create an output edit.",
+  "P7": "Once the creator's editorial goals are expressed as concrete policies, they can then vary specific goals for different audiences while reusing the others.",
+  "P8": "Here, they can keep the same structure of ending on a rating, but for a different dish and duration.",
+  "V1": "Here's a variation that is twenty seconds long featuring the cookie dish.",
+  "V2": "Here's a variation that is thirty seconds long featuring the fries dish.",
+  "U1": "One core advantage of expressing intent as reusable policies is that they can be updated at any time.",
+  "U2": "If the creator later realizes that their video include profanity, and wants it removed, they can define one new policy and apply it across all variations.",
+  "U3": "A prior cut that included an explicit clip is re-edited from scratch, optimizing again for the creator's intent, and still lands on exactly thirty seconds.",
+  "U4": "In addition to updating existing policies, creators can define additional dimensions.",
+  "U5": "By taking the existing thirty-five variations and making versions without profanity, versions with different platform formatting, and versions with different subtitle languages baked in, we'll quickly multiply the number of variations to more than thousands of videos.",
+  "R1a": "MultiCut's front end is a single-page web application with a Python FastAPI backend.",
+  "R1b": "The interface is designed to support authoring and reviewing a large space of video variants with a video preview, policy editor, and variation grid.",
+  "R1c": "Reviewing video at the scale of thousands of videos is extremely challenging.",
+  "R2": "To support review, MultiCut organizes all variations in a grid around the policy dimensions. Here, dimensions include different durations, dishes, aspect ratios, and subtitles.",
+  "R3": "Each variant is displayed as a timeline that can be colored with different visualization modes, or lenses, for quick comparison. For instance, visualizing which parts of each cut are tasting footage, or how informative each clip is.",
+  "R4": "As seen here, by coloring clips by the label rating, creators can quickly confirm that their policy for ending each cut on a rating clip has worked, without watching a single video.",
+  "R5": "Selecting several variations in the grid opens a comparison of their clips side by side, and the compare view aligns them clip by clip and lists what differs.",
+  "P9": "MultiCut supports a variety of video types and usage purposes.",
+  "P10": "For example, a streamer can use MultiCut to create many bite-sized content for their shorts channel.",
+  "P10b": "Using live stream recordings ranking different anime, MultiCut can automatically create one-minute summaries for each show, while following the same intro, description, and tier list ranking format.",
+  "P11": "Or, the same hour-long computer music lecture recording can be customized for different audiences.",
+  "P12": "By defining labels and expressing soft objectives to maximize them, different audiences with different backgrounds and interests may get versions that fit their goals.",
+  "PL": "For example, a musician may be interested in more music content,",
+  "PLb": "a programmer might want to see more coding details,",
+  "PLc": "an enrolled student would want to see syllabus and logistics,",
+  "PLd": "while a casual viewer who just wants a sense of what computer music is could focus on big picture content.",
+  "P13": "For researchers, MultiCut can make many 30 seconds and five minute versions of your research teaser with customizable parameters such as more implementation details or study results that different audiences might want to focus on.",
+  "P14": "In fact, this video is also a variation created by MultiCut.",
+  "PW": "To view other variations, please visit our website.",
+  "E1": "To understand how policy-based authoring fits into real-world video editing workflows, we conducted a study with five professional video creators, each with over 15 years of editing experience.",
+  "E1b": "These creators came from diverse production backgrounds, including film, music videos, commercials, documentaries, and social media. All participants had experience delivering multiple variations of the same video, with some working on large-scale campaigns requiring extensive collections of variants.",
+  "E1c": "For example, P2 led a global album campaign for a major pop artist with a couple hundred versions across markets, audiences, durations, and platforms, and P3 produces law firm commercials in up to eighty versions across durations and aspect ratios.",
+  "M6a": "Each session lasted ninety minutes over Zoom. We first interviewed participants about their current workflow, then introduced the system and guided them through an example project. Most of the session was free exploration, in which participants created the outputs they wanted. Each session ended with an interview and a questionnaire.",
+  "M6b": "In the exit questionnaire, participants rated nine statements on a five-point scale.",
+  "N0": "Here are some key findings.",
+  "W1a": "Through interviewing creators on their current workflows and challenges in creating multivariant videos, we learned that it is a real challenge faced by creators today.",
+  "W1b": "Creators expressed the need for more content: P1 described that “Nowadays, the more content the better”, and how they often need to make many variations of their podcast to expand the lifespan of the project.",
+  "W1c": "However, the process of creating this content is extremely time consuming, taking up to half of their time for content creation.",
+  "N2a": "While MultiCut guarantees that hard constraints are satisfied, creators still need to learn how to effectively articulate their editorial intent through policies.",
+  "N2b": "The combination of reliable policy execution and near-instantaneous feedback allowed creators to progressively refine their policies and establish trust in the system over time.",
+  "N2c": "As their confidence grew, creators became more comfortable scaling up production and shifting from exhaustively reviewing every video to selectively inspecting outputs that required their attention.",
+  "N3": "Participants saw opportunities for MultiCut to automate the tedious repetitive work of producing video variations, freeing up more time for the creative aspects of editing they enjoyed the most, such as crafting narratives and establishing emotional hooks.",
+  "E2": "Through authoring video variations with MultiCut, they found that policy-based authoring provided the control and flexibility needed to manage variations at scale, and were excited by the potential of this tool in helping them reduce repetitive and tedious manual work, freeing more of their time for the creative storytelling work they value the most.",
+  "E3": "We performed a technical evaluation by generating 109 video clips using both MultiCut and an agentic editing baseline.",
+  "M5a": "We replicated the dual-agent design of EditDuet, in which a critic agent iteratively corrects the edits of an editor agent. Both agents run on Claude Sonnet 5, with at most five critic rounds.",
+  "M5b": "Both systems received the same source videos, preprocessed transcripts and labels, and editing policies for all one hundred and nine variations.",
+  "M5c": "We found that MultiCut was significantly faster. Each variation took on average less than a second, while the agentic approach took over twelve minutes.",
+  "M5d": "MultiCut was also significantly cheaper. Excluding the tokens used for preprocessing and labeling, MultiCut requires no additional tokens during editing, while the agentic approach used about two and a half million tokens per variation, which is roughly six dollars.",
+  "M5e": "Finally, MultiCut was more reliable. It fulfilled every hard requirement, while the agentic approach missed the exact duration in sixty-five of the one hundred and nine variations and violated a clip dependency in seven.",
+  "M5f": "We also measured perceived quality through two crowdsourced studies on Prolific, with twenty raters each. Raters watched paired outputs from both systems in random order, and rated three statements on a five-point scale.",
+  "M5g": "Across both studies and all three measures, we found no significant difference between MultiCut and the agentic baseline.",
+  "E4": "MultiCut and agentic editing resulted in comparable levels of perceived quality by human raters, while being significantly faster, cheaper, and more reliable in fulfilling hard constraints.",
+  "K1": "Compared to prior work in steering multivariant outputs, MultiCut moves from natural language steering to explicit policies that are verifiable and optimizable to always guarantee consistent control.",
+  "K2": "Beyond video editing, our work also speaks to a broader HCI conversation about controlling creative tools.",
+  "K2b": "Direct manipulation provides great control but can make multivariant authoring tedious and infeasible at scale.",
+  "K2c": "Generative tools, on the other hand, automate much of the process but risk deviating from creator intent, as key decisions are delegated to the system, leaving creators with limited visibility into how these decisions are made and how consistently their intent is applied across outputs.",
+  "K3": "Policy-based authoring offers an intermediate representation of creator intent that is explicit, inspectable, and editable. By making high-level creative goals inspectable and reliably applying them across outputs, policies enable creators to maintain control even as the space of variations grows in scale.",
+  "F1": "Our work points towards a future in which creators author and control large spaces of media variations, enabling content creators to produce variations at previously impractical scales, and new opportunities for how media can be authored, delivered, and experienced.",
+  "TY": "Thank you for watching."
+ }
+}
