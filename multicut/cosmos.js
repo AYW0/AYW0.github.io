@@ -105,7 +105,13 @@ const toggle = () => { if (video.paused || video.ended) video.play().catch(() =>
 $('pp').onclick = toggle; $('big').onclick = toggle; video.onclick = toggle;
 ['play', 'pause', 'ended'].forEach((e) => video.addEventListener(e, setIcon));
 $('mute').onclick = () => { video.muted = !video.muted; $('mute').style.opacity = video.muted ? 0.4 : 0.85; };
-$('fs').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (player.requestFullscreen) player.requestFullscreen(); };
+$('fs').onclick = () => {
+  // iPhone Safari cannot put a page element in fullscreen, only the video itself
+  if (document.fullscreenElement || document.webkitFullscreenElement) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+  const go = player.requestFullscreen || player.webkitRequestFullscreen;
+  if (go) { Promise.resolve(go.call(player)).catch(() => { if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); }); }
+  else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+};
 // the stretches of a focus cut that are about its topic, in the cut's own time
 function focusSpans(c) {
   const lines = F.focus[c.audience]; if (!lines) return [];
