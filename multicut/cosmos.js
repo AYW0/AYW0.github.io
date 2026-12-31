@@ -60,7 +60,7 @@ world.add(new THREE.Points(dust, new THREE.PointsMaterial({ size: 0.2, map: dotT
 // every cut is a star among the particles: a point of light no bigger than the dust. Only when a cut comes forward does
 // its star open into a thin glowing pane with its poster.
 const loader = new THREE.TextureLoader();
-const TITLE = BASE + 'variations/title_poster.jpg?v=1';
+const TITLE = BASE + 'variations/title_poster.jpg?v=31dec';
 const titleTex = loader.load(TITLE); titleTex.colorSpace = THREE.SRGBColorSpace;   // a travelling pane turns into the title slide as it reaches the player
 const CW = 2.2, CH = CW * 9 / 16;
 cells.forEach((c) => {
@@ -131,7 +131,7 @@ function show(c, play) {
   spans = focusSpans(c);
   bar.querySelectorAll('.hl').forEach((e) => e.remove());
   spans.forEach(([s, e]) => { const d = document.createElement('div'); d.className = 'hl'; d.style.cssText = `left:${(100 * s / c.seconds).toFixed(2)}%;width:${(100 * (e - s) / c.seconds).toFixed(2)}%;--c:${col}`; bar.insertBefore(d, fill); });
-  $('tdur').textContent = '/ ' + fmt(c.seconds); $('tcur').textContent = '0:00'; fill.style.width = '0';
+  $('tdur').textContent = '/ ' + fmt(Math.round(c.seconds)); $('tcur').textContent = '0:00'; fill.style.width = '0';
   if (play) video.play().catch(() => {}); setIcon();
   pickNear(); if (typeof markGrid === 'function') markGrid();
   try { history.replaceState(null, '', '#' + c.name.replace(/_/g, '-')); } catch (e) {}
@@ -319,14 +319,14 @@ grid.style.setProperty('--cols', V.durations.length);
 let gh = '<div></div>' + V.durations.map((d) => `<div class="ghead">${d}</div>`).join('');
 V.audiences.forEach((a) => {
   gh += `<div class="rlab" style="--c:${COL[a]}"><i></i>${NAME[a]}</div>`;
-  V.durations.forEach((d) => { const c = byKey[`${a}|${d}`]; gh += c ? `<button class="vthumb" data-key="${c.key}" style="--c:${COL[a]}"><img loading="lazy" src="${BASE + c.poster}" alt=""><span class="len">${fmt(c.seconds)}</span></button>` : '<div></div>'; });
+  V.durations.forEach((d) => { const c = byKey[`${a}|${d}`]; gh += c ? `<button class="vthumb" data-key="${c.key}" style="--c:${COL[a]}"><img loading="lazy" src="${BASE + c.poster}" alt=""><span class="len">${fmt(Math.round(c.seconds))}</span></button>` : '<div></div>'; });
 });
 grid.innerHTML = gh;
 // the grid has its own player, under it
 const gv = $('gvideo'), gn = $('gname');
 const gshow = (c, play) => {
   if (c) { gv.src = BASE + c.file; gv.poster = BASE + c.poster; gn.innerHTML = `<i style="--c:${COL[c.audience]}"></i>${titleOf(c)}`; }
-  else { gv.src = BASE + 'multicut_long_myvoice.mp4'; gv.poster = BASE + 'clips/wall.jpg'; gn.innerHTML = '<i style="--c:#ffffff"></i>Full explainer'; }
+  else { gv.src = BASE + 'multicut_long_myvoice.mp4?v=31dec'; gv.poster = BASE + 'clips/wall.jpg'; gn.innerHTML = '<i style="--c:#ffffff"></i>Full explainer'; }
   grid.querySelectorAll('.vthumb').forEach((b) => b.classList.toggle('on', !!c && b.dataset.key === c.key));
   document.querySelector('.vthumb[data-master]').classList.toggle('on', !c);
   if (play) gv.play().catch(() => {});

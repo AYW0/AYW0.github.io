@@ -1,1 +1,8135 @@
-{"length": 772.6, "voice": "creator", "rate": "", "lines": [{"id": "T1", "text": "We present MultiCut, a tool for creating video variations at scale.", "start": 2.0, "end": 5.38, "take": true, "words": [{"w": "We", "t": 2.0}, {"w": "present", "t": 2.176}, {"w": "MultiCut", "t": 2.571}, {"w": "a", "t": 3.01}, {"w": "tool", "t": 3.141}, {"w": "for", "t": 3.405}, {"w": "creating", "t": 3.624}, {"w": "video", "t": 4.063}, {"w": "variations", "t": 4.37}, {"w": "at", "t": 4.897}, {"w": "scale", "t": 5.073}]}, {"id": "P1", "text": "Starting from a single input video, creators often need to create variations for different audiences, such as ones with different durations and topics.", "start": 6.08, "end": 13.07, "take": true, "words": [{"w": "Starting", "t": 6.08}, {"w": "from", "t": 6.32}, {"w": "a", "t": 6.44}, {"w": "single", "t": 6.56}, {"w": "input", "t": 6.8}, {"w": "video", "t": 7.08}, {"w": "creators", "t": 7.52}, {"w": "often", "t": 8.02}, {"w": "need", "t": 8.3}, {"w": "to", "t": 8.48}, {"w": "create", "t": 8.58}, {"w": "variations", "t": 8.76}, {"w": "for", "t": 9.08}, {"w": "different", "t": 9.56}, {"w": "audiences", "t": 9.78}, {"w": "such", "t": 10.18}, {"w": "as", "t": 10.68}, {"w": "ones", "t": 10.82}, {"w": "with", "t": 11.0}, {"w": "different", "t": 11.2}, {"w": "durations", "t": 11.4}, {"w": "and", "t": 11.94}, {"w": "topics", "t": 12.22}]}, {"id": "P3", "text": "However, manually creating these variations is tedious and can become impractical at scale.", "start": 13.87, "end": 18.66, "take": true, "words": [{"w": "However", "t": 13.87}, {"w": "manually", "t": 14.289}, {"w": "creating", "t": 14.754}, {"w": "these", "t": 15.219}, {"w": "variations", "t": 15.544}, {"w": "is", "t": 16.102}, {"w": "tedious", "t": 16.288}, {"w": "and", "t": 16.707}, {"w": "can", "t": 16.939}, {"w": "become", "t": 17.172}, {"w": "impractical", "t": 17.544}, {"w": "at", "t": 18.148}, {"w": "scale", "t": 18.334}]}, {"id": "D1", "text": "We introduce the concept of policy-based authoring, where a policy is a reusable specification of one desired quality of the output edit, such as its duration, content, or structure.", "start": 19.35, "end": 29.14, "take": true, "words": [{"w": "We", "t": 19.35}, {"w": "introduce", "t": 19.54}, {"w": "the", "t": 20.063}, {"w": "concept", "t": 20.3}, {"w": "of", "t": 20.728}, {"w": "policy-based", "t": 20.918}, {"w": "authoring", "t": 21.536}, {"w": "where", "t": 22.059}, {"w": "a", "t": 22.392}, {"w": "policy", "t": 22.534}, {"w": "is", "t": 22.914}, {"w": "a", "t": 23.104}, {"w": "reusable", "t": 23.247}, {"w": "specification", "t": 23.722}, {"w": "of", "t": 24.435}, {"w": "one", "t": 24.625}, {"w": "desired", "t": 24.863}, {"w": "quality", "t": 25.291}, {"w": "of", "t": 25.718}, {"w": "the", "t": 25.908}, {"w": "output", "t": 26.146}, {"w": "edit", "t": 26.526}, {"w": "such", "t": 26.811}, {"w": "as", "t": 27.096}, {"w": "its", "t": 27.287}, {"w": "duration", "t": 27.524}, {"w": "content", "t": 27.999}, {"w": "or", "t": 28.427}, {"w": "structure", "t": 28.617}]}, {"id": "O1b", "text": "MultiCut takes as input a single video and outputs many different output edits based on creator-authored policies.", "start": 29.74, "end": 35.23, "take": true, "words": [{"w": "MultiCut", "t": 29.74}, {"w": "takes", "t": 30.162}, {"w": "as", "t": 30.458}, {"w": "input", "t": 30.627}, {"w": "a", "t": 30.922}, {"w": "single", "t": 31.049}, {"w": "video", "t": 31.387}, {"w": "and", "t": 31.683}, {"w": "outputs", "t": 31.894}, {"w": "many", "t": 32.274}, {"w": "different", "t": 32.527}, {"w": "output", "t": 32.992}, {"w": "edits", "t": 33.33}, {"w": "based", "t": 33.625}, {"w": "on", "t": 33.921}, {"w": "creator-authored", "t": 34.09}, {"w": "policies", "t": 34.808}]}, {"id": "O2", "text": "MultiCut preprocesses the input video by transcribing the dialogue and splitting the video into non overlapping clips at the sentence boundary.", "start": 35.83, "end": 42.47, "take": true, "words": [{"w": "MultiCut", "t": 35.83}, {"w": "preprocesses", "t": 36.235}, {"w": "the", "t": 36.802}, {"w": "input", "t": 37.004}, {"w": "video", "t": 37.288}, {"w": "by", "t": 37.571}, {"w": "transcribing", "t": 37.733}, {"w": "the", "t": 38.3}, {"w": "dialogue", "t": 38.502}, {"w": "and", "t": 38.907}, {"w": "splitting", "t": 39.11}, {"w": "the", "t": 39.555}, {"w": "video", "t": 39.757}, {"w": "into", "t": 40.041}, {"w": "non", "t": 40.284}, {"w": "overlapping", "t": 40.486}, {"w": "clips", "t": 41.012}, {"w": "at", "t": 41.296}, {"w": "the", "t": 41.458}, {"w": "sentence", "t": 41.66}, {"w": "boundary", "t": 42.065}]}, {"id": "L1", "text": "Our policies act on labels that can be scored by LLMs, to enable expressive customization of editing goals.", "start": 45.07, "end": 50.35, "take": true, "words": [{"w": "Our", "t": 45.07}, {"w": "policies", "t": 45.283}, {"w": "act", "t": 45.709}, {"w": "on", "t": 45.922}, {"w": "labels", "t": 46.092}, {"w": "that", "t": 46.433}, {"w": "can", "t": 46.688}, {"w": "be", "t": 46.901}, {"w": "scored", "t": 47.071}, {"w": "by", "t": 47.412}, {"w": "LLMs", "t": 47.582}, {"w": "to", "t": 47.838}, {"w": "enable", "t": 48.008}, {"w": "expressive", "t": 48.349}, {"w": "customization", "t": 48.86}, {"w": "of", "t": 49.498}, {"w": "editing", "t": 49.669}, {"w": "goals", "t": 50.052}]}, {"id": "L2", "text": "For example, a creator can define a label for “rating”, where they give their final verdict of the dish.", "start": 50.95, "end": 55.66, "take": true, "words": [{"w": "For", "t": 50.95}, {"w": "example", "t": 51.148}, {"w": "a", "t": 51.504}, {"w": "creator", "t": 51.623}, {"w": "can", "t": 51.979}, {"w": "define", "t": 52.177}, {"w": "a", "t": 52.494}, {"w": "label", "t": 52.612}, {"w": "for", "t": 52.889}, {"w": "rating", "t": 53.087}, {"w": "where", "t": 53.404}, {"w": "they", "t": 53.681}, {"w": "give", "t": 53.918}, {"w": "their", "t": 54.156}, {"w": "final", "t": 54.433}, {"w": "verdict", "t": 54.71}, {"w": "of", "t": 55.066}, {"w": "the", "t": 55.225}, {"w": "dish", "t": 55.423}]}, {"id": "L3", "text": "Or define a label for “explicit” to detect clips with profanity.", "start": 58.96, "end": 62.39, "take": true, "words": [{"w": "Or", "t": 58.96}, {"w": "define", "t": 59.148}, {"w": "a", "t": 59.524}, {"w": "label", "t": 59.665}, {"w": "for", "t": 59.994}, {"w": "explicit", "t": 60.229}, {"w": "to", "t": 60.698}, {"w": "detect", "t": 60.886}, {"w": "clips", "t": 61.262}, {"w": "with", "t": 61.591}, {"w": "profanity", "t": 61.873}]}, {"id": "L4", "text": "MultiCut can also score graded labels with a score between zero and one, such as how informative a clip is.", "start": 64.99, "end": 70.43, "take": true, "words": [{"w": "MultiCut", "t": 64.99}, {"w": "can", "t": 65.422}, {"w": "also", "t": 65.638}, {"w": "score", "t": 65.897}, {"w": "graded", "t": 66.199}, {"w": "labels", "t": 66.544}, {"w": "with", "t": 66.89}, {"w": "a", "t": 67.149}, {"w": "score", "t": 67.278}, {"w": "between", "t": 67.58}, {"w": "zero", "t": 67.969}, {"w": "and", "t": 68.228}, {"w": "one", "t": 68.444}, {"w": "such", "t": 68.66}, {"w": "as", "t": 68.919}, {"w": "how", "t": 69.092}, {"w": "informative", "t": 69.307}, {"w": "a", "t": 69.869}, {"w": "clip", "t": 69.998}, {"w": "is", "t": 70.257}]}, {"id": "O1", "text": "MultiCut formulates video editing as a mixed-integer linear program to guarantee that every variation satisfies creator-specified constraints, while optimizing for their soft objectives.", "start": 71.03, "end": 79.67, "take": true, "words": [{"w": "MultiCut", "t": 71.03}, {"w": "formulates", "t": 71.449}, {"w": "video", "t": 71.953}, {"w": "editing", "t": 72.246}, {"w": "as", "t": 72.624}, {"w": "a", "t": 72.792}, {"w": "mixed-integer", "t": 72.917}, {"w": "linear", "t": 73.505}, {"w": "program", "t": 73.84}, {"w": "to", "t": 74.218}, {"w": "guarantee", "t": 74.385}, {"w": "that", "t": 74.847}, {"w": "every", "t": 75.098}, {"w": "variation", "t": 75.392}, {"w": "satisfies", "t": 75.853}, {"w": "creator-specified", "t": 76.315}, {"w": "constraints", "t": 77.07}, {"w": "while", "t": 77.615}, {"w": "optimizing", "t": 77.908}, {"w": "for", "t": 78.412}, {"w": "their", "t": 78.621}, {"w": "soft", "t": 78.915}, {"w": "objectives", "t": 79.167}]}, {"id": "F0", "text": "Formally, the clips of the source video are indexed one to n.", "start": 80.27, "end": 83.36, "take": true, "words": [{"w": "Formally", "t": 80.27}, {"w": "the", "t": 80.699}, {"w": "clips", "t": 80.914}, {"w": "of", "t": 81.214}, {"w": "the", "t": 81.386}, {"w": "source", "t": 81.6}, {"w": "video", "t": 81.944}, {"w": "are", "t": 82.244}, {"w": "indexed", "t": 82.459}, {"w": "one", "t": 82.845}, {"w": "to", "t": 83.06}, {"w": "n", "t": 83.231}]}, {"id": "S1", "text": "Each clip i is then assigned a score s for every label j.", "start": 83.96, "end": 87.1, "take": true, "words": [{"w": "Each", "t": 83.96}, {"w": "clip", "t": 84.229}, {"w": "i", "t": 84.498}, {"w": "is", "t": 84.633}, {"w": "then", "t": 84.812}, {"w": "assigned", "t": 85.081}, {"w": "a", "t": 85.53}, {"w": "score", "t": 85.665}, {"w": "s", "t": 85.979}, {"w": "for", "t": 86.113}, {"w": "every", "t": 86.337}, {"w": "label", "t": 86.651}, {"w": "j", "t": 86.965}]}, {"id": "O3", "text": "The edit is represented as a binary vector x, where clip i is kept if x i equals one.", "start": 87.7, "end": 92.82, "take": true, "words": [{"w": "The", "t": 87.7}, {"w": "edit", "t": 87.949}, {"w": "is", "t": 88.247}, {"w": "represented", "t": 88.446}, {"w": "as", "t": 89.092}, {"w": "a", "t": 89.291}, {"w": "binary", "t": 89.44}, {"w": "vector", "t": 89.837}, {"w": "x", "t": 90.235}, {"w": "where", "t": 90.384}, {"w": "clip", "t": 90.732}, {"w": "i", "t": 91.03}, {"w": "is", "t": 91.18}, {"w": "kept", "t": 91.378}, {"w": "if", "t": 91.677}, {"w": "x", "t": 91.876}, {"w": "i", "t": 92.025}, {"w": "equals", "t": 92.174}, {"w": "one", "t": 92.571}]}, {"id": "P4a", "text": "Every policy is either a hard requirement, such as require exactly fifteen seconds or must end on a clip with the rating label, or a soft objective, such as prefer a duration between ten and twenty seconds or prefer more informative clips.", "start": 93.42, "end": 105.55, "take": true, "words": [{"w": "Every", "t": 93.42}, {"w": "policy", "t": 93.725}, {"w": "is", "t": 94.074}, {"w": "either", "t": 94.249}, {"w": "a", "t": 94.598}, {"w": "hard", "t": 94.729}, {"w": "requirement", "t": 94.991}, {"w": "such", "t": 95.558}, {"w": "as", "t": 95.82}, {"w": "require", "t": 95.994}, {"w": "exactly", "t": 96.387}, {"w": "fifteen", "t": 96.78}, {"w": "seconds", "t": 97.172}, {"w": "or", "t": 97.565}, {"w": "must", "t": 97.74}, {"w": "end", "t": 98.001}, {"w": "on", "t": 98.22}, {"w": "a", "t": 98.394}, {"w": "clip", "t": 98.525}, {"w": "with", "t": 98.787}, {"w": "the", "t": 99.049}, {"w": "rating", "t": 99.267}, {"w": "label", "t": 99.616}, {"w": "or", "t": 99.921}, {"w": "a", "t": 100.096}, {"w": "soft", "t": 100.227}, {"w": "objective", "t": 100.489}, {"w": "such", "t": 100.969}, {"w": "as", "t": 101.23}, {"w": "prefer", "t": 101.405}, {"w": "a", "t": 101.754}, {"w": "duration", "t": 101.885}, {"w": "between", "t": 102.321}, {"w": "ten", "t": 102.714}, {"w": "and", "t": 102.932}, {"w": "twenty", "t": 103.15}, {"w": "seconds", "t": 103.499}, {"w": "or", "t": 103.892}, {"w": "prefer", "t": 104.066}, {"w": "more", "t": 104.416}, {"w": "informative", "t": 104.677}, {"w": "clips", "t": 105.245}]}, {"id": "P4", "text": "We present a catalog of video editing policies that enables creators to express their editorial intent as formal representations suitable for optimization.", "start": 106.15, "end": 113.97, "take": true, "words": [{"w": "We", "t": 106.15}, {"w": "present", "t": 106.327}, {"w": "a", "t": 106.724}, {"w": "catalog", "t": 106.857}, {"w": "of", "t": 107.255}, {"w": "video", "t": 107.431}, {"w": "editing", "t": 107.741}, {"w": "policies", "t": 108.138}, {"w": "that", "t": 108.58}, {"w": "enables", "t": 108.845}, {"w": "creators", "t": 109.243}, {"w": "to", "t": 109.684}, {"w": "express", "t": 109.861}, {"w": "their", "t": 110.259}, {"w": "editorial", "t": 110.568}, {"w": "intent", "t": 111.054}, {"w": "as", "t": 111.408}, {"w": "formal", "t": 111.584}, {"w": "representations", "t": 111.938}, {"w": "suitable", "t": 112.689}, {"w": "for", "t": 113.131}, {"w": "optimization", "t": 113.351}]}, {"id": "I1", "text": "Preprocessing uses ffmpeg for audio extraction and rendering, a source separation model to isolate speech, PySceneDetect for scene changes, and Gemini 2.5 Pro for transcription and label scoring. Each variation is solved as a two-stage mixed-integer linear program with PuLP and the CBC solver.", "start": 114.57, "end": 130.25, "take": true, "words": [{"w": "Preprocessing", "t": 114.57}, {"w": "uses", "t": 115.281}, {"w": "ffmpeg", "t": 115.565}, {"w": "for", "t": 115.944}, {"w": "audio", "t": 116.181}, {"w": "extraction", "t": 116.512}, {"w": "and", "t": 117.081}, {"w": "rendering", "t": 117.318}, {"w": "a", "t": 117.839}, {"w": "source", "t": 117.981}, {"w": "separation", "t": 118.36}, {"w": "model", "t": 118.928}, {"w": "to", "t": 119.26}, {"w": "isolate", "t": 119.449}, {"w": "speech", "t": 119.876}, {"w": "PySceneDetect", "t": 120.255}, {"w": "for", "t": 120.965}, {"w": "scene", "t": 121.202}, {"w": "changes", "t": 121.534}, {"w": "and", "t": 121.96}, {"w": "Gemini", "t": 122.197}, {"w": "2.5", "t": 122.576}, {"w": "Pro", "t": 122.765}, {"w": "for", "t": 123.002}, {"w": "transcription", "t": 123.239}, {"w": "and", "t": 123.95}, {"w": "label", "t": 124.186}, {"w": "scoring", "t": 124.518}, {"w": "Each", "t": 124.944}, {"w": "variation", "t": 125.229}, {"w": "is", "t": 125.75}, {"w": "solved", "t": 125.939}, {"w": "as", "t": 126.318}, {"w": "a", "t": 126.508}, {"w": "two-stage", "t": 126.65}, {"w": "mixed-integer", "t": 127.123}, {"w": "linear", "t": 127.787}, {"w": "program", "t": 128.166}, {"w": "with", "t": 128.592}, {"w": "PuLP", "t": 128.876}, {"w": "and", "t": 129.16}, {"w": "the", "t": 129.397}, {"w": "CBC", "t": 129.634}, {"w": "solver", "t": 129.871}]}, {"id": "P5", "text": "Creators can define policies for videos that are exactly fifteen seconds long, ends on rating of the dish, along with other desired qualities.", "start": 131.05, "end": 137.96, "take": true, "words": [{"w": "Creators", "t": 131.05}, {"w": "can", "t": 131.474}, {"w": "define", "t": 131.686}, {"w": "policies", "t": 132.025}, {"w": "for", "t": 132.449}, {"w": "videos", "t": 132.661}, {"w": "that", "t": 133.0}, {"w": "are", "t": 133.254}, {"w": "exactly", "t": 133.466}, {"w": "fifteen", "t": 133.848}, {"w": "seconds", "t": 134.229}, {"w": "long", "t": 134.611}, {"w": "ends", "t": 134.865}, {"w": "on", "t": 135.12}, {"w": "rating", "t": 135.289}, {"w": "of", "t": 135.628}, {"w": "the", "t": 135.798}, {"w": "dish", "t": 136.01}, {"w": "along", "t": 136.264}, {"w": "with", "t": 136.561}, {"w": "other", "t": 136.815}, {"w": "desired", "t": 137.112}, {"w": "qualities", "t": 137.494}]}, {"id": "P6", "text": "MultiCut converts policies to an optimization problem so that all hard policies are guaranteed while optimizing for soft objectives.", "start": 138.66, "end": 145.01, "take": true, "words": [{"w": "MultiCut", "t": 138.66}, {"w": "converts", "t": 139.081}, {"w": "policies", "t": 139.501}, {"w": "to", "t": 139.922}, {"w": "an", "t": 140.09}, {"w": "optimization", "t": 140.258}, {"w": "problem", "t": 140.847}, {"w": "so", "t": 141.225}, {"w": "that", "t": 141.393}, {"w": "all", "t": 141.646}, {"w": "hard", "t": 141.856}, {"w": "policies", "t": 142.108}, {"w": "are", "t": 142.529}, {"w": "guaranteed", "t": 142.739}, {"w": "while", "t": 143.244}, {"w": "optimizing", "t": 143.538}, {"w": "for", "t": 144.043}, {"w": "soft", "t": 144.253}, {"w": "objectives", "t": 144.505}]}, {"id": "P6b", "text": "MultiCut maximizes the weighted sum of the soft terms subject to all hard constraints, as a mixed-integer linear program.", "start": 145.61, "end": 151.6, "take": true, "words": [{"w": "MultiCut", "t": 145.61}, {"w": "maximizes", "t": 146.044}, {"w": "the", "t": 146.522}, {"w": "weighted", "t": 146.739}, {"w": "sum", "t": 147.173}, {"w": "of", "t": 147.39}, {"w": "the", "t": 147.563}, {"w": "soft", "t": 147.78}, {"w": "terms", "t": 148.041}, {"w": "subject", "t": 148.345}, {"w": "to", "t": 148.735}, {"w": "all", "t": 148.909}, {"w": "hard", "t": 149.126}, {"w": "constraints", "t": 149.386}, {"w": "as", "t": 149.951}, {"w": "a", "t": 150.124}, {"w": "mixed-integer", "t": 150.254}, {"w": "linear", "t": 150.862}, {"w": "program", "t": 151.209}]}, {"id": "PS", "text": "solving for the optimal arrangement of clips to create an output edit.", "start": 152.2, "end": 155.31, "take": true, "words": [{"w": "solving", "t": 152.2}, {"w": "for", "t": 152.541}, {"w": "the", "t": 152.731}, {"w": "optimal", "t": 152.921}, {"w": "arrangement", "t": 153.262}, {"w": "of", "t": 153.755}, {"w": "clips", "t": 153.907}, {"w": "to", "t": 154.172}, {"w": "create", "t": 154.324}, {"w": "an", "t": 154.627}, {"w": "output", "t": 154.779}, {"w": "edit", "t": 155.082}]}, {"id": "P7", "text": "Once the creator's editorial goals are expressed as concrete policies, they can then vary specific goals for different audiences while reusing the others.", "start": 172.71, "end": 179.73, "take": true, "words": [{"w": "Once", "t": 172.71}, {"w": "the", "t": 172.951}, {"w": "creator's", "t": 173.151}, {"w": "editorial", "t": 173.552}, {"w": "goals", "t": 173.994}, {"w": "are", "t": 174.274}, {"w": "expressed", "t": 174.475}, {"w": "as", "t": 174.916}, {"w": "concrete", "t": 175.077}, {"w": "policies", "t": 175.478}, {"w": "they", "t": 175.879}, {"w": "can", "t": 176.12}, {"w": "then", "t": 176.32}, {"w": "vary", "t": 176.561}, {"w": "specific", "t": 176.802}, {"w": "goals", "t": 177.203}, {"w": "for", "t": 177.484}, {"w": "different", "t": 177.684}, {"w": "audiences", "t": 178.125}, {"w": "while", "t": 178.567}, {"w": "reusing", "t": 178.847}, {"w": "the", "t": 179.209}, {"w": "others", "t": 179.409}]}, {"id": "P8", "text": "Here, they can keep the same structure of ending on a rating, but for a different dish and duration.", "start": 180.33, "end": 184.99, "take": true, "words": [{"w": "Here", "t": 180.33}, {"w": "they", "t": 180.569}, {"w": "can", "t": 180.808}, {"w": "keep", "t": 181.007}, {"w": "the", "t": 181.246}, {"w": "same", "t": 181.445}, {"w": "structure", "t": 181.684}, {"w": "of", "t": 182.122}, {"w": "ending", "t": 182.282}, {"w": "on", "t": 182.6}, {"w": "a", "t": 182.76}, {"w": "rating", "t": 182.879}, {"w": "but", "t": 183.198}, {"w": "for", "t": 183.397}, {"w": "a", "t": 183.596}, {"w": "different", "t": 183.715}, {"w": "dish", "t": 184.154}, {"w": "and", "t": 184.393}, {"w": "duration", "t": 184.592}]}, {"id": "V1", "text": "Here's a variation that is twenty seconds long featuring the cookie dish.", "start": 185.59, "end": 188.6, "take": true, "words": [{"w": "Here's", "t": 185.59}, {"w": "a", "t": 185.841}, {"w": "variation", "t": 185.948}, {"w": "that", "t": 186.342}, {"w": "is", "t": 186.557}, {"w": "twenty", "t": 186.701}, {"w": "seconds", "t": 186.987}, {"w": "long", "t": 187.31}, {"w": "featuring", "t": 187.525}, {"w": "the", "t": 187.919}, {"w": "cookie", "t": 188.098}, {"w": "dish", "t": 188.385}]}, {"id": "V2", "text": "Here's a variation that is thirty seconds long featuring the fries dish.", "start": 211.1, "end": 214.14, "take": true, "words": [{"w": "Here's", "t": 211.1}, {"w": "a", "t": 211.356}, {"w": "variation", "t": 211.466}, {"w": "that", "t": 211.869}, {"w": "is", "t": 212.089}, {"w": "thirty", "t": 212.235}, {"w": "seconds", "t": 212.528}, {"w": "long", "t": 212.858}, {"w": "featuring", "t": 213.078}, {"w": "the", "t": 213.481}, {"w": "fries", "t": 213.664}, {"w": "dish", "t": 213.92}]}, {"id": "U1", "text": "One core advantage of expressing intent as reusable policies is that they can be updated at any time.", "start": 246.64, "end": 251.78, "take": true, "words": [{"w": "One", "t": 246.64}, {"w": "core", "t": 246.856}, {"w": "advantage", "t": 247.115}, {"w": "of", "t": 247.59}, {"w": "expressing", "t": 247.763}, {"w": "intent", "t": 248.281}, {"w": "as", "t": 248.627}, {"w": "reusable", "t": 248.8}, {"w": "policies", "t": 249.232}, {"w": "is", "t": 249.664}, {"w": "that", "t": 249.836}, {"w": "they", "t": 250.095}, {"w": "can", "t": 250.355}, {"w": "be", "t": 250.571}, {"w": "updated", "t": 250.743}, {"w": "at", "t": 251.132}, {"w": "any", "t": 251.305}, {"w": "time", "t": 251.521}]}, {"id": "U2", "text": "If the creator later realizes that their video include profanity, and wants it removed, they can define one new policy and apply it across all variations.", "start": 252.38, "end": 259.72, "take": true, "words": [{"w": "If", "t": 252.38}, {"w": "the", "t": 252.545}, {"w": "creator", "t": 252.751}, {"w": "later", "t": 253.122}, {"w": "realizes", "t": 253.411}, {"w": "that", "t": 253.823}, {"w": "their", "t": 254.071}, {"w": "video", "t": 254.359}, {"w": "include", "t": 254.648}, {"w": "profanity", "t": 255.019}, {"w": "and", "t": 255.473}, {"w": "wants", "t": 255.679}, {"w": "it", "t": 255.968}, {"w": "removed", "t": 256.132}, {"w": "they", "t": 256.504}, {"w": "can", "t": 256.751}, {"w": "define", "t": 256.957}, {"w": "one", "t": 257.287}, {"w": "new", "t": 257.493}, {"w": "policy", "t": 257.699}, {"w": "and", "t": 258.029}, {"w": "apply", "t": 258.236}, {"w": "it", "t": 258.524}, {"w": "across", "t": 258.689}, {"w": "all", "t": 259.019}, {"w": "variations", "t": 259.225}]}, {"id": "U3", "text": "A prior cut that included an explicit clip is re-edited from scratch, optimizing again for the creator's intent, and still lands on exactly thirty seconds.", "start": 260.32, "end": 267.54, "take": true, "words": [{"w": "A", "t": 260.32}, {"w": "prior", "t": 260.443}, {"w": "cut", "t": 260.73}, {"w": "that", "t": 260.935}, {"w": "included", "t": 261.181}, {"w": "an", "t": 261.592}, {"w": "explicit", "t": 261.756}, {"w": "clip", "t": 262.166}, {"w": "is", "t": 262.412}, {"w": "re-edited", "t": 262.576}, {"w": "from", "t": 262.986}, {"w": "scratch", "t": 263.233}, {"w": "optimizing", "t": 263.602}, {"w": "again", "t": 264.094}, {"w": "for", "t": 264.381}, {"w": "the", "t": 264.586}, {"w": "creator's", "t": 264.791}, {"w": "intent", "t": 265.202}, {"w": "and", "t": 265.53}, {"w": "still", "t": 265.735}, {"w": "lands", "t": 266.022}, {"w": "on", "t": 266.309}, {"w": "exactly", "t": 266.473}, {"w": "thirty", "t": 266.843}, {"w": "seconds", "t": 267.171}]}, {"id": "U4", "text": "In addition to updating existing policies, creators can define additional dimensions.", "start": 268.14, "end": 272.06, "take": true, "words": [{"w": "In", "t": 268.14}, {"w": "addition", "t": 268.305}, {"w": "to", "t": 268.718}, {"w": "updating", "t": 268.883}, {"w": "existing", "t": 269.295}, {"w": "policies", "t": 269.708}, {"w": "creators", "t": 270.121}, {"w": "can", "t": 270.533}, {"w": "define", "t": 270.74}, {"w": "additional", "t": 271.07}, {"w": "dimensions", "t": 271.565}]}, {"id": "U5", "text": "By taking the existing thirty-five variations and making versions without profanity, versions with different platform formatting, and versions with different subtitle languages baked in, we'll quickly multiply the number of variations to more than thousands of videos.", "start": 272.66, "end": 284.94, "take": true, "words": [{"w": "By", "t": 272.66}, {"w": "taking", "t": 272.824}, {"w": "the", "t": 273.151}, {"w": "existing", "t": 273.356}, {"w": "thirty-five", "t": 273.765}, {"w": "variations", "t": 274.256}, {"w": "and", "t": 274.748}, {"w": "making", "t": 274.952}, {"w": "versions", "t": 275.28}, {"w": "without", "t": 275.689}, {"w": "profanity", "t": 276.057}, {"w": "versions", "t": 276.508}, {"w": "with", "t": 276.917}, {"w": "different", "t": 277.163}, {"w": "platform", "t": 277.613}, {"w": "formatting", "t": 278.022}, {"w": "and", "t": 278.513}, {"w": "versions", "t": 278.718}, {"w": "with", "t": 279.127}, {"w": "different", "t": 279.373}, {"w": "subtitle", "t": 279.823}, {"w": "languages", "t": 280.233}, {"w": "baked", "t": 280.683}, {"w": "in", "t": 280.969}, {"w": "we'll", "t": 281.133}, {"w": "quickly", "t": 281.379}, {"w": "multiply", "t": 281.747}, {"w": "the", "t": 282.157}, {"w": "number", "t": 282.361}, {"w": "of", "t": 282.689}, {"w": "variations", "t": 282.852}, {"w": "to", "t": 283.344}, {"w": "more", "t": 283.507}, {"w": "than", "t": 283.753}, {"w": "thousands", "t": 283.999}, {"w": "of", "t": 284.449}, {"w": "videos", "t": 284.613}]}, {"id": "R1a", "text": "MultiCut's front end is a single-page web application with a Python FastAPI backend.", "start": 285.94, "end": 290.43, "take": true, "words": [{"w": "MultiCut's", "t": 285.94}, {"w": "front", "t": 286.46}, {"w": "end", "t": 286.791}, {"w": "is", "t": 287.027}, {"w": "a", "t": 287.216}, {"w": "single-page", "t": 287.358}, {"w": "web", "t": 287.925}, {"w": "application", "t": 288.161}, {"w": "with", "t": 288.776}, {"w": "a", "t": 289.059}, {"w": "Python", "t": 289.201}, {"w": "FastAPI", "t": 289.579}, {"w": "backend", "t": 290.005}]}, {"id": "R1b", "text": "The interface is designed to support authoring and reviewing a large space of video variants with a video preview, policy editor, and variation grid.", "start": 291.03, "end": 299.74, "take": true, "words": [{"w": "The", "t": 291.03}, {"w": "interface", "t": 291.285}, {"w": "is", "t": 291.845}, {"w": "designed", "t": 292.049}, {"w": "to", "t": 292.558}, {"w": "support", "t": 292.762}, {"w": "authoring", "t": 293.22}, {"w": "and", "t": 293.781}, {"w": "reviewing", "t": 294.035}, {"w": "a", "t": 294.595}, {"w": "large", "t": 294.748}, {"w": "space", "t": 295.105}, {"w": "of", "t": 295.461}, {"w": "video", "t": 295.665}, {"w": "variants", "t": 296.022}, {"w": "with", "t": 296.531}, {"w": "a", "t": 296.837}, {"w": "video", "t": 296.989}, {"w": "preview", "t": 297.346}, {"w": "policy", "t": 297.804}, {"w": "editor", "t": 298.212}, {"w": "and", "t": 298.619}, {"w": "variation", "t": 298.874}, {"w": "grid", "t": 299.434}]}, {"id": "R1c", "text": "Reviewing video at the scale of thousands of videos is extremely challenging.", "start": 300.34, "end": 303.56, "take": true, "words": [{"w": "Reviewing", "t": 300.34}, {"w": "video", "t": 300.738}, {"w": "at", "t": 300.991}, {"w": "the", "t": 301.136}, {"w": "scale", "t": 301.317}, {"w": "of", "t": 301.57}, {"w": "thousands", "t": 301.715}, {"w": "of", "t": 302.113}, {"w": "videos", "t": 302.258}, {"w": "is", "t": 302.547}, {"w": "extremely", "t": 302.692}, {"w": "challenging", "t": 303.09}]}, {"id": "R2", "text": "To support review, MultiCut organizes all variations in a grid around the policy dimensions. Here, dimensions include different durations, dishes, aspect ratios, and subtitles.", "start": 304.16, "end": 314.35, "take": true, "words": [{"w": "To", "t": 304.16}, {"w": "support", "t": 304.37}, {"w": "review", "t": 304.843}, {"w": "MultiCut", "t": 305.263}, {"w": "organizes", "t": 305.788}, {"w": "all", "t": 306.366}, {"w": "variations", "t": 306.629}, {"w": "in", "t": 307.259}, {"w": "a", "t": 307.469}, {"w": "grid", "t": 307.627}, {"w": "around", "t": 307.942}, {"w": "the", "t": 308.362}, {"w": "policy", "t": 308.625}, {"w": "dimensions", "t": 309.045}, {"w": "Here", "t": 309.675}, {"w": "dimensions", "t": 309.99}, {"w": "include", "t": 310.621}, {"w": "different", "t": 311.093}, {"w": "durations", "t": 311.671}, {"w": "dishes", "t": 312.249}, {"w": "aspect", "t": 312.669}, {"w": "ratios", "t": 313.089}, {"w": "and", "t": 313.51}, {"w": "subtitles", "t": 313.772}]}, {"id": "R3", "text": "Each variant is displayed as a timeline that can be colored with different visualization modes, or lenses, for quick comparison. For instance, visualizing which parts of each cut are tasting footage, or how informative each clip is.", "start": 314.95, "end": 326.14, "take": true, "words": [{"w": "Each", "t": 314.95}, {"w": "variant", "t": 315.204}, {"w": "is", "t": 315.586}, {"w": "displayed", "t": 315.755}, {"w": "as", "t": 316.222}, {"w": "a", "t": 316.391}, {"w": "timeline", "t": 316.518}, {"w": "that", "t": 316.942}, {"w": "can", "t": 317.196}, {"w": "be", "t": 317.408}, {"w": "colored", "t": 317.578}, {"w": "with", "t": 317.959}, {"w": "different", "t": 318.214}, {"w": "visualization", "t": 318.68}, {"w": "modes", "t": 319.316}, {"w": "or", "t": 319.612}, {"w": "lenses", "t": 319.782}, {"w": "for", "t": 320.121}, {"w": "quick", "t": 320.333}, {"w": "comparison", "t": 320.63}, {"w": "For", "t": 321.138}, {"w": "instance", "t": 321.35}, {"w": "visualizing", "t": 321.774}, {"w": "which", "t": 322.325}, {"w": "parts", "t": 322.622}, {"w": "of", "t": 322.919}, {"w": "each", "t": 323.088}, {"w": "cut", "t": 323.343}, {"w": "are", "t": 323.554}, {"w": "tasting", "t": 323.766}, {"w": "footage", "t": 324.148}, {"w": "or", "t": 324.529}, {"w": "how", "t": 324.699}, {"w": "informative", "t": 324.911}, {"w": "each", "t": 325.462}, {"w": "clip", "t": 325.716}, {"w": "is", "t": 325.97}]}, {"id": "R4", "text": "As seen here, by coloring clips by the label rating, creators can quickly confirm that their policy for ending each cut on a rating clip has worked, without watching a single video.", "start": 326.74, "end": 335.36, "take": true, "words": [{"w": "As", "t": 326.74}, {"w": "seen", "t": 326.904}, {"w": "here", "t": 327.15}, {"w": "by", "t": 327.397}, {"w": "coloring", "t": 327.561}, {"w": "clips", "t": 327.971}, {"w": "by", "t": 328.259}, {"w": "the", "t": 328.423}, {"w": "label", "t": 328.628}, {"w": "rating", "t": 328.916}, {"w": "creators", "t": 329.244}, {"w": "can", "t": 329.654}, {"w": "quickly", "t": 329.86}, {"w": "confirm", "t": 330.229}, {"w": "that", "t": 330.598}, {"w": "their", "t": 330.845}, {"w": "policy", "t": 331.132}, {"w": "for", "t": 331.46}, {"w": "ending", "t": 331.666}, {"w": "each", "t": 331.994}, {"w": "cut", "t": 332.24}, {"w": "on", "t": 332.446}, {"w": "a", "t": 332.61}, {"w": "rating", "t": 332.733}, {"w": "clip", "t": 333.061}, {"w": "has", "t": 333.308}, {"w": "worked", "t": 333.513}, {"w": "without", "t": 333.841}, {"w": "watching", "t": 334.211}, {"w": "a", "t": 334.621}, {"w": "single", "t": 334.744}, {"w": "video", "t": 335.073}]}, {"id": "R5", "text": "Selecting several variations in the grid opens a comparison of their clips side by side, and the compare view aligns them clip by clip and lists what differs.", "start": 335.96, "end": 343.44, "take": true, "words": [{"w": "Selecting", "t": 335.96}, {"w": "several", "t": 336.405}, {"w": "variations", "t": 336.769}, {"w": "in", "t": 337.254}, {"w": "the", "t": 337.416}, {"w": "grid", "t": 337.618}, {"w": "opens", "t": 337.86}, {"w": "a", "t": 338.143}, {"w": "comparison", "t": 338.265}, {"w": "of", "t": 338.75}, {"w": "their", "t": 338.912}, {"w": "clips", "t": 339.195}, {"w": "side", "t": 339.478}, {"w": "by", "t": 339.72}, {"w": "side", "t": 339.882}, {"w": "and", "t": 340.125}, {"w": "the", "t": 340.327}, {"w": "compare", "t": 340.529}, {"w": "view", "t": 340.893}, {"w": "aligns", "t": 341.135}, {"w": "them", "t": 341.459}, {"w": "clip", "t": 341.701}, {"w": "by", "t": 341.944}, {"w": "clip", "t": 342.106}, {"w": "and", "t": 342.348}, {"w": "lists", "t": 342.55}, {"w": "what", "t": 342.834}, {"w": "differs", "t": 343.076}]}, {"id": "P9", "text": "MultiCut supports a variety of video types and usage purposes.", "start": 344.23, "end": 347.41, "take": true, "words": [{"w": "MultiCut", "t": 344.23}, {"w": "supports", "t": 344.672}, {"w": "a", "t": 345.113}, {"w": "variety", "t": 345.246}, {"w": "of", "t": 345.643}, {"w": "video", "t": 345.82}, {"w": "types", "t": 346.129}, {"w": "and", "t": 346.438}, {"w": "usage", "t": 346.659}, {"w": "purposes", "t": 346.968}]}, {"id": "P10", "text": "For example, a streamer can use MultiCut to create many bite-sized content for their shorts channel.", "start": 348.01, "end": 352.58, "take": true, "words": [{"w": "For", "t": 348.01}, {"w": "example", "t": 348.21}, {"w": "a", "t": 348.571}, {"w": "streamer", "t": 348.691}, {"w": "can", "t": 349.092}, {"w": "use", "t": 349.293}, {"w": "MultiCut", "t": 349.493}, {"w": "to", "t": 349.894}, {"w": "create", "t": 350.054}, {"w": "many", "t": 350.375}, {"w": "bite-sized", "t": 350.616}, {"w": "content", "t": 351.057}, {"w": "for", "t": 351.417}, {"w": "their", "t": 351.618}, {"w": "shorts", "t": 351.899}, {"w": "channel", "t": 352.219}]}, {"id": "P10b", "text": "Using live stream recordings ranking different anime, MultiCut can automatically create one-minute summaries for each show, while following the same intro, description, and tier list ranking format.", "start": 353.18, "end": 362.78, "take": true, "words": [{"w": "Using", "t": 353.18}, {"w": "live", "t": 353.485}, {"w": "stream", "t": 353.747}, {"w": "recordings", "t": 354.096}, {"w": "ranking", "t": 354.62}, {"w": "different", "t": 355.013}, {"w": "anime", "t": 355.493}, {"w": "MultiCut", "t": 355.798}, {"w": "can", "t": 356.235}, {"w": "automatically", "t": 356.453}, {"w": "create", "t": 357.107}, {"w": "one-minute", "t": 357.456}, {"w": "summaries", "t": 357.936}, {"w": "for", "t": 358.416}, {"w": "each", "t": 358.635}, {"w": "show", "t": 358.896}, {"w": "while", "t": 359.158}, {"w": "following", "t": 359.464}, {"w": "the", "t": 359.944}, {"w": "same", "t": 360.162}, {"w": "intro", "t": 360.424}, {"w": "description", "t": 360.729}, {"w": "and", "t": 361.296}, {"w": "tier", "t": 361.515}, {"w": "list", "t": 361.776}, {"w": "ranking", "t": 362.038}, {"w": "format", "t": 362.431}]}, {"id": "P11", "text": "Or, the same hour-long computer music lecture recording can be customized for different audiences.", "start": 425.78, "end": 430.29, "take": true, "words": [{"w": "Or", "t": 425.78}, {"w": "the", "t": 425.944}, {"w": "same", "t": 426.149}, {"w": "hour-long", "t": 426.395}, {"w": "computer", "t": 426.805}, {"w": "music", "t": 427.215}, {"w": "lecture", "t": 427.502}, {"w": "recording", "t": 427.871}, {"w": "can", "t": 428.322}, {"w": "be", "t": 428.527}, {"w": "customized", "t": 428.691}, {"w": "for", "t": 429.183}, {"w": "different", "t": 429.388}, {"w": "audiences", "t": 429.839}]}, {"id": "P12", "text": "By defining labels and expressing soft objectives to maximize them, different audiences with different backgrounds and interests may get versions that fit their goals.", "start": 430.89, "end": 438.31, "take": true, "words": [{"w": "By", "t": 430.89}, {"w": "defining", "t": 431.046}, {"w": "labels", "t": 431.437}, {"w": "and", "t": 431.749}, {"w": "expressing", "t": 431.944}, {"w": "soft", "t": 432.413}, {"w": "objectives", "t": 432.647}, {"w": "to", "t": 433.116}, {"w": "maximize", "t": 433.272}, {"w": "them", "t": 433.663}, {"w": "different", "t": 433.897}, {"w": "audiences", "t": 434.327}, {"w": "with", "t": 434.756}, {"w": "different", "t": 434.991}, {"w": "backgrounds", "t": 435.42}, {"w": "and", "t": 435.928}, {"w": "interests", "t": 436.123}, {"w": "may", "t": 436.553}, {"w": "get", "t": 436.748}, {"w": "versions", "t": 436.943}, {"w": "that", "t": 437.334}, {"w": "fit", "t": 437.568}, {"w": "their", "t": 437.763}, {"w": "goals", "t": 438.037}]}, {"id": "PL", "text": "For example, a musician may be interested in more music content,", "start": 438.91, "end": 441.87, "take": true, "words": [{"w": "For", "t": 438.91}, {"w": "example", "t": 439.11}, {"w": "a", "t": 439.47}, {"w": "musician", "t": 439.59}, {"w": "may", "t": 439.99}, {"w": "be", "t": 440.19}, {"w": "interested", "t": 440.35}, {"w": "in", "t": 440.83}, {"w": "more", "t": 440.99}, {"w": "music", "t": 441.23}, {"w": "content", "t": 441.51}]}, {"id": "PLb", "text": "a programmer might want to see more coding details,", "start": 442.32, "end": 444.45, "take": true, "words": [{"w": "a", "t": 442.32}, {"w": "programmer", "t": 442.426}, {"w": "might", "t": 442.852}, {"w": "want", "t": 443.101}, {"w": "to", "t": 443.314}, {"w": "see", "t": 443.456}, {"w": "more", "t": 443.634}, {"w": "coding", "t": 443.846}, {"w": "details", "t": 444.13}]}, {"id": "PLc", "text": "an enrolled student would want to see syllabus and logistics,", "start": 444.9, "end": 447.69, "take": true, "words": [{"w": "an", "t": 444.9}, {"w": "enrolled", "t": 445.057}, {"w": "student", "t": 445.45}, {"w": "would", "t": 445.804}, {"w": "want", "t": 446.079}, {"w": "to", "t": 446.315}, {"w": "see", "t": 446.472}, {"w": "syllabus", "t": 446.668}, {"w": "and", "t": 447.061}, {"w": "logistics", "t": 447.258}]}, {"id": "PLd", "text": "while a casual viewer who just wants a sense of what computer music is could focus on big picture content.", "start": 448.14, "end": 452.68, "take": true, "words": [{"w": "while", "t": 448.14}, {"w": "a", "t": 448.392}, {"w": "casual", "t": 448.5}, {"w": "viewer", "t": 448.789}, {"w": "who", "t": 449.077}, {"w": "just", "t": 449.257}, {"w": "wants", "t": 449.473}, {"w": "a", "t": 449.725}, {"w": "sense", "t": 449.833}, {"w": "of", "t": 450.086}, {"w": "what", "t": 450.23}, {"w": "computer", "t": 450.446}, {"w": "music", "t": 450.806}, {"w": "is", "t": 451.059}, {"w": "could", "t": 451.203}, {"w": "focus", "t": 451.455}, {"w": "on", "t": 451.707}, {"w": "big", "t": 451.851}, {"w": "picture", "t": 452.031}, {"w": "content", "t": 452.356}]}, {"id": "P13", "text": "For researchers, MultiCut can make many 30 seconds and five minute versions of your research teaser with customizable parameters such as more implementation details or study results that different audiences might want to focus on.", "start": 453.48, "end": 464.71, "take": true, "words": [{"w": "For", "t": 453.48}, {"w": "researchers", "t": 453.694}, {"w": "MultiCut", "t": 454.252}, {"w": "can", "t": 454.68}, {"w": "make", "t": 454.894}, {"w": "many", "t": 455.152}, {"w": "30 seconds", "t": 455.409}, {"w": "and", "t": 455.88}, {"w": "five", "t": 456.095}, {"w": "minute", "t": 456.352}, {"w": "versions", "t": 456.695}, {"w": "of", "t": 457.123}, {"w": "your", "t": 457.295}, {"w": "research", "t": 457.552}, {"w": "teaser", "t": 457.981}, {"w": "with", "t": 458.323}, {"w": "customizable", "t": 458.581}, {"w": "parameters", "t": 459.181}, {"w": "such", "t": 459.695}, {"w": "as", "t": 459.952}, {"w": "more", "t": 460.124}, {"w": "implementation", "t": 460.381}, {"w": "details", "t": 461.067}, {"w": "or", "t": 461.452}, {"w": "study", "t": 461.624}, {"w": "results", "t": 461.924}, {"w": "that", "t": 462.31}, {"w": "different", "t": 462.567}, {"w": "audiences", "t": 463.038}, {"w": "might", "t": 463.51}, {"w": "want", "t": 463.81}, {"w": "to", "t": 464.067}, {"w": "focus", "t": 464.239}, {"w": "on", "t": 464.539}]}, {"id": "P14", "text": "In fact, this video is also a variation created by MultiCut.", "start": 465.31, "end": 468.13, "take": true, "words": [{"w": "In", "t": 465.31}, {"w": "fact", "t": 465.471}, {"w": "this", "t": 465.713}, {"w": "video", "t": 465.955}, {"w": "is", "t": 466.237}, {"w": "also", "t": 466.398}, {"w": "a", "t": 466.639}, {"w": "variation", "t": 466.76}, {"w": "created", "t": 467.203}, {"w": "by", "t": 467.566}, {"w": "MultiCut", "t": 467.727}]}, {"id": "PW", "text": "To view other variations, please visit our website.", "start": 468.73, "end": 470.89, "take": true, "words": [{"w": "To", "t": 468.73}, {"w": "view", "t": 468.879}, {"w": "other", "t": 469.102}, {"w": "variations", "t": 469.363}, {"w": "please", "t": 469.81}, {"w": "visit", "t": 470.108}, {"w": "our", "t": 470.369}, {"w": "website", "t": 470.555}]}, {"id": "E1", "text": "To understand how policy-based authoring fits into real-world video editing workflows, we conducted a study with five professional video creators, each with over 15 years of editing experience.", "start": 471.68, "end": 480.91, "take": true, "words": [{"w": "To", "t": 471.68}, {"w": "understand", "t": 471.852}, {"w": "how", "t": 472.367}, {"w": "policy-based", "t": 472.582}, {"w": "authoring", "t": 473.14}, {"w": "fits", "t": 473.612}, {"w": "into", "t": 473.869}, {"w": "real-world", "t": 474.127}, {"w": "video", "t": 474.599}, {"w": "editing", "t": 474.9}, {"w": "workflows", "t": 475.286}, {"w": "we", "t": 475.758}, {"w": "conducted", "t": 475.93}, {"w": "a", "t": 476.402}, {"w": "study", "t": 476.531}, {"w": "with", "t": 476.832}, {"w": "five", "t": 477.089}, {"w": "professional", "t": 477.347}, {"w": "video", "t": 477.948}, {"w": "creators", "t": 478.248}, {"w": "each", "t": 478.678}, {"w": "with", "t": 478.935}, {"w": "over", "t": 479.193}, {"w": "15 years", "t": 479.45}, {"w": "of", "t": 479.837}, {"w": "editing", "t": 480.008}, {"w": "experience", "t": 480.395}]}, {"id": "E1b", "text": "These creators came from diverse production backgrounds, including film, music videos, commercials, documentaries, and social media. All participants had experience delivering multiple variations of the same video, with some working on large-scale campaigns requiring extensive collections of variants.", "start": 481.51, "end": 496.82, "take": true, "words": [{"w": "These", "t": 481.51}, {"w": "creators", "t": 481.833}, {"w": "came", "t": 482.294}, {"w": "from", "t": 482.571}, {"w": "diverse", "t": 482.847}, {"w": "production", "t": 483.262}, {"w": "backgrounds", "t": 483.816}, {"w": "including", "t": 484.415}, {"w": "film", "t": 484.922}, {"w": "music", "t": 485.199}, {"w": "videos", "t": 485.522}, {"w": "commercials", "t": 485.891}, {"w": "documentaries", "t": 486.49}, {"w": "and", "t": 487.182}, {"w": "social", "t": 487.413}, {"w": "media", "t": 487.782}, {"w": "All", "t": 488.104}, {"w": "participants", "t": 488.335}, {"w": "had", "t": 488.981}, {"w": "experience", "t": 489.211}, {"w": "delivering", "t": 489.764}, {"w": "multiple", "t": 490.318}, {"w": "variations", "t": 490.779}, {"w": "of", "t": 491.332}, {"w": "the", "t": 491.517}, {"w": "same", "t": 491.747}, {"w": "video", "t": 492.024}, {"w": "with", "t": 492.347}, {"w": "some", "t": 492.624}, {"w": "working", "t": 492.9}, {"w": "on", "t": 493.315}, {"w": "large-scale", "t": 493.5}, {"w": "campaigns", "t": 494.053}, {"w": "requiring", "t": 494.56}, {"w": "extensive", "t": 495.068}, {"w": "collections", "t": 495.575}, {"w": "of", "t": 496.174}, {"w": "variants", "t": 496.359}]}, {"id": "E1c", "text": "For example, P2 led a global album campaign for a major pop artist with a couple hundred versions across markets, audiences, durations, and platforms, and P3 produces law firm commercials in up to eighty versions across durations and aspect ratios.", "start": 497.42, "end": 510.97, "take": true, "words": [{"w": "For", "t": 497.42}, {"w": "example", "t": 497.659}, {"w": "P2", "t": 498.09}, {"w": "led", "t": 498.282}, {"w": "a", "t": 498.521}, {"w": "global", "t": 498.665}, {"w": "album", "t": 499.048}, {"w": "campaign", "t": 499.383}, {"w": "for", "t": 499.862}, {"w": "a", "t": 500.101}, {"w": "major", "t": 500.245}, {"w": "pop", "t": 500.58}, {"w": "artist", "t": 500.819}, {"w": "with", "t": 501.203}, {"w": "a", "t": 501.49}, {"w": "couple", "t": 501.633}, {"w": "hundred", "t": 502.016}, {"w": "versions", "t": 502.447}, {"w": "across", "t": 502.926}, {"w": "markets", "t": 503.309}, {"w": "audiences", "t": 503.74}, {"w": "durations", "t": 504.267}, {"w": "and", "t": 504.793}, {"w": "platforms", "t": 505.033}, {"w": "and", "t": 505.56}, {"w": "P3", "t": 505.799}, {"w": "produces", "t": 505.99}, {"w": "law", "t": 506.469}, {"w": "firm", "t": 506.709}, {"w": "commercials", "t": 506.996}, {"w": "in", "t": 507.618}, {"w": "up", "t": 507.81}, {"w": "to", "t": 508.001}, {"w": "eighty", "t": 508.193}, {"w": "versions", "t": 508.576}, {"w": "across", "t": 509.055}, {"w": "durations", "t": 509.438}, {"w": "and", "t": 509.965}, {"w": "aspect", "t": 510.204}, {"w": "ratios", "t": 510.587}]}, {"id": "M6a", "text": "Each session lasted ninety minutes over Zoom. We first interviewed participants about their current workflow, then introduced the system and guided them through an example project. Most of the session was free exploration, in which participants created the outputs they wanted. Each session ended with an interview and a questionnaire.", "start": 511.57, "end": 527.26, "take": true, "words": [{"w": "Each", "t": 511.57}, {"w": "session", "t": 511.818}, {"w": "lasted", "t": 512.189}, {"w": "ninety", "t": 512.52}, {"w": "minutes", "t": 512.85}, {"w": "over", "t": 513.222}, {"w": "Zoom", "t": 513.469}, {"w": "We", "t": 513.717}, {"w": "first", "t": 513.882}, {"w": "interviewed", "t": 514.171}, {"w": "participants", "t": 514.708}, {"w": "about", "t": 515.286}, {"w": "their", "t": 515.575}, {"w": "current", "t": 515.864}, {"w": "workflow", "t": 516.236}, {"w": "then", "t": 516.649}, {"w": "introduced", "t": 516.896}, {"w": "the", "t": 517.392}, {"w": "system", "t": 517.598}, {"w": "and", "t": 517.929}, {"w": "guided", "t": 518.135}, {"w": "them", "t": 518.465}, {"w": "through", "t": 518.713}, {"w": "an", "t": 519.085}, {"w": "example", "t": 519.25}, {"w": "project", "t": 519.621}, {"w": "Most", "t": 519.993}, {"w": "of", "t": 520.241}, {"w": "the", "t": 520.406}, {"w": "session", "t": 520.612}, {"w": "was", "t": 520.984}, {"w": "free", "t": 521.19}, {"w": "exploration", "t": 521.438}, {"w": "in", "t": 521.975}, {"w": "which", "t": 522.14}, {"w": "participants", "t": 522.429}, {"w": "created", "t": 523.007}, {"w": "the", "t": 523.379}, {"w": "outputs", "t": 523.585}, {"w": "they", "t": 523.957}, {"w": "wanted", "t": 524.205}, {"w": "Each", "t": 524.535}, {"w": "session", "t": 524.783}, {"w": "ended", "t": 525.154}, {"w": "with", "t": 525.443}, {"w": "an", "t": 525.691}, {"w": "interview", "t": 525.856}, {"w": "and", "t": 526.31}, {"w": "a", "t": 526.517}, {"w": "questionnaire", "t": 526.641}]}, {"id": "M6b", "text": "In the exit questionnaire, participants rated nine statements on a five-point scale.", "start": 527.86, "end": 531.39, "take": true, "words": [{"w": "In", "t": 527.86}, {"w": "the", "t": 528.01}, {"w": "exit", "t": 528.198}, {"w": "questionnaire", "t": 528.423}, {"w": "participants", "t": 528.987}, {"w": "rated", "t": 529.512}, {"w": "nine", "t": 529.775}, {"w": "statements", "t": 530.001}, {"w": "on", "t": 530.451}, {"w": "a", "t": 530.601}, {"w": "five-point", "t": 530.714}, {"w": "scale", "t": 531.127}]}, {"id": "N0", "text": "Here are some key findings.", "start": 531.99, "end": 533.2, "take": true, "words": [{"w": "Here", "t": 531.99}, {"w": "are", "t": 532.217}, {"w": "some", "t": 532.406}, {"w": "key", "t": 532.633}, {"w": "findings", "t": 532.822}]}, {"id": "W1a", "text": "Through interviewing creators on their current workflows and challenges in creating multivariant videos, we learned that it is a real challenge faced by creators today.", "start": 533.8, "end": 540.93, "take": true, "words": [{"w": "Through", "t": 533.8}, {"w": "interviewing", "t": 534.134}, {"w": "creators", "t": 534.654}, {"w": "on", "t": 535.025}, {"w": "their", "t": 535.174}, {"w": "current", "t": 535.434}, {"w": "workflows", "t": 535.768}, {"w": "and", "t": 536.177}, {"w": "challenges", "t": 536.362}, {"w": "in", "t": 536.808}, {"w": "creating", "t": 536.957}, {"w": "multivariant", "t": 537.328}, {"w": "videos", "t": 537.848}, {"w": "we", "t": 538.145}, {"w": "learned", "t": 538.293}, {"w": "that", "t": 538.628}, {"w": "it", "t": 538.85}, {"w": "is", "t": 538.999}, {"w": "a", "t": 539.148}, {"w": "real", "t": 539.259}, {"w": "challenge", "t": 539.482}, {"w": "faced", "t": 539.89}, {"w": "by", "t": 540.15}, {"w": "creators", "t": 540.299}, {"w": "today", "t": 540.67}]}, {"id": "W1b", "text": "Creators expressed the need for more content: P1 described that “Nowadays, the more content the better”, and how they often need to make many variations of their podcast to expand the lifespan of the project.", "start": 541.53, "end": 550.91, "take": true, "words": [{"w": "Creators", "t": 541.53}, {"w": "expressed", "t": 541.924}, {"w": "the", "t": 542.358}, {"w": "need", "t": 542.555}, {"w": "for", "t": 542.791}, {"w": "more", "t": 542.988}, {"w": "content", "t": 543.225}, {"w": "P1", "t": 543.579}, {"w": "described", "t": 543.737}, {"w": "that", "t": 544.171}, {"w": "Nowadays", "t": 544.407}, {"w": "the", "t": 544.801}, {"w": "more", "t": 544.998}, {"w": "content", "t": 545.235}, {"w": "the", "t": 545.589}, {"w": "better", "t": 545.786}, {"w": "and", "t": 546.102}, {"w": "how", "t": 546.299}, {"w": "they", "t": 546.496}, {"w": "often", "t": 546.732}, {"w": "need", "t": 547.008}, {"w": "to", "t": 547.245}, {"w": "make", "t": 547.402}, {"w": "many", "t": 547.639}, {"w": "variations", "t": 547.875}, {"w": "of", "t": 548.348}, {"w": "their", "t": 548.506}, {"w": "podcast", "t": 548.782}, {"w": "to", "t": 549.136}, {"w": "expand", "t": 549.294}, {"w": "the", "t": 549.609}, {"w": "lifespan", "t": 549.806}, {"w": "of", "t": 550.201}, {"w": "the", "t": 550.358}, {"w": "project", "t": 550.555}]}, {"id": "W1c", "text": "However, the process of creating this content is extremely time consuming, taking up to half of their time for content creation.", "start": 551.51, "end": 557.32, "take": true, "words": [{"w": "However", "t": 551.51}, {"w": "the", "t": 551.866}, {"w": "process", "t": 552.063}, {"w": "of", "t": 552.419}, {"w": "creating", "t": 552.577}, {"w": "this", "t": 552.972}, {"w": "content", "t": 553.21}, {"w": "is", "t": 553.565}, {"w": "extremely", "t": 553.723}, {"w": "time", "t": 554.158}, {"w": "consuming", "t": 554.395}, {"w": "taking", "t": 554.83}, {"w": "up", "t": 555.146}, {"w": "to", "t": 555.304}, {"w": "half", "t": 555.462}, {"w": "of", "t": 555.7}, {"w": "their", "t": 555.858}, {"w": "time", "t": 556.134}, {"w": "for", "t": 556.371}, {"w": "content", "t": 556.569}, {"w": "creation", "t": 556.925}]}, {"id": "N2a", "text": "While MultiCut guarantees that hard constraints are satisfied, creators still need to learn how to effectively articulate their editorial intent through policies.", "start": 557.92, "end": 565.64, "take": true, "words": [{"w": "While", "t": 557.92}, {"w": "MultiCut", "t": 558.215}, {"w": "guarantees", "t": 558.637}, {"w": "that", "t": 559.143}, {"w": "hard", "t": 559.397}, {"w": "constraints", "t": 559.65}, {"w": "are", "t": 560.198}, {"w": "satisfied", "t": 560.409}, {"w": "creators", "t": 560.873}, {"w": "still", "t": 561.295}, {"w": "need", "t": 561.59}, {"w": "to", "t": 561.843}, {"w": "learn", "t": 562.012}, {"w": "how", "t": 562.307}, {"w": "to", "t": 562.518}, {"w": "effectively", "t": 562.687}, {"w": "articulate", "t": 563.235}, {"w": "their", "t": 563.742}, {"w": "editorial", "t": 564.037}, {"w": "intent", "t": 564.501}, {"w": "through", "t": 564.838}, {"w": "policies", "t": 565.218}]}, {"id": "N2b", "text": "The combination of reliable policy execution and near-instantaneous feedback allowed creators to progressively refine their policies and establish trust in the system over time.", "start": 566.24, "end": 574.98, "take": true, "words": [{"w": "The", "t": 566.24}, {"w": "combination", "t": 566.459}, {"w": "of", "t": 567.027}, {"w": "reliable", "t": 567.201}, {"w": "policy", "t": 567.638}, {"w": "execution", "t": 567.988}, {"w": "and", "t": 568.469}, {"w": "near-instantaneous", "t": 568.687}, {"w": "feedback", "t": 569.517}, {"w": "allowed", "t": 569.954}, {"w": "creators", "t": 570.348}, {"w": "to", "t": 570.785}, {"w": "progressively", "t": 570.96}, {"w": "refine", "t": 571.615}, {"w": "their", "t": 571.965}, {"w": "policies", "t": 572.271}, {"w": "and", "t": 572.708}, {"w": "establish", "t": 572.926}, {"w": "trust", "t": 573.407}, {"w": "in", "t": 573.713}, {"w": "the", "t": 573.887}, {"w": "system", "t": 574.106}, {"w": "over", "t": 574.456}, {"w": "time", "t": 574.718}]}, {"id": "N2c", "text": "As their confidence grew, creators became more comfortable scaling up production and shifting from exhaustively reviewing every video to selectively inspecting outputs that required their attention.", "start": 575.58, "end": 584.3, "take": true, "words": [{"w": "As", "t": 575.58}, {"w": "their", "t": 575.736}, {"w": "confidence", "t": 576.01}, {"w": "grew", "t": 576.479}, {"w": "creators", "t": 576.714}, {"w": "became", "t": 577.105}, {"w": "more", "t": 577.418}, {"w": "comfortable", "t": 577.652}, {"w": "scaling", "t": 578.161}, {"w": "up", "t": 578.513}, {"w": "production", "t": 578.669}, {"w": "and", "t": 579.138}, {"w": "shifting", "t": 579.334}, {"w": "from", "t": 579.725}, {"w": "exhaustively", "t": 579.96}, {"w": "reviewing", "t": 580.507}, {"w": "every", "t": 580.937}, {"w": "video", "t": 581.211}, {"w": "to", "t": 581.485}, {"w": "selectively", "t": 581.641}, {"w": "inspecting", "t": 582.149}, {"w": "outputs", "t": 582.619}, {"w": "that", "t": 582.97}, {"w": "required", "t": 583.205}, {"w": "their", "t": 583.596}, {"w": "attention", "t": 583.87}]}, {"id": "N3", "text": "Participants saw opportunities for MultiCut to automate the tedious repetitive work of producing video variations, freeing up more time for the creative aspects of editing they enjoyed the most, such as crafting narratives and establishing emotional hooks.", "start": 584.9, "end": 597.01, "take": true, "words": [{"w": "Participants", "t": 584.9}, {"w": "saw", "t": 585.483}, {"w": "opportunities", "t": 585.691}, {"w": "for", "t": 586.315}, {"w": "MultiCut", "t": 586.523}, {"w": "to", "t": 586.939}, {"w": "automate", "t": 587.106}, {"w": "the", "t": 587.522}, {"w": "tedious", "t": 587.73}, {"w": "repetitive", "t": 588.104}, {"w": "work", "t": 588.604}, {"w": "of", "t": 588.853}, {"w": "producing", "t": 589.02}, {"w": "video", "t": 589.478}, {"w": "variations", "t": 589.769}, {"w": "freeing", "t": 590.268}, {"w": "up", "t": 590.643}, {"w": "more", "t": 590.809}, {"w": "time", "t": 591.059}, {"w": "for", "t": 591.309}, {"w": "the", "t": 591.517}, {"w": "creative", "t": 591.725}, {"w": "aspects", "t": 592.141}, {"w": "of", "t": 592.516}, {"w": "editing", "t": 592.682}, {"w": "they", "t": 593.057}, {"w": "enjoyed", "t": 593.306}, {"w": "the", "t": 593.681}, {"w": "most", "t": 593.889}, {"w": "such", "t": 594.139}, {"w": "as", "t": 594.388}, {"w": "crafting", "t": 594.555}, {"w": "narratives", "t": 594.971}, {"w": "and", "t": 595.47}, {"w": "establishing", "t": 595.678}, {"w": "emotional", "t": 596.261}, {"w": "hooks", "t": 596.719}]}, {"id": "E2", "text": "Through authoring video variations with MultiCut, they found that policy-based authoring provided the control and flexibility needed to manage variations at scale, and were excited by the potential of this tool in helping them reduce repetitive and tedious manual work, freeing more of their time for the creative storytelling work they value the most.", "start": 597.61, "end": 613.35, "take": true, "words": [{"w": "Through", "t": 597.61}, {"w": "authoring", "t": 597.962}, {"w": "video", "t": 598.393}, {"w": "variations", "t": 598.667}, {"w": "with", "t": 599.137}, {"w": "MultiCut", "t": 599.372}, {"w": "they", "t": 599.763}, {"w": "found", "t": 599.998}, {"w": "that", "t": 600.272}, {"w": "policy-based", "t": 600.507}, {"w": "authoring", "t": 601.016}, {"w": "provided", "t": 601.447}, {"w": "the", "t": 601.839}, {"w": "control", "t": 602.034}, {"w": "and", "t": 602.387}, {"w": "flexibility", "t": 602.583}, {"w": "needed", "t": 603.092}, {"w": "to", "t": 603.405}, {"w": "manage", "t": 603.561}, {"w": "variations", "t": 603.875}, {"w": "at", "t": 604.345}, {"w": "scale", "t": 604.501}, {"w": "and", "t": 604.775}, {"w": "were", "t": 604.971}, {"w": "excited", "t": 605.206}, {"w": "by", "t": 605.558}, {"w": "the", "t": 605.715}, {"w": "potential", "t": 605.911}, {"w": "of", "t": 606.341}, {"w": "this", "t": 606.498}, {"w": "tool", "t": 606.733}, {"w": "in", "t": 606.968}, {"w": "helping", "t": 607.124}, {"w": "them", "t": 607.477}, {"w": "reduce", "t": 607.712}, {"w": "repetitive", "t": 608.025}, {"w": "and", "t": 608.495}, {"w": "tedious", "t": 608.691}, {"w": "manual", "t": 609.043}, {"w": "work", "t": 609.356}, {"w": "freeing", "t": 609.591}, {"w": "more", "t": 609.944}, {"w": "of", "t": 610.179}, {"w": "their", "t": 610.335}, {"w": "time", "t": 610.609}, {"w": "for", "t": 610.844}, {"w": "the", "t": 611.04}, {"w": "creative", "t": 611.236}, {"w": "storytelling", "t": 611.627}, {"w": "work", "t": 612.175}, {"w": "they", "t": 612.41}, {"w": "value", "t": 612.645}, {"w": "the", "t": 612.919}, {"w": "most", "t": 613.115}]}, {"id": "E3", "text": "We performed a technical evaluation by generating 109 video clips using both MultiCut and an agentic editing baseline.", "start": 614.15, "end": 620.94, "take": true, "words": [{"w": "We", "t": 614.15}, {"w": "performed", "t": 614.35}, {"w": "a", "t": 614.899}, {"w": "technical", "t": 615.049}, {"w": "evaluation", "t": 615.598}, {"w": "by", "t": 616.197}, {"w": "generating", "t": 616.397}, {"w": "109", "t": 616.996}, {"w": "video", "t": 617.245}, {"w": "clips", "t": 617.595}, {"w": "using", "t": 617.944}, {"w": "both", "t": 618.294}, {"w": "MultiCut", "t": 618.593}, {"w": "and", "t": 619.093}, {"w": "an", "t": 619.342}, {"w": "agentic", "t": 619.542}, {"w": "editing", "t": 619.991}, {"w": "baseline", "t": 620.441}]}, {"id": "M5a", "text": "We replicated the dual-agent design of EditDuet, in which a critic agent iteratively corrects the edits of an editor agent. Both agents run on Claude Sonnet 5, with at most five critic rounds.", "start": 621.54, "end": 631.38, "take": true, "words": [{"w": "We", "t": 621.54}, {"w": "replicated", "t": 621.718}, {"w": "the", "t": 622.252}, {"w": "dual-agent", "t": 622.475}, {"w": "design", "t": 622.965}, {"w": "of", "t": 623.321}, {"w": "EditDuet", "t": 623.499}, {"w": "in", "t": 623.944}, {"w": "which", "t": 624.122}, {"w": "a", "t": 624.434}, {"w": "critic", "t": 624.568}, {"w": "agent", "t": 624.924}, {"w": "iteratively", "t": 625.236}, {"w": "corrects", "t": 625.814}, {"w": "the", "t": 626.26}, {"w": "edits", "t": 626.482}, {"w": "of", "t": 626.794}, {"w": "an", "t": 626.972}, {"w": "editor", "t": 627.15}, {"w": "agent", "t": 627.506}, {"w": "Both", "t": 627.818}, {"w": "agents", "t": 628.085}, {"w": "run", "t": 628.441}, {"w": "on", "t": 628.664}, {"w": "Claude", "t": 628.842}, {"w": "Sonnet", "t": 629.198}, {"w": "5", "t": 629.554}, {"w": "with", "t": 629.688}, {"w": "at", "t": 629.955}, {"w": "most", "t": 630.133}, {"w": "five", "t": 630.4}, {"w": "critic", "t": 630.668}, {"w": "rounds", "t": 631.024}]}, {"id": "M5b", "text": "Both systems received the same source videos, preprocessed transcripts and labels, and editing policies for all one hundred and nine variations.", "start": 631.98, "end": 639.51, "take": true, "words": [{"w": "Both", "t": 631.98}, {"w": "systems", "t": 632.257}, {"w": "received", "t": 632.673}, {"w": "the", "t": 633.135}, {"w": "same", "t": 633.366}, {"w": "source", "t": 633.643}, {"w": "videos", "t": 634.013}, {"w": "preprocessed", "t": 634.382}, {"w": "transcripts", "t": 635.029}, {"w": "and", "t": 635.63}, {"w": "labels", "t": 635.86}, {"w": "and", "t": 636.23}, {"w": "editing", "t": 636.461}, {"w": "policies", "t": 636.877}, {"w": "for", "t": 637.339}, {"w": "all", "t": 637.57}, {"w": "one", "t": 637.801}, {"w": "hundred", "t": 638.032}, {"w": "and", "t": 638.447}, {"w": "nine", "t": 638.678}, {"w": "variations", "t": 638.956}]}, {"id": "M5c", "text": "We found that MultiCut was significantly faster. Each variation took on average less than a second, while the agentic approach took over twelve minutes.", "start": 640.11, "end": 647.64, "take": true, "words": [{"w": "We", "t": 640.11}, {"w": "found", "t": 640.283}, {"w": "that", "t": 640.586}, {"w": "MultiCut", "t": 640.846}, {"w": "was", "t": 641.278}, {"w": "significantly", "t": 641.495}, {"w": "faster", "t": 642.144}, {"w": "Each", "t": 642.49}, {"w": "variation", "t": 642.75}, {"w": "took", "t": 643.226}, {"w": "on", "t": 643.486}, {"w": "average", "t": 643.659}, {"w": "less", "t": 644.048}, {"w": "than", "t": 644.308}, {"w": "a", "t": 644.567}, {"w": "second", "t": 644.697}, {"w": "while", "t": 645.043}, {"w": "the", "t": 645.346}, {"w": "agentic", "t": 645.563}, {"w": "approach", "t": 645.952}, {"w": "took", "t": 646.385}, {"w": "over", "t": 646.645}, {"w": "twelve", "t": 646.904}, {"w": "minutes", "t": 647.251}]}, {"id": "M5d", "text": "MultiCut was also significantly cheaper. Excluding the tokens used for preprocessing and labeling, MultiCut requires no additional tokens during editing, while the agentic approach used about two and a half million tokens per variation, which is roughly six dollars.", "start": 648.24, "end": 660.82, "take": true, "words": [{"w": "MultiCut", "t": 648.24}, {"w": "was", "t": 648.658}, {"w": "also", "t": 648.867}, {"w": "significantly", "t": 649.118}, {"w": "cheaper", "t": 649.745}, {"w": "Excluding", "t": 650.121}, {"w": "the", "t": 650.58}, {"w": "tokens", "t": 650.789}, {"w": "used", "t": 651.124}, {"w": "for", "t": 651.375}, {"w": "preprocessing", "t": 651.584}, {"w": "and", "t": 652.21}, {"w": "labeling", "t": 652.419}, {"w": "MultiCut", "t": 652.837}, {"w": "requires", "t": 653.255}, {"w": "no", "t": 653.673}, {"w": "additional", "t": 653.84}, {"w": "tokens", "t": 654.342}, {"w": "during", "t": 654.676}, {"w": "editing", "t": 655.011}, {"w": "while", "t": 655.387}, {"w": "the", "t": 655.679}, {"w": "agentic", "t": 655.888}, {"w": "approach", "t": 656.264}, {"w": "used", "t": 656.682}, {"w": "about", "t": 656.933}, {"w": "two", "t": 657.226}, {"w": "and", "t": 657.435}, {"w": "a", "t": 657.644}, {"w": "half", "t": 657.769}, {"w": "million", "t": 658.02}, {"w": "tokens", "t": 658.396}, {"w": "per", "t": 658.73}, {"w": "variation", "t": 658.939}, {"w": "which", "t": 659.399}, {"w": "is", "t": 659.692}, {"w": "roughly", "t": 659.859}, {"w": "six", "t": 660.235}, {"w": "dollars", "t": 660.444}]}, {"id": "M5e", "text": "Finally, MultiCut was more reliable. It fulfilled every hard requirement, while the agentic approach missed the exact duration in sixty-five of the one hundred and nine variations and violated a clip dependency in seven.", "start": 661.42, "end": 672.11, "take": true, "words": [{"w": "Finally", "t": 661.42}, {"w": "MultiCut", "t": 661.805}, {"w": "was", "t": 662.232}, {"w": "more", "t": 662.446}, {"w": "reliable", "t": 662.703}, {"w": "It", "t": 663.13}, {"w": "fulfilled", "t": 663.301}, {"w": "every", "t": 663.772}, {"w": "hard", "t": 664.071}, {"w": "requirement", "t": 664.328}, {"w": "while", "t": 664.884}, {"w": "the", "t": 665.183}, {"w": "agentic", "t": 665.397}, {"w": "approach", "t": 665.782}, {"w": "missed", "t": 666.209}, {"w": "the", "t": 666.551}, {"w": "exact", "t": 666.765}, {"w": "duration", "t": 667.064}, {"w": "in", "t": 667.492}, {"w": "sixty-five", "t": 667.663}, {"w": "of", "t": 668.133}, {"w": "the", "t": 668.304}, {"w": "one", "t": 668.518}, {"w": "hundred", "t": 668.732}, {"w": "and", "t": 669.117}, {"w": "nine", "t": 669.331}, {"w": "variations", "t": 669.587}, {"w": "and", "t": 670.1}, {"w": "violated", "t": 670.314}, {"w": "a", "t": 670.742}, {"w": "clip", "t": 670.87}, {"w": "dependency", "t": 671.127}, {"w": "in", "t": 671.64}, {"w": "seven", "t": 671.811}]}, {"id": "M5f", "text": "We also measured perceived quality through two crowdsourced studies on Prolific, with twenty raters each. Raters watched paired outputs from both systems in random order, and rated three statements on a five-point scale.", "start": 672.71, "end": 682.91, "take": true, "words": [{"w": "We", "t": 672.71}, {"w": "also", "t": 672.874}, {"w": "measured", "t": 673.12}, {"w": "perceived", "t": 673.529}, {"w": "quality", "t": 673.98}, {"w": "through", "t": 674.349}, {"w": "two", "t": 674.717}, {"w": "crowdsourced", "t": 674.922}, {"w": "studies", "t": 675.496}, {"w": "on", "t": 675.864}, {"w": "Prolific", "t": 676.028}, {"w": "with", "t": 676.438}, {"w": "twenty", "t": 676.683}, {"w": "raters", "t": 677.011}, {"w": "each", "t": 677.339}, {"w": "Raters", "t": 677.585}, {"w": "watched", "t": 677.912}, {"w": "paired", "t": 678.281}, {"w": "outputs", "t": 678.609}, {"w": "from", "t": 678.977}, {"w": "both", "t": 679.223}, {"w": "systems", "t": 679.469}, {"w": "in", "t": 679.838}, {"w": "random", "t": 680.002}, {"w": "order", "t": 680.329}, {"w": "and", "t": 680.616}, {"w": "rated", "t": 680.821}, {"w": "three", "t": 681.108}, {"w": "statements", "t": 681.394}, {"w": "on", "t": 681.886}, {"w": "a", "t": 682.05}, {"w": "five-point", "t": 682.173}, {"w": "scale", "t": 682.623}]}, {"id": "M5g", "text": "Across both studies and all three measures, we found no significant difference between MultiCut and the agentic baseline.", "start": 683.51, "end": 688.86, "take": true, "words": [{"w": "Across", "t": 683.51}, {"w": "both", "t": 683.82}, {"w": "studies", "t": 684.053}, {"w": "and", "t": 684.402}, {"w": "all", "t": 684.596}, {"w": "three", "t": 684.789}, {"w": "measures", "t": 685.061}, {"w": "we", "t": 685.448}, {"w": "found", "t": 685.603}, {"w": "no", "t": 685.875}, {"w": "significant", "t": 686.03}, {"w": "difference", "t": 686.534}, {"w": "between", "t": 686.999}, {"w": "MultiCut", "t": 687.348}, {"w": "and", "t": 687.736}, {"w": "the", "t": 687.93}, {"w": "agentic", "t": 688.123}, {"w": "baseline", "t": 688.472}]}, {"id": "E4", "text": "MultiCut and agentic editing resulted in comparable levels of perceived quality by human raters, while being significantly faster, cheaper, and more reliable in fulfilling hard constraints.", "start": 689.46, "end": 699.22, "take": true, "words": [{"w": "MultiCut", "t": 689.46}, {"w": "and", "t": 689.92}, {"w": "agentic", "t": 690.151}, {"w": "editing", "t": 690.565}, {"w": "resulted", "t": 690.979}, {"w": "in", "t": 691.44}, {"w": "comparable", "t": 691.624}, {"w": "levels", "t": 692.176}, {"w": "of", "t": 692.545}, {"w": "perceived", "t": 692.729}, {"w": "quality", "t": 693.235}, {"w": "by", "t": 693.649}, {"w": "human", "t": 693.834}, {"w": "raters", "t": 694.156}, {"w": "while", "t": 694.524}, {"w": "being", "t": 694.846}, {"w": "significantly", "t": 695.169}, {"w": "faster", "t": 695.859}, {"w": "cheaper", "t": 696.228}, {"w": "and", "t": 696.642}, {"w": "more", "t": 696.872}, {"w": "reliable", "t": 697.148}, {"w": "in", "t": 697.609}, {"w": "fulfilling", "t": 697.793}, {"w": "hard", "t": 698.345}, {"w": "constraints", "t": 698.622}]}, {"id": "K1", "text": "Compared to prior work in steering multivariant outputs, MultiCut moves from natural language steering to explicit policies that are verifiable and optimizable to always guarantee consistent control.", "start": 700.22, "end": 710.46, "take": true, "words": [{"w": "Compared", "t": 700.22}, {"w": "to", "t": 700.675}, {"w": "prior", "t": 700.857}, {"w": "work", "t": 701.176}, {"w": "in", "t": 701.449}, {"w": "steering", "t": 701.631}, {"w": "multivariant", "t": 702.086}, {"w": "outputs", "t": 702.723}, {"w": "MultiCut", "t": 703.133}, {"w": "moves", "t": 703.588}, {"w": "from", "t": 703.906}, {"w": "natural", "t": 704.179}, {"w": "language", "t": 704.589}, {"w": "steering", "t": 705.044}, {"w": "to", "t": 705.499}, {"w": "explicit", "t": 705.681}, {"w": "policies", "t": 706.136}, {"w": "that", "t": 706.592}, {"w": "are", "t": 706.865}, {"w": "verifiable", "t": 707.092}, {"w": "and", "t": 707.638}, {"w": "optimizable", "t": 707.866}, {"w": "to", "t": 708.458}, {"w": "always", "t": 708.64}, {"w": "guarantee", "t": 709.004}, {"w": "consistent", "t": 709.504}, {"w": "control", "t": 710.05}]}, {"id": "K2", "text": "Beyond video editing, our work also speaks to a broader HCI conversation about controlling creative tools.", "start": 711.26, "end": 716.26, "take": true, "words": [{"w": "Beyond", "t": 711.26}, {"w": "video", "t": 711.591}, {"w": "editing", "t": 711.88}, {"w": "our", "t": 712.252}, {"w": "work", "t": 712.458}, {"w": "also", "t": 712.706}, {"w": "speaks", "t": 712.954}, {"w": "to", "t": 713.285}, {"w": "a", "t": 713.45}, {"w": "broader", "t": 713.574}, {"w": "HCI", "t": 713.946}, {"w": "conversation", "t": 714.153}, {"w": "about", "t": 714.731}, {"w": "controlling", "t": 715.02}, {"w": "creative", "t": 715.558}, {"w": "tools", "t": 715.971}]}, {"id": "K2b", "text": "Direct manipulation provides great control but can make multivariant authoring tedious and infeasible at scale.", "start": 716.86, "end": 722.54, "take": true, "words": [{"w": "Direct", "t": 716.86}, {"w": "manipulation", "t": 717.221}, {"w": "provides", "t": 717.852}, {"w": "great", "t": 718.303}, {"w": "control", "t": 718.618}, {"w": "but", "t": 719.024}, {"w": "can", "t": 719.249}, {"w": "make", "t": 719.475}, {"w": "multivariant", "t": 719.745}, {"w": "authoring", "t": 720.376}, {"w": "tedious", "t": 720.872}, {"w": "and", "t": 721.278}, {"w": "infeasible", "t": 721.503}, {"w": "at", "t": 722.044}, {"w": "scale", "t": 722.224}]}, {"id": "K2c", "text": "Generative tools, on the other hand, automate much of the process but risk deviating from creator intent, as key decisions are delegated to the system, leaving creators with limited visibility into how these decisions are made and how consistently their intent is applied across outputs.", "start": 723.14, "end": 736.58, "take": true, "words": [{"w": "Generative", "t": 723.14}, {"w": "tools", "t": 723.632}, {"w": "on", "t": 723.919}, {"w": "the", "t": 724.082}, {"w": "other", "t": 724.287}, {"w": "hand", "t": 724.574}, {"w": "automate", "t": 724.82}, {"w": "much", "t": 725.23}, {"w": "of", "t": 725.476}, {"w": "the", "t": 725.64}, {"w": "process", "t": 725.844}, {"w": "but", "t": 726.213}, {"w": "risk", "t": 726.418}, {"w": "deviating", "t": 726.664}, {"w": "from", "t": 727.115}, {"w": "creator", "t": 727.36}, {"w": "intent", "t": 727.729}, {"w": "as", "t": 728.057}, {"w": "key", "t": 728.221}, {"w": "decisions", "t": 728.426}, {"w": "are", "t": 728.877}, {"w": "delegated", "t": 729.081}, {"w": "to", "t": 729.532}, {"w": "the", "t": 729.696}, {"w": "system", "t": 729.901}, {"w": "leaving", "t": 730.229}, {"w": "creators", "t": 730.598}, {"w": "with", "t": 731.007}, {"w": "limited", "t": 731.253}, {"w": "visibility", "t": 731.622}, {"w": "into", "t": 732.114}, {"w": "how", "t": 732.36}, {"w": "these", "t": 732.564}, {"w": "decisions", "t": 732.851}, {"w": "are", "t": 733.302}, {"w": "made", "t": 733.507}, {"w": "and", "t": 733.753}, {"w": "how", "t": 733.958}, {"w": "consistently", "t": 734.162}, {"w": "their", "t": 734.736}, {"w": "intent", "t": 735.023}, {"w": "is", "t": 735.351}, {"w": "applied", "t": 735.515}, {"w": "across", "t": 735.883}, {"w": "outputs", "t": 736.211}]}, {"id": "K3", "text": "Policy-based authoring offers an intermediate representation of creator intent that is explicit, inspectable, and editable. By making high-level creative goals inspectable and reliably applying them across outputs, policies enable creators to maintain control even as the space of variations grows in scale.", "start": 737.18, "end": 753.13, "take": true, "words": [{"w": "Policy-based", "t": 737.18}, {"w": "authoring", "t": 737.785}, {"w": "offers", "t": 738.296}, {"w": "an", "t": 738.668}, {"w": "intermediate", "t": 738.854}, {"w": "representation", "t": 739.505}, {"w": "of", "t": 740.249}, {"w": "creator", "t": 740.435}, {"w": "intent", "t": 740.854}, {"w": "that", "t": 741.226}, {"w": "is", "t": 741.505}, {"w": "explicit", "t": 741.691}, {"w": "inspectable", "t": 742.156}, {"w": "and", "t": 742.76}, {"w": "editable", "t": 742.993}, {"w": "By", "t": 743.458}, {"w": "making", "t": 743.644}, {"w": "high-level", "t": 744.016}, {"w": "creative", "t": 744.527}, {"w": "goals", "t": 744.992}, {"w": "inspectable", "t": 745.318}, {"w": "and", "t": 745.922}, {"w": "reliably", "t": 746.155}, {"w": "applying", "t": 746.62}, {"w": "them", "t": 747.085}, {"w": "across", "t": 747.364}, {"w": "outputs", "t": 747.736}, {"w": "policies", "t": 748.154}, {"w": "enable", "t": 748.619}, {"w": "creators", "t": 748.991}, {"w": "to", "t": 749.456}, {"w": "maintain", "t": 749.642}, {"w": "control", "t": 750.107}, {"w": "even", "t": 750.526}, {"w": "as", "t": 750.805}, {"w": "the", "t": 750.991}, {"w": "space", "t": 751.223}, {"w": "of", "t": 751.549}, {"w": "variations", "t": 751.735}, {"w": "grows", "t": 752.293}, {"w": "in", "t": 752.618}, {"w": "scale", "t": 752.804}]}, {"id": "F1", "text": "Our work points towards a future in which creators author and control large spaces of media variations, enabling content creators to produce variations at previously impractical scales, and new opportunities for how media can be authored, delivered, and experienced.", "start": 754.14, "end": 767.91, "take": true, "words": [{"w": "Our", "t": 754.14}, {"w": "work", "t": 754.369}, {"w": "points", "t": 754.643}, {"w": "towards", "t": 755.009}, {"w": "a", "t": 755.421}, {"w": "future", "t": 755.558}, {"w": "in", "t": 755.924}, {"w": "which", "t": 756.107}, {"w": "creators", "t": 756.427}, {"w": "author", "t": 756.885}, {"w": "and", "t": 757.251}, {"w": "control", "t": 757.48}, {"w": "large", "t": 757.891}, {"w": "spaces", "t": 758.212}, {"w": "of", "t": 758.578}, {"w": "media", "t": 758.76}, {"w": "variations", "t": 759.081}, {"w": "enabling", "t": 759.63}, {"w": "content", "t": 760.087}, {"w": "creators", "t": 760.499}, {"w": "to", "t": 760.956}, {"w": "produce", "t": 761.139}, {"w": "variations", "t": 761.551}, {"w": "at", "t": 762.1}, {"w": "previously", "t": 762.283}, {"w": "impractical", "t": 762.832}, {"w": "scales", "t": 763.427}, {"w": "and", "t": 763.793}, {"w": "new", "t": 764.021}, {"w": "opportunities", "t": 764.25}, {"w": "for", "t": 764.936}, {"w": "how", "t": 765.165}, {"w": "media", "t": 765.394}, {"w": "can", "t": 765.714}, {"w": "be", "t": 765.943}, {"w": "authored", "t": 766.126}, {"w": "delivered", "t": 766.583}, {"w": "and", "t": 767.087}, {"w": "experienced", "t": 767.315}]}, {"id": "TY", "text": "Thank you for watching.", "start": 769.66, "end": 770.57, "take": true, "words": [{"w": "Thank", "t": 769.66}, {"w": "you", "t": 769.896}, {"w": "for", "t": 770.064}, {"w": "watching", "t": 770.233}]}]}
+{
+"length": 781.4,
+"voice": "creator",
+"rate": "",
+"lines": [
+{
+"id": "T1",
+"text": "We present MultiCut, a tool for creating video variations at scale.",
+"start": 2.0,
+"end": 5.38,
+"take": true,
+"words": [
+{
+"w": "We",
+"t": 2.0
+},
+{
+"w": "present",
+"t": 2.08
+},
+{
+"w": "MultiCut",
+"t": 2.3
+},
+{
+"w": "a",
+"t": 3.16
+},
+{
+"w": "tool",
+"t": 3.26
+},
+{
+"w": "for",
+"t": 3.44
+},
+{
+"w": "creating",
+"t": 3.62
+},
+{
+"w": "video",
+"t": 3.88
+},
+{
+"w": "variations",
+"t": 4.16
+},
+{
+"w": "at",
+"t": 4.6
+},
+{
+"w": "scale",
+"t": 4.78
+}
+]
+},
+{
+"id": "P1",
+"text": "Starting from a single input video, creators often need to create variations for different audiences, such as ones with different durations and topics.",
+"start": 6.08,
+"end": 13.07,
+"take": true,
+"words": [
+{
+"w": "Starting",
+"t": 6.08
+},
+{
+"w": "from",
+"t": 6.38
+},
+{
+"w": "a",
+"t": 6.54
+},
+{
+"w": "single",
+"t": 6.68
+},
+{
+"w": "input",
+"t": 6.9
+},
+{
+"w": "video",
+"t": 7.18
+},
+{
+"w": "creators",
+"t": 7.9
+},
+{
+"w": "often",
+"t": 8.14
+},
+{
+"w": "need",
+"t": 8.42
+},
+{
+"w": "to",
+"t": 8.56
+},
+{
+"w": "create",
+"t": 8.66
+},
+{
+"w": "variations",
+"t": 8.86
+},
+{
+"w": "for",
+"t": 9.34
+},
+{
+"w": "different",
+"t": 9.66
+},
+{
+"w": "audiences",
+"t": 9.88
+},
+{
+"w": "such",
+"t": 10.58
+},
+{
+"w": "as",
+"t": 10.78
+},
+{
+"w": "ones",
+"t": 10.94
+},
+{
+"w": "with",
+"t": 11.1
+},
+{
+"w": "different",
+"t": 11.3
+},
+{
+"w": "durations",
+"t": 11.54
+},
+{
+"w": "and",
+"t": 11.96
+},
+{
+"w": "topics",
+"t": 12.42
+}
+]
+},
+{
+"id": "P3",
+"text": "However, manually creating these variations is tedious and can become impractical at scale.",
+"start": 13.87,
+"end": 18.66,
+"take": true,
+"words": [
+{
+"w": "However",
+"t": 13.87
+},
+{
+"w": "manually",
+"t": 14.65
+},
+{
+"w": "creating",
+"t": 14.85
+},
+{
+"w": "these",
+"t": 15.19
+},
+{
+"w": "variations",
+"t": 15.41
+},
+{
+"w": "is",
+"t": 15.87
+},
+{
+"w": "tedious",
+"t": 16.15
+},
+{
+"w": "and",
+"t": 16.49
+},
+{
+"w": "can",
+"t": 16.99
+},
+{
+"w": "become",
+"t": 17.11
+},
+{
+"w": "impractical",
+"t": 17.35
+},
+{
+"w": "at",
+"t": 17.83
+},
+{
+"w": "scale",
+"t": 18.09
+}
+]
+},
+{
+"id": "D1",
+"text": "We introduce the concept of policy-based authoring, where a policy is a reusable specification of one desired quality of the output edit, such as its duration, content, or structure.",
+"start": 19.35,
+"end": 29.14,
+"take": true,
+"words": [
+{
+"w": "We",
+"t": 19.35
+},
+{
+"w": "introduce",
+"t": 19.57
+},
+{
+"w": "the",
+"t": 19.91
+},
+{
+"w": "concept",
+"t": 20.15
+},
+{
+"w": "of",
+"t": 20.45
+},
+{
+"w": "policy-based",
+"t": 20.57
+},
+{
+"w": "authoring",
+"t": 21.21
+},
+{
+"w": "where",
+"t": 22.03
+},
+{
+"w": "a",
+"t": 22.27
+},
+{
+"w": "policy",
+"t": 22.39
+},
+{
+"w": "is",
+"t": 22.69
+},
+{
+"w": "a",
+"t": 22.85
+},
+{
+"w": "reusable",
+"t": 22.97
+},
+{
+"w": "specification",
+"t": 23.33
+},
+{
+"w": "of",
+"t": 23.95
+},
+{
+"w": "one",
+"t": 24.43
+},
+{
+"w": "desired",
+"t": 24.63
+},
+{
+"w": "quality",
+"t": 24.87
+},
+{
+"w": "of",
+"t": 25.25
+},
+{
+"w": "the",
+"t": 25.45
+},
+{
+"w": "output",
+"t": 25.55
+},
+{
+"w": "edit",
+"t": 25.75
+},
+{
+"w": "such",
+"t": 26.63
+},
+{
+"w": "as",
+"t": 26.71
+},
+{
+"w": "its",
+"t": 26.85
+},
+{
+"w": "duration",
+"t": 26.99
+},
+{
+"w": "content",
+"t": 27.89
+},
+{
+"w": "or",
+"t": 28.43
+},
+{
+"w": "structure",
+"t": 28.53
+}
+]
+},
+{
+"id": "O1b",
+"text": "MultiCut takes as input a single video and outputs many different output edits based on creator-authored policies.",
+"start": 29.74,
+"end": 35.23,
+"take": true,
+"words": [
+{
+"w": "MultiCut",
+"t": 29.74
+},
+{
+"w": "takes",
+"t": 30.16
+},
+{
+"w": "as",
+"t": 30.38
+},
+{
+"w": "input",
+"t": 30.52
+},
+{
+"w": "a",
+"t": 30.8
+},
+{
+"w": "single",
+"t": 31.02
+},
+{
+"w": "video",
+"t": 31.24
+},
+{
+"w": "and",
+"t": 31.6
+},
+{
+"w": "outputs",
+"t": 31.94
+},
+{
+"w": "many",
+"t": 32.22
+},
+{
+"w": "different",
+"t": 32.52
+},
+{
+"w": "output",
+"t": 32.82
+},
+{
+"w": "edits",
+"t": 33.08
+},
+{
+"w": "based",
+"t": 33.38
+},
+{
+"w": "on",
+"t": 33.82
+},
+{
+"w": "creator-authored",
+"t": 33.94
+},
+{
+"w": "policies",
+"t": 34.6
+}
+]
+},
+{
+"id": "O2",
+"text": "MultiCut preprocesses the input video by transcribing the dialogue and splitting the video into non overlapping clips at the sentence boundary.",
+"start": 35.83,
+"end": 42.47,
+"take": true,
+"words": [
+{
+"w": "MultiCut",
+"t": 35.83
+},
+{
+"w": "preprocesses",
+"t": 36.244
+},
+{
+"w": "the",
+"t": 37.03
+},
+{
+"w": "input",
+"t": 37.15
+},
+{
+"w": "video",
+"t": 37.33
+},
+{
+"w": "by",
+"t": 37.71
+},
+{
+"w": "transcribing",
+"t": 37.93
+},
+{
+"w": "the",
+"t": 38.41
+},
+{
+"w": "dialogue",
+"t": 38.57
+},
+{
+"w": "and",
+"t": 38.87
+},
+{
+"w": "splitting",
+"t": 39.13
+},
+{
+"w": "the",
+"t": 39.43
+},
+{
+"w": "video",
+"t": 39.63
+},
+{
+"w": "into",
+"t": 39.83
+},
+{
+"w": "non",
+"t": 40.07
+},
+{
+"w": "overlapping",
+"t": 40.29
+},
+{
+"w": "clips",
+"t": 40.75
+},
+{
+"w": "at",
+"t": 41.05
+},
+{
+"w": "the",
+"t": 41.47
+},
+{
+"w": "sentence",
+"t": 41.59
+},
+{
+"w": "boundary",
+"t": 41.79
+}
+]
+},
+{
+"id": "L1",
+"text": "Our policies act on labels that can be scored by LLMs, to enable expressive customization of editing goals.",
+"start": 45.07,
+"end": 50.35,
+"take": true,
+"words": [
+{
+"w": "Our",
+"t": 45.07
+},
+{
+"w": "policies",
+"t": 45.07
+},
+{
+"w": "act",
+"t": 45.41
+},
+{
+"w": "on",
+"t": 45.61
+},
+{
+"w": "labels",
+"t": 45.77
+},
+{
+"w": "that",
+"t": 46.05
+},
+{
+"w": "can",
+"t": 46.23
+},
+{
+"w": "be",
+"t": 46.35
+},
+{
+"w": "scored",
+"t": 46.47
+},
+{
+"w": "by",
+"t": 46.71
+},
+{
+"w": "LLMs",
+"t": 46.87
+},
+{
+"w": "to",
+"t": 47.39
+},
+{
+"w": "enable",
+"t": 47.69
+},
+{
+"w": "expressive",
+"t": 47.93
+},
+{
+"w": "customization",
+"t": 48.41
+},
+{
+"w": "of",
+"t": 49.09
+},
+{
+"w": "editing",
+"t": 49.45
+},
+{
+"w": "goals",
+"t": 49.75
+}
+]
+},
+{
+"id": "L2",
+"text": "For example, a creator can define a label for “rating”, where they give their final verdict of the dish.",
+"start": 50.95,
+"end": 55.66,
+"take": true,
+"words": [
+{
+"w": "For",
+"t": 50.95
+},
+{
+"w": "example",
+"t": 51.11
+},
+{
+"w": "a",
+"t": 51.81
+},
+{
+"w": "creator",
+"t": 51.85
+},
+{
+"w": "can",
+"t": 52.07
+},
+{
+"w": "define",
+"t": 52.25
+},
+{
+"w": "a",
+"t": 52.49
+},
+{
+"w": "label",
+"t": 52.65
+},
+{
+"w": "for",
+"t": 52.87
+},
+{
+"w": "rating",
+"t": 53.07
+},
+{
+"w": "where",
+"t": 53.51
+},
+{
+"w": "they",
+"t": 53.85
+},
+{
+"w": "give",
+"t": 53.95
+},
+{
+"w": "their",
+"t": 54.09
+},
+{
+"w": "final",
+"t": 54.25
+},
+{
+"w": "verdict",
+"t": 54.51
+},
+{
+"w": "of",
+"t": 54.83
+},
+{
+"w": "the",
+"t": 55.07
+},
+{
+"w": "dish",
+"t": 55.17
+}
+]
+},
+{
+"id": "L3",
+"text": "Or define a label for “explicit” to detect clips with profanity.",
+"start": 58.96,
+"end": 62.39,
+"take": true,
+"words": [
+{
+"w": "Or",
+"t": 58.96
+},
+{
+"w": "define",
+"t": 59.16
+},
+{
+"w": "a",
+"t": 59.4
+},
+{
+"w": "label",
+"t": 59.54
+},
+{
+"w": "for",
+"t": 59.72
+},
+{
+"w": "explicit",
+"t": 59.9
+},
+{
+"w": "to",
+"t": 60.32
+},
+{
+"w": "detect",
+"t": 60.82
+},
+{
+"w": "clips",
+"t": 61.04
+},
+{
+"w": "with",
+"t": 61.36
+},
+{
+"w": "profanity",
+"t": 61.64
+}
+]
+},
+{
+"id": "L4",
+"text": "MultiCut can also score graded labels with a score between zero and one, such as how informative a clip is.",
+"start": 64.99,
+"end": 70.43,
+"take": true,
+"words": [
+{
+"w": "MultiCut",
+"t": 64.99
+},
+{
+"w": "can",
+"t": 65.43
+},
+{
+"w": "also",
+"t": 65.61
+},
+{
+"w": "score",
+"t": 65.77
+},
+{
+"w": "graded",
+"t": 66.03
+},
+{
+"w": "labels",
+"t": 66.29
+},
+{
+"w": "with",
+"t": 66.69
+},
+{
+"w": "a",
+"t": 66.81
+},
+{
+"w": "score",
+"t": 66.99
+},
+{
+"w": "between",
+"t": 67.29
+},
+{
+"w": "zero",
+"t": 67.57
+},
+{
+"w": "and",
+"t": 67.87
+},
+{
+"w": "one",
+"t": 68.09
+},
+{
+"w": "such",
+"t": 68.77
+},
+{
+"w": "as",
+"t": 68.99
+},
+{
+"w": "how",
+"t": 69.15
+},
+{
+"w": "informative",
+"t": 69.27
+},
+{
+"w": "a",
+"t": 69.73
+},
+{
+"w": "clip",
+"t": 69.97
+},
+{
+"w": "is",
+"t": 70.07
+}
+]
+},
+{
+"id": "O1",
+"text": "MultiCut formulates video editing as a mixed-integer linear program to guarantee that every variation satisfies creator-specified constraints, while optimizing for their soft objectives.",
+"start": 71.03,
+"end": 79.67,
+"take": true,
+"words": [
+{
+"w": "MultiCut",
+"t": 71.03
+},
+{
+"w": "formulates",
+"t": 71.53
+},
+{
+"w": "video",
+"t": 71.99
+},
+{
+"w": "editing",
+"t": 72.21
+},
+{
+"w": "as",
+"t": 72.51
+},
+{
+"w": "a",
+"t": 72.77
+},
+{
+"w": "mixed-integer",
+"t": 72.89
+},
+{
+"w": "linear",
+"t": 73.45
+},
+{
+"w": "program",
+"t": 73.77
+},
+{
+"w": "to",
+"t": 74.25
+},
+{
+"w": "guarantee",
+"t": 74.63
+},
+{
+"w": "that",
+"t": 74.97
+},
+{
+"w": "every",
+"t": 75.19
+},
+{
+"w": "variation",
+"t": 75.39
+},
+{
+"w": "satisfies",
+"t": 75.81
+},
+{
+"w": "creator-specified",
+"t": 75.93
+},
+{
+"w": "constraints",
+"t": 76.93
+},
+{
+"w": "while",
+"t": 77.51
+},
+{
+"w": "optimizing",
+"t": 78.09
+},
+{
+"w": "for",
+"t": 78.57
+},
+{
+"w": "their",
+"t": 78.81
+},
+{
+"w": "soft",
+"t": 78.95
+},
+{
+"w": "objectives",
+"t": 79.15
+}
+]
+},
+{
+"id": "F0",
+"text": "Formally, the clips of the source video are indexed one to n.",
+"start": 80.27,
+"end": 83.36,
+"take": true,
+"words": [
+{
+"w": "Formally",
+"t": 80.27
+},
+{
+"w": "the",
+"t": 80.93
+},
+{
+"w": "clips",
+"t": 81.03
+},
+{
+"w": "of",
+"t": 81.23
+},
+{
+"w": "the",
+"t": 81.45
+},
+{
+"w": "source",
+"t": 81.59
+},
+{
+"w": "video",
+"t": 81.73
+},
+{
+"w": "are",
+"t": 82.03
+},
+{
+"w": "indexed",
+"t": 82.27
+},
+{
+"w": "one",
+"t": 82.51
+},
+{
+"w": "to",
+"t": 82.77
+},
+{
+"w": "n",
+"t": 82.87
+}
+]
+},
+{
+"id": "S1",
+"text": "Each clip i is then assigned a score s for every label j.",
+"start": 83.96,
+"end": 87.1,
+"take": true,
+"words": [
+{
+"w": "Each",
+"t": 83.96
+},
+{
+"w": "clip",
+"t": 84.18
+},
+{
+"w": "i",
+"t": 84.38
+},
+{
+"w": "is",
+"t": 84.62
+},
+{
+"w": "then",
+"t": 84.76
+},
+{
+"w": "assigned",
+"t": 84.9
+},
+{
+"w": "a",
+"t": 85.16
+},
+{
+"w": "score",
+"t": 85.32
+},
+{
+"w": "s",
+"t": 85.5
+},
+{
+"w": "for",
+"t": 85.82
+},
+{
+"w": "every",
+"t": 86.1
+},
+{
+"w": "label",
+"t": 86.3
+},
+{
+"w": "j",
+"t": 86.54
+}
+]
+},
+{
+"id": "O3",
+"text": "The edit is represented as a binary vector x, where clip i is kept if x i equals one.",
+"start": 87.7,
+"end": 92.82,
+"take": true,
+"words": [
+{
+"w": "The",
+"t": 87.7
+},
+{
+"w": "edit",
+"t": 87.92
+},
+{
+"w": "is",
+"t": 88.08
+},
+{
+"w": "represented",
+"t": 88.34
+},
+{
+"w": "as",
+"t": 88.72
+},
+{
+"w": "a",
+"t": 88.98
+},
+{
+"w": "binary",
+"t": 89.1
+},
+{
+"w": "vector",
+"t": 89.36
+},
+{
+"w": "x",
+"t": 89.66
+},
+{
+"w": "where",
+"t": 90.26
+},
+{
+"w": "clip",
+"t": 90.38
+},
+{
+"w": "i",
+"t": 90.66
+},
+{
+"w": "is",
+"t": 90.94
+},
+{
+"w": "kept",
+"t": 91.14
+},
+{
+"w": "if",
+"t": 91.36
+},
+{
+"w": "x",
+"t": 91.48
+},
+{
+"w": "i",
+"t": 91.617
+},
+{
+"w": "equals",
+"t": 92.12
+},
+{
+"w": "one",
+"t": 92.4
+}
+]
+},
+{
+"id": "P4a",
+"text": "Every policy is either a hard requirement, such as require exactly fifteen seconds or must end on a clip with the rating label, or a soft objective, such as prefer a duration between ten and twenty seconds or prefer more informative clips.",
+"start": 93.42,
+"end": 105.55,
+"take": true,
+"words": [
+{
+"w": "Every",
+"t": 93.42
+},
+{
+"w": "policy",
+"t": 93.68
+},
+{
+"w": "is",
+"t": 94.04
+},
+{
+"w": "either",
+"t": 94.34
+},
+{
+"w": "a",
+"t": 94.58
+},
+{
+"w": "hard",
+"t": 94.74
+},
+{
+"w": "requirement",
+"t": 94.88
+},
+{
+"w": "such",
+"t": 95.66
+},
+{
+"w": "as",
+"t": 95.74
+},
+{
+"w": "require",
+"t": 95.94
+},
+{
+"w": "exactly",
+"t": 96.26
+},
+{
+"w": "fifteen",
+"t": 96.64
+},
+{
+"w": "seconds",
+"t": 96.94
+},
+{
+"w": "or",
+"t": 97.7
+},
+{
+"w": "must",
+"t": 97.86
+},
+{
+"w": "end",
+"t": 98.02
+},
+{
+"w": "on",
+"t": 98.2
+},
+{
+"w": "a",
+"t": 98.34
+},
+{
+"w": "clip",
+"t": 98.44
+},
+{
+"w": "with",
+"t": 98.56
+},
+{
+"w": "the",
+"t": 98.72
+},
+{
+"w": "rating",
+"t": 98.86
+},
+{
+"w": "label",
+"t": 99.04
+},
+{
+"w": "or",
+"t": 99.88
+},
+{
+"w": "a",
+"t": 100.0
+},
+{
+"w": "soft",
+"t": 100.06
+},
+{
+"w": "objective",
+"t": 100.3
+},
+{
+"w": "such",
+"t": 100.86
+},
+{
+"w": "as",
+"t": 101.08
+},
+{
+"w": "prefer",
+"t": 101.22
+},
+{
+"w": "a",
+"t": 101.48
+},
+{
+"w": "duration",
+"t": 101.68
+},
+{
+"w": "between",
+"t": 102.0
+},
+{
+"w": "ten",
+"t": 102.3
+},
+{
+"w": "and",
+"t": 102.56
+},
+{
+"w": "twenty",
+"t": 102.7
+},
+{
+"w": "seconds",
+"t": 102.92
+},
+{
+"w": "or",
+"t": 103.6
+},
+{
+"w": "prefer",
+"t": 103.8
+},
+{
+"w": "more",
+"t": 104.06
+},
+{
+"w": "informative",
+"t": 104.38
+},
+{
+"w": "clips",
+"t": 104.82
+}
+]
+},
+{
+"id": "P4",
+"text": "We present a catalog of video editing policies that enables creators to express their editorial intent as formal representations suitable for optimization.",
+"start": 106.15,
+"end": 113.97,
+"take": true,
+"words": [
+{
+"w": "We",
+"t": 106.15
+},
+{
+"w": "present",
+"t": 106.37
+},
+{
+"w": "a",
+"t": 106.61
+},
+{
+"w": "catalog",
+"t": 106.81
+},
+{
+"w": "of",
+"t": 107.15
+},
+{
+"w": "video",
+"t": 107.39
+},
+{
+"w": "editing",
+"t": 107.61
+},
+{
+"w": "policies",
+"t": 107.85
+},
+{
+"w": "that",
+"t": 108.37
+},
+{
+"w": "enables",
+"t": 108.77
+},
+{
+"w": "creators",
+"t": 109.03
+},
+{
+"w": "to",
+"t": 109.35
+},
+{
+"w": "express",
+"t": 109.59
+},
+{
+"w": "their",
+"t": 109.89
+},
+{
+"w": "editorial",
+"t": 110.07
+},
+{
+"w": "intent",
+"t": 110.51
+},
+{
+"w": "as",
+"t": 110.91
+},
+{
+"w": "formal",
+"t": 111.35
+},
+{
+"w": "representations",
+"t": 111.63
+},
+{
+"w": "suitable",
+"t": 112.35
+},
+{
+"w": "for",
+"t": 112.87
+},
+{
+"w": "optimization",
+"t": 113.15
+}
+]
+},
+{
+"id": "I1",
+"text": "Preprocessing uses ffmpeg for audio extraction and rendering, a source separation model to isolate speech, PySceneDetect for scene changes, and Gemini 2.5 Pro for transcription and label scoring. Each variation is solved as a two-stage mixed-integer linear program with PuLP and the CBC solver.",
+"start": 114.57,
+"end": 130.25,
+"take": true,
+"words": [
+{
+"w": "Preprocessing",
+"t": 114.57
+},
+{
+"w": "uses",
+"t": 115.11
+},
+{
+"w": "ffmpeg",
+"t": 115.51
+},
+{
+"w": "for",
+"t": 116.07
+},
+{
+"w": "audio",
+"t": 116.31
+},
+{
+"w": "extraction",
+"t": 116.57
+},
+{
+"w": "and",
+"t": 116.95
+},
+{
+"w": "rendering",
+"t": 117.15
+},
+{
+"w": "a",
+"t": 118.13
+},
+{
+"w": "source",
+"t": 118.25
+},
+{
+"w": "separation",
+"t": 118.43
+},
+{
+"w": "model",
+"t": 118.83
+},
+{
+"w": "to",
+"t": 119.13
+},
+{
+"w": "isolate",
+"t": 119.31
+},
+{
+"w": "speech",
+"t": 119.65
+},
+{
+"w": "PySceneDetect",
+"t": 119.77
+},
+{
+"w": "for",
+"t": 121.09
+},
+{
+"w": "scene",
+"t": 121.31
+},
+{
+"w": "changes",
+"t": 121.53
+},
+{
+"w": "and",
+"t": 122.39
+},
+{
+"w": "Gemini",
+"t": 122.51
+},
+{
+"w": "2.5",
+"t": 122.83
+},
+{
+"w": "Pro",
+"t": 123.19
+},
+{
+"w": "for",
+"t": 123.39
+},
+{
+"w": "transcription",
+"t": 123.57
+},
+{
+"w": "and",
+"t": 124.01
+},
+{
+"w": "label",
+"t": 124.31
+},
+{
+"w": "scoring",
+"t": 124.49
+},
+{
+"w": "Each",
+"t": 125.53
+},
+{
+"w": "variation",
+"t": 125.65
+},
+{
+"w": "is",
+"t": 126.09
+},
+{
+"w": "solved",
+"t": 126.31
+},
+{
+"w": "as",
+"t": 126.49
+},
+{
+"w": "a",
+"t": 126.67
+},
+{
+"w": "two-stage",
+"t": 126.79
+},
+{
+"w": "mixed-integer",
+"t": 127.09
+},
+{
+"w": "linear",
+"t": 127.75
+},
+{
+"w": "program",
+"t": 128.03
+},
+{
+"w": "with",
+"t": 128.39
+},
+{
+"w": "PuLP",
+"t": 128.79
+},
+{
+"w": "and",
+"t": 129.11
+},
+{
+"w": "the",
+"t": 129.39
+},
+{
+"w": "CBC",
+"t": 129.49
+},
+{
+"w": "solver",
+"t": 129.77
+}
+]
+},
+{
+"id": "P5",
+"text": "Creators can define policies for videos that are exactly fifteen seconds long, ends on rating of the dish, along with other desired qualities.",
+"start": 131.05,
+"end": 137.96,
+"take": true,
+"words": [
+{
+"w": "Creators",
+"t": 131.05
+},
+{
+"w": "can",
+"t": 131.43
+},
+{
+"w": "define",
+"t": 131.57
+},
+{
+"w": "policies",
+"t": 131.79
+},
+{
+"w": "for",
+"t": 132.17
+},
+{
+"w": "videos",
+"t": 132.37
+},
+{
+"w": "that",
+"t": 132.71
+},
+{
+"w": "are",
+"t": 132.87
+},
+{
+"w": "exactly",
+"t": 133.03
+},
+{
+"w": "fifteen",
+"t": 133.35
+},
+{
+"w": "seconds",
+"t": 133.71
+},
+{
+"w": "long",
+"t": 133.97
+},
+{
+"w": "ends",
+"t": 134.89
+},
+{
+"w": "on",
+"t": 134.97
+},
+{
+"w": "rating",
+"t": 135.13
+},
+{
+"w": "of",
+"t": 135.37
+},
+{
+"w": "the",
+"t": 135.53
+},
+{
+"w": "dish",
+"t": 135.63
+},
+{
+"w": "along",
+"t": 136.13
+},
+{
+"w": "with",
+"t": 136.49
+},
+{
+"w": "other",
+"t": 136.65
+},
+{
+"w": "desired",
+"t": 136.87
+},
+{
+"w": "qualities",
+"t": 137.19
+}
+]
+},
+{
+"id": "P6",
+"text": "MultiCut converts policies to an optimization problem so that all hard policies are guaranteed while optimizing for soft objectives.",
+"start": 138.66,
+"end": 145.01,
+"take": true,
+"words": [
+{
+"w": "MultiCut",
+"t": 138.66
+},
+{
+"w": "converts",
+"t": 139.12
+},
+{
+"w": "policies",
+"t": 139.42
+},
+{
+"w": "to",
+"t": 139.88
+},
+{
+"w": "an",
+"t": 140.18
+},
+{
+"w": "optimization",
+"t": 140.3
+},
+{
+"w": "problem",
+"t": 140.76
+},
+{
+"w": "so",
+"t": 141.16
+},
+{
+"w": "that",
+"t": 141.54
+},
+{
+"w": "all",
+"t": 141.68
+},
+{
+"w": "hard",
+"t": 141.88
+},
+{
+"w": "policies",
+"t": 142.1
+},
+{
+"w": "are",
+"t": 142.46
+},
+{
+"w": "guaranteed",
+"t": 142.68
+},
+{
+"w": "while",
+"t": 143.3
+},
+{
+"w": "optimizing",
+"t": 143.56
+},
+{
+"w": "for",
+"t": 144.04
+},
+{
+"w": "soft",
+"t": 144.24
+},
+{
+"w": "objectives",
+"t": 144.5
+}
+]
+},
+{
+"id": "P6b",
+"text": "MultiCut maximizes the weighted sum of the soft terms subject to all hard constraints, as a mixed-integer linear program.",
+"start": 145.61,
+"end": 151.6,
+"take": true,
+"words": [
+{
+"w": "MultiCut",
+"t": 145.61
+},
+{
+"w": "maximizes",
+"t": 146.07
+},
+{
+"w": "the",
+"t": 146.69
+},
+{
+"w": "weighted",
+"t": 146.81
+},
+{
+"w": "sum",
+"t": 147.09
+},
+{
+"w": "of",
+"t": 147.25
+},
+{
+"w": "the",
+"t": 147.45
+},
+{
+"w": "soft",
+"t": 147.55
+},
+{
+"w": "terms",
+"t": 147.71
+},
+{
+"w": "subject",
+"t": 148.01
+},
+{
+"w": "to",
+"t": 148.61
+},
+{
+"w": "all",
+"t": 148.89
+},
+{
+"w": "hard",
+"t": 149.05
+},
+{
+"w": "constraints",
+"t": 149.29
+},
+{
+"w": "as",
+"t": 149.71
+},
+{
+"w": "a",
+"t": 150.11
+},
+{
+"w": "mixed-integer",
+"t": 150.23
+},
+{
+"w": "linear",
+"t": 150.71
+},
+{
+"w": "program",
+"t": 150.99
+}
+]
+},
+{
+"id": "PS",
+"text": "solving for the optimal arrangement of clips to create an output edit.",
+"start": 152.2,
+"end": 155.31,
+"take": true,
+"words": [
+{
+"w": "solving",
+"t": 152.2
+},
+{
+"w": "for",
+"t": 152.54
+},
+{
+"w": "the",
+"t": 152.74
+},
+{
+"w": "optimal",
+"t": 152.88
+},
+{
+"w": "arrangement",
+"t": 153.18
+},
+{
+"w": "of",
+"t": 153.58
+},
+{
+"w": "clips",
+"t": 153.82
+},
+{
+"w": "to",
+"t": 154.1
+},
+{
+"w": "create",
+"t": 154.4
+},
+{
+"w": "an",
+"t": 154.62
+},
+{
+"w": "output",
+"t": 154.8
+},
+{
+"w": "edit",
+"t": 155.0
+}
+]
+},
+{
+"id": "P7",
+"text": "Once the creator's editorial goals are expressed as concrete policies, they can then vary specific goals for different audiences while reusing the others.",
+"start": 172.71,
+"end": 179.73,
+"take": true,
+"words": [
+{
+"w": "Once",
+"t": 172.71
+},
+{
+"w": "the",
+"t": 173.01
+},
+{
+"w": "creator's",
+"t": 173.19
+},
+{
+"w": "editorial",
+"t": 173.61
+},
+{
+"w": "goals",
+"t": 173.91
+},
+{
+"w": "are",
+"t": 174.17
+},
+{
+"w": "expressed",
+"t": 174.31
+},
+{
+"w": "as",
+"t": 174.59
+},
+{
+"w": "concrete",
+"t": 174.79
+},
+{
+"w": "policies",
+"t": 175.07
+},
+{
+"w": "they",
+"t": 175.85
+},
+{
+"w": "can",
+"t": 175.97
+},
+{
+"w": "then",
+"t": 176.063
+},
+{
+"w": "vary",
+"t": 176.174
+},
+{
+"w": "specific",
+"t": 176.47
+},
+{
+"w": "goals",
+"t": 176.89
+},
+{
+"w": "for",
+"t": 177.17
+},
+{
+"w": "different",
+"t": 177.35
+},
+{
+"w": "audiences",
+"t": 177.65
+},
+{
+"w": "while",
+"t": 178.11
+},
+{
+"w": "reusing",
+"t": 178.63
+},
+{
+"w": "the",
+"t": 179.07
+},
+{
+"w": "others",
+"t": 179.21
+}
+]
+},
+{
+"id": "P8",
+"text": "Here, they can keep the same structure of ending on a rating, but for a different dish and duration.",
+"start": 180.33,
+"end": 184.99,
+"take": true,
+"words": [
+{
+"w": "Here",
+"t": 180.33
+},
+{
+"w": "they",
+"t": 180.93
+},
+{
+"w": "can",
+"t": 181.01
+},
+{
+"w": "keep",
+"t": 181.13
+},
+{
+"w": "the",
+"t": 181.29
+},
+{
+"w": "same",
+"t": 181.45
+},
+{
+"w": "structure",
+"t": 181.63
+},
+{
+"w": "of",
+"t": 181.99
+},
+{
+"w": "ending",
+"t": 182.21
+},
+{
+"w": "on",
+"t": 182.43
+},
+{
+"w": "a",
+"t": 182.61
+},
+{
+"w": "rating",
+"t": 182.71
+},
+{
+"w": "but",
+"t": 183.31
+},
+{
+"w": "for",
+"t": 183.43
+},
+{
+"w": "a",
+"t": 183.57
+},
+{
+"w": "different",
+"t": 183.69
+},
+{
+"w": "dish",
+"t": 183.87
+},
+{
+"w": "and",
+"t": 184.11
+},
+{
+"w": "duration",
+"t": 184.39
+}
+]
+},
+{
+"id": "V1",
+"text": "Here's a variation that is twenty seconds long featuring the cookie dish.",
+"start": 185.59,
+"end": 188.6,
+"take": true,
+"words": [
+{
+"w": "Here's",
+"t": 185.59
+},
+{
+"w": "a",
+"t": 185.87
+},
+{
+"w": "variation",
+"t": 185.95
+},
+{
+"w": "that",
+"t": 186.31
+},
+{
+"w": "is",
+"t": 186.51
+},
+{
+"w": "twenty",
+"t": 186.65
+},
+{
+"w": "seconds",
+"t": 186.81
+},
+{
+"w": "long",
+"t": 187.05
+},
+{
+"w": "featuring",
+"t": 187.29
+},
+{
+"w": "the",
+"t": 187.67
+},
+{
+"w": "cookie",
+"t": 187.89
+},
+{
+"w": "dish",
+"t": 188.09
+}
+]
+},
+{
+"id": "V2",
+"text": "Here's a variation that is thirty seconds long featuring the fries dish.",
+"start": 211.1,
+"end": 214.14,
+"take": true,
+"words": [
+{
+"w": "Here's",
+"t": 211.1
+},
+{
+"w": "a",
+"t": 211.38
+},
+{
+"w": "variation",
+"t": 211.44
+},
+{
+"w": "that",
+"t": 211.76
+},
+{
+"w": "is",
+"t": 211.94
+},
+{
+"w": "thirty",
+"t": 212.04
+},
+{
+"w": "seconds",
+"t": 212.3
+},
+{
+"w": "long",
+"t": 212.58
+},
+{
+"w": "featuring",
+"t": 212.82
+},
+{
+"w": "the",
+"t": 213.2
+},
+{
+"w": "fries",
+"t": 213.4
+},
+{
+"w": "dish",
+"t": 213.62
+}
+]
+},
+{
+"id": "U1",
+"text": "One core advantage of expressing intent as reusable policies is that they can be updated at any time.",
+"start": 246.64,
+"end": 251.78,
+"take": true,
+"words": [
+{
+"w": "One",
+"t": 246.64
+},
+{
+"w": "core",
+"t": 246.92
+},
+{
+"w": "advantage",
+"t": 247.14
+},
+{
+"w": "of",
+"t": 247.5
+},
+{
+"w": "expressing",
+"t": 247.7
+},
+{
+"w": "intent",
+"t": 248.04
+},
+{
+"w": "as",
+"t": 248.36
+},
+{
+"w": "reusable",
+"t": 248.62
+},
+{
+"w": "policies",
+"t": 249.0
+},
+{
+"w": "is",
+"t": 249.52
+},
+{
+"w": "that",
+"t": 249.9
+},
+{
+"w": "they",
+"t": 250.02
+},
+{
+"w": "can",
+"t": 250.12
+},
+{
+"w": "be",
+"t": 250.26
+},
+{
+"w": "updated",
+"t": 250.4
+},
+{
+"w": "at",
+"t": 250.76
+},
+{
+"w": "any",
+"t": 251.06
+},
+{
+"w": "time",
+"t": 251.3
+}
+]
+},
+{
+"id": "U2",
+"text": "If the creator later realizes that their video include profanity, and wants it removed, they can define one new policy and apply it across all variations.",
+"start": 252.38,
+"end": 259.72,
+"take": true,
+"words": [
+{
+"w": "If",
+"t": 252.38
+},
+{
+"w": "the",
+"t": 252.46
+},
+{
+"w": "creator",
+"t": 252.58
+},
+{
+"w": "later",
+"t": 252.82
+},
+{
+"w": "realizes",
+"t": 253.08
+},
+{
+"w": "that",
+"t": 253.54
+},
+{
+"w": "their",
+"t": 253.78
+},
+{
+"w": "video",
+"t": 253.9
+},
+{
+"w": "include",
+"t": 254.18
+},
+{
+"w": "profanity",
+"t": 254.5
+},
+{
+"w": "and",
+"t": 255.02
+},
+{
+"w": "wants",
+"t": 255.6
+},
+{
+"w": "it",
+"t": 255.76
+},
+{
+"w": "removed",
+"t": 255.88
+},
+{
+"w": "they",
+"t": 256.56
+},
+{
+"w": "can",
+"t": 256.7
+},
+{
+"w": "define",
+"t": 256.82
+},
+{
+"w": "one",
+"t": 257.06
+},
+{
+"w": "new",
+"t": 257.26
+},
+{
+"w": "policy",
+"t": 257.4
+},
+{
+"w": "and",
+"t": 257.74
+},
+{
+"w": "apply",
+"t": 258.06
+},
+{
+"w": "it",
+"t": 258.34
+},
+{
+"w": "across",
+"t": 258.5
+},
+{
+"w": "all",
+"t": 258.78
+},
+{
+"w": "variations",
+"t": 259.06
+}
+]
+},
+{
+"id": "U3",
+"text": "A prior cut that included an explicit clip is re-edited from scratch, optimizing again for the creator's intent, and still lands on exactly thirty seconds.",
+"start": 260.32,
+"end": 267.54,
+"take": true,
+"words": [
+{
+"w": "A",
+"t": 260.32
+},
+{
+"w": "prior",
+"t": 260.4
+},
+{
+"w": "cut",
+"t": 260.62
+},
+{
+"w": "that",
+"t": 260.9
+},
+{
+"w": "included",
+"t": 261.04
+},
+{
+"w": "an",
+"t": 261.36
+},
+{
+"w": "explicit",
+"t": 261.54
+},
+{
+"w": "clip",
+"t": 261.86
+},
+{
+"w": "is",
+"t": 262.16
+},
+{
+"w": "re-edited",
+"t": 262.28
+},
+{
+"w": "from",
+"t": 262.78
+},
+{
+"w": "scratch",
+"t": 263.02
+},
+{
+"w": "optimizing",
+"t": 263.78
+},
+{
+"w": "again",
+"t": 264.16
+},
+{
+"w": "for",
+"t": 264.46
+},
+{
+"w": "the",
+"t": 264.68
+},
+{
+"w": "creator's",
+"t": 264.78
+},
+{
+"w": "intent",
+"t": 265.1
+},
+{
+"w": "and",
+"t": 265.76
+},
+{
+"w": "still",
+"t": 265.88
+},
+{
+"w": "lands",
+"t": 266.08
+},
+{
+"w": "on",
+"t": 266.3
+},
+{
+"w": "exactly",
+"t": 266.46
+},
+{
+"w": "thirty",
+"t": 266.84
+},
+{
+"w": "seconds",
+"t": 267.16
+}
+]
+},
+{
+"id": "U4",
+"text": "In addition to updating existing policies, creators can define additional dimensions.",
+"start": 268.14,
+"end": 272.06,
+"take": true,
+"words": [
+{
+"w": "In",
+"t": 268.14
+},
+{
+"w": "addition",
+"t": 268.32
+},
+{
+"w": "to",
+"t": 268.58
+},
+{
+"w": "updating",
+"t": 268.76
+},
+{
+"w": "existing",
+"t": 269.08
+},
+{
+"w": "policies",
+"t": 269.4
+},
+{
+"w": "creators",
+"t": 270.3
+},
+{
+"w": "can",
+"t": 270.44
+},
+{
+"w": "define",
+"t": 270.62
+},
+{
+"w": "additional",
+"t": 270.92
+},
+{
+"w": "dimensions",
+"t": 271.36
+}
+]
+},
+{
+"id": "U5",
+"text": "By taking the existing thirty-five variations and making versions without profanity, versions with different platform formatting, and versions with different subtitle languages baked in, we'll quickly multiply the number of variations to more than thousands of videos.",
+"start": 272.66,
+"end": 284.94,
+"take": true,
+"words": [
+{
+"w": "By",
+"t": 272.66
+},
+{
+"w": "taking",
+"t": 272.86
+},
+{
+"w": "the",
+"t": 273.16
+},
+{
+"w": "existing",
+"t": 273.32
+},
+{
+"w": "thirty-five",
+"t": 273.64
+},
+{
+"w": "variations",
+"t": 274.06
+},
+{
+"w": "and",
+"t": 274.64
+},
+{
+"w": "making",
+"t": 275.14
+},
+{
+"w": "versions",
+"t": 275.34
+},
+{
+"w": "without",
+"t": 275.62
+},
+{
+"w": "profanity",
+"t": 275.9
+},
+{
+"w": "versions",
+"t": 277.06
+},
+{
+"w": "with",
+"t": 277.28
+},
+{
+"w": "different",
+"t": 277.48
+},
+{
+"w": "platform",
+"t": 277.68
+},
+{
+"w": "formatting",
+"t": 278.1
+},
+{
+"w": "and",
+"t": 279.02
+},
+{
+"w": "versions",
+"t": 279.2
+},
+{
+"w": "with",
+"t": 279.44
+},
+{
+"w": "different",
+"t": 279.62
+},
+{
+"w": "subtitle",
+"t": 279.8
+},
+{
+"w": "languages",
+"t": 280.16
+},
+{
+"w": "baked",
+"t": 280.54
+},
+{
+"w": "in",
+"t": 280.78
+},
+{
+"w": "we'll",
+"t": 281.5
+},
+{
+"w": "quickly",
+"t": 281.7
+},
+{
+"w": "multiply",
+"t": 281.94
+},
+{
+"w": "the",
+"t": 282.36
+},
+{
+"w": "number",
+"t": 282.58
+},
+{
+"w": "of",
+"t": 282.76
+},
+{
+"w": "variations",
+"t": 282.9
+},
+{
+"w": "to",
+"t": 283.26
+},
+{
+"w": "more",
+"t": 283.52
+},
+{
+"w": "than",
+"t": 283.62
+},
+{
+"w": "thousands",
+"t": 283.82
+},
+{
+"w": "of",
+"t": 284.12
+},
+{
+"w": "videos",
+"t": 284.28
+}
+]
+},
+{
+"id": "R1a",
+"text": "MultiCut's front end is a single-page web application with a Python FastAPI backend.",
+"start": 285.94,
+"end": 290.43,
+"take": true,
+"words": [
+{
+"w": "MultiCut's",
+"t": 285.94
+},
+{
+"w": "front",
+"t": 286.38
+},
+{
+"w": "end",
+"t": 286.56
+},
+{
+"w": "is",
+"t": 286.78
+},
+{
+"w": "a",
+"t": 286.94
+},
+{
+"w": "single-page",
+"t": 287.06
+},
+{
+"w": "web",
+"t": 287.52
+},
+{
+"w": "application",
+"t": 287.72
+},
+{
+"w": "with",
+"t": 288.18
+},
+{
+"w": "a",
+"t": 288.66
+},
+{
+"w": "Python",
+"t": 288.76
+},
+{
+"w": "FastAPI",
+"t": 288.88
+},
+{
+"w": "backend",
+"t": 289.7
+}
+]
+},
+{
+"id": "R1b",
+"text": "The interface is designed to support authoring and reviewing a large space of video variants with a video preview, policy editor, and variation grid.",
+"start": 291.03,
+"end": 299.74,
+"take": true,
+"words": [
+{
+"w": "The",
+"t": 291.03
+},
+{
+"w": "interface",
+"t": 291.23
+},
+{
+"w": "is",
+"t": 291.53
+},
+{
+"w": "designed",
+"t": 291.79
+},
+{
+"w": "to",
+"t": 292.05
+},
+{
+"w": "support",
+"t": 292.23
+},
+{
+"w": "authoring",
+"t": 292.51
+},
+{
+"w": "and",
+"t": 292.99
+},
+{
+"w": "reviewing",
+"t": 293.13
+},
+{
+"w": "a",
+"t": 293.41
+},
+{
+"w": "large",
+"t": 293.61
+},
+{
+"w": "space",
+"t": 293.77
+},
+{
+"w": "of",
+"t": 294.03
+},
+{
+"w": "video",
+"t": 294.19
+},
+{
+"w": "variants",
+"t": 294.41
+},
+{
+"w": "with",
+"t": 295.55
+},
+{
+"w": "a",
+"t": 295.67
+},
+{
+"w": "video",
+"t": 296.03
+},
+{
+"w": "preview",
+"t": 296.27
+},
+{
+"w": "policy",
+"t": 297.51
+},
+{
+"w": "editor",
+"t": 297.87
+},
+{
+"w": "and",
+"t": 298.75
+},
+{
+"w": "variation",
+"t": 298.89
+},
+{
+"w": "grid",
+"t": 299.25
+}
+]
+},
+{
+"id": "R1c",
+"text": "Reviewing video at the scale of thousands of videos is extremely challenging.",
+"start": 300.34,
+"end": 303.56,
+"take": true,
+"words": [
+{
+"w": "Reviewing",
+"t": 300.34
+},
+{
+"w": "video",
+"t": 300.8
+},
+{
+"w": "at",
+"t": 300.98
+},
+{
+"w": "the",
+"t": 301.1
+},
+{
+"w": "scale",
+"t": 301.12
+},
+{
+"w": "of",
+"t": 301.4
+},
+{
+"w": "thousands",
+"t": 301.6
+},
+{
+"w": "of",
+"t": 301.78
+},
+{
+"w": "videos",
+"t": 301.94
+},
+{
+"w": "is",
+"t": 302.22
+},
+{
+"w": "extremely",
+"t": 302.46
+},
+{
+"w": "challenging",
+"t": 302.86
+}
+]
+},
+{
+"id": "R2",
+"text": "To support review, MultiCut organizes all variations in a grid around the policy dimensions. Here, dimensions include different durations, dishes, aspect ratios, and subtitles.",
+"start": 304.16,
+"end": 314.35,
+"take": true,
+"words": [
+{
+"w": "To",
+"t": 304.16
+},
+{
+"w": "support",
+"t": 304.36
+},
+{
+"w": "review",
+"t": 304.68
+},
+{
+"w": "MultiCut",
+"t": 305.46
+},
+{
+"w": "organizes",
+"t": 305.7
+},
+{
+"w": "all",
+"t": 306.2
+},
+{
+"w": "variations",
+"t": 306.42
+},
+{
+"w": "in",
+"t": 306.88
+},
+{
+"w": "a",
+"t": 307.12
+},
+{
+"w": "grid",
+"t": 307.22
+},
+{
+"w": "around",
+"t": 307.4
+},
+{
+"w": "the",
+"t": 307.72
+},
+{
+"w": "policy",
+"t": 307.9
+},
+{
+"w": "dimensions",
+"t": 308.14
+},
+{
+"w": "Here",
+"t": 309.38
+},
+{
+"w": "dimensions",
+"t": 309.9
+},
+{
+"w": "include",
+"t": 310.18
+},
+{
+"w": "different",
+"t": 310.5
+},
+{
+"w": "durations",
+"t": 310.78
+},
+{
+"w": "dishes",
+"t": 311.84
+},
+{
+"w": "aspect",
+"t": 312.74
+},
+{
+"w": "ratios",
+"t": 312.94
+},
+{
+"w": "and",
+"t": 313.62
+},
+{
+"w": "subtitles",
+"t": 313.72
+}
+]
+},
+{
+"id": "R3",
+"text": "Each variant is displayed as a timeline that can be colored with different visualization modes, or lenses, for quick comparison. For instance, visualizing which parts of each cut are tasting footage, or how informative each clip is.",
+"start": 314.95,
+"end": 326.14,
+"take": true,
+"words": [
+{
+"w": "Each",
+"t": 314.95
+},
+{
+"w": "variant",
+"t": 315.17
+},
+{
+"w": "is",
+"t": 315.39
+},
+{
+"w": "displayed",
+"t": 315.59
+},
+{
+"w": "as",
+"t": 315.93
+},
+{
+"w": "a",
+"t": 316.11
+},
+{
+"w": "timeline",
+"t": 316.27
+},
+{
+"w": "that",
+"t": 316.53
+},
+{
+"w": "can",
+"t": 316.69
+},
+{
+"w": "be",
+"t": 316.79
+},
+{
+"w": "colored",
+"t": 316.93
+},
+{
+"w": "with",
+"t": 317.15
+},
+{
+"w": "different",
+"t": 317.43
+},
+{
+"w": "visualization",
+"t": 317.69
+},
+{
+"w": "modes",
+"t": 318.15
+},
+{
+"w": "or",
+"t": 318.57
+},
+{
+"w": "lenses",
+"t": 318.87
+},
+{
+"w": "for",
+"t": 319.19
+},
+{
+"w": "quick",
+"t": 319.51
+},
+{
+"w": "comparison",
+"t": 319.71
+},
+{
+"w": "For",
+"t": 320.89
+},
+{
+"w": "instance",
+"t": 320.99
+},
+{
+"w": "visualizing",
+"t": 321.71
+},
+{
+"w": "which",
+"t": 322.11
+},
+{
+"w": "parts",
+"t": 322.29
+},
+{
+"w": "of",
+"t": 322.59
+},
+{
+"w": "each",
+"t": 322.77
+},
+{
+"w": "cut",
+"t": 322.93
+},
+{
+"w": "are",
+"t": 323.13
+},
+{
+"w": "tasting",
+"t": 323.39
+},
+{
+"w": "footage",
+"t": 323.69
+},
+{
+"w": "or",
+"t": 324.03
+},
+{
+"w": "how",
+"t": 324.45
+},
+{
+"w": "informative",
+"t": 324.69
+},
+{
+"w": "each",
+"t": 325.13
+},
+{
+"w": "clip",
+"t": 325.49
+},
+{
+"w": "is",
+"t": 325.69
+}
+]
+},
+{
+"id": "R4",
+"text": "As seen here, by coloring clips by the label rating, creators can quickly confirm that their policy for ending each cut on a rating clip has worked, without watching a single video.",
+"start": 326.74,
+"end": 335.36,
+"take": true,
+"words": [
+{
+"w": "As",
+"t": 326.74
+},
+{
+"w": "seen",
+"t": 326.96
+},
+{
+"w": "here",
+"t": 327.08
+},
+{
+"w": "by",
+"t": 327.68
+},
+{
+"w": "coloring",
+"t": 327.76
+},
+{
+"w": "clips",
+"t": 328.04
+},
+{
+"w": "by",
+"t": 328.32
+},
+{
+"w": "the",
+"t": 328.54
+},
+{
+"w": "label",
+"t": 328.7
+},
+{
+"w": "rating",
+"t": 328.9
+},
+{
+"w": "creators",
+"t": 329.4
+},
+{
+"w": "can",
+"t": 329.62
+},
+{
+"w": "quickly",
+"t": 329.84
+},
+{
+"w": "confirm",
+"t": 330.08
+},
+{
+"w": "that",
+"t": 330.44
+},
+{
+"w": "their",
+"t": 330.62
+},
+{
+"w": "policy",
+"t": 330.78
+},
+{
+"w": "for",
+"t": 331.14
+},
+{
+"w": "ending",
+"t": 331.46
+},
+{
+"w": "each",
+"t": 331.76
+},
+{
+"w": "cut",
+"t": 332.02
+},
+{
+"w": "on",
+"t": 332.3
+},
+{
+"w": "a",
+"t": 332.52
+},
+{
+"w": "rating",
+"t": 332.66
+},
+{
+"w": "clip",
+"t": 332.88
+},
+{
+"w": "has",
+"t": 333.44
+},
+{
+"w": "worked",
+"t": 333.7
+},
+{
+"w": "without",
+"t": 333.98
+},
+{
+"w": "watching",
+"t": 334.36
+},
+{
+"w": "a",
+"t": 334.68
+},
+{
+"w": "single",
+"t": 334.82
+},
+{
+"w": "video",
+"t": 335.0
+}
+]
+},
+{
+"id": "R5",
+"text": "Selecting several variations in the grid opens a comparison of their clips side by side, and the compare view aligns them clip by clip and lists what differs.",
+"start": 335.96,
+"end": 343.44,
+"take": true,
+"words": [
+{
+"w": "Selecting",
+"t": 335.96
+},
+{
+"w": "several",
+"t": 336.48
+},
+{
+"w": "variations",
+"t": 336.7
+},
+{
+"w": "in",
+"t": 337.2
+},
+{
+"w": "the",
+"t": 337.42
+},
+{
+"w": "grid",
+"t": 337.5
+},
+{
+"w": "opens",
+"t": 337.7
+},
+{
+"w": "a",
+"t": 338.24
+},
+{
+"w": "comparison",
+"t": 338.36
+},
+{
+"w": "of",
+"t": 338.74
+},
+{
+"w": "their",
+"t": 338.92
+},
+{
+"w": "clips",
+"t": 339.06
+},
+{
+"w": "side",
+"t": 339.24
+},
+{
+"w": "by",
+"t": 339.4
+},
+{
+"w": "side",
+"t": 339.5
+},
+{
+"w": "and",
+"t": 339.98
+},
+{
+"w": "the",
+"t": 340.56
+},
+{
+"w": "compare",
+"t": 340.7
+},
+{
+"w": "view",
+"t": 340.94
+},
+{
+"w": "aligns",
+"t": 341.14
+},
+{
+"w": "them",
+"t": 341.6
+},
+{
+"w": "clip",
+"t": 341.7
+},
+{
+"w": "by",
+"t": 341.86
+},
+{
+"w": "clip",
+"t": 341.98
+},
+{
+"w": "and",
+"t": 342.18
+},
+{
+"w": "lists",
+"t": 342.42
+},
+{
+"w": "what",
+"t": 342.62
+},
+{
+"w": "differs",
+"t": 342.8
+}
+]
+},
+{
+"id": "P9",
+"text": "MultiCut supports a variety of video types and usage purposes.",
+"start": 344.23,
+"end": 347.41,
+"take": true,
+"words": [
+{
+"w": "MultiCut",
+"t": 344.23
+},
+{
+"w": "supports",
+"t": 344.67
+},
+{
+"w": "a",
+"t": 345.03
+},
+{
+"w": "variety",
+"t": 345.21
+},
+{
+"w": "of",
+"t": 345.55
+},
+{
+"w": "video",
+"t": 345.73
+},
+{
+"w": "types",
+"t": 345.89
+},
+{
+"w": "and",
+"t": 346.17
+},
+{
+"w": "usage",
+"t": 346.51
+},
+{
+"w": "purposes",
+"t": 346.75
+}
+]
+},
+{
+"id": "P10",
+"text": "For example, a streamer can use MultiCut to create many bite-sized content for their shorts channel.",
+"start": 348.01,
+"end": 352.58,
+"take": true,
+"words": [
+{
+"w": "For",
+"t": 348.01
+},
+{
+"w": "example",
+"t": 348.21
+},
+{
+"w": "a",
+"t": 348.75
+},
+{
+"w": "streamer",
+"t": 348.85
+},
+{
+"w": "can",
+"t": 349.21
+},
+{
+"w": "use",
+"t": 349.33
+},
+{
+"w": "MultiCut",
+"t": 349.45
+},
+{
+"w": "to",
+"t": 349.85
+},
+{
+"w": "create",
+"t": 349.99
+},
+{
+"w": "many",
+"t": 350.21
+},
+{
+"w": "bite-sized",
+"t": 350.33
+},
+{
+"w": "content",
+"t": 350.89
+},
+{
+"w": "for",
+"t": 351.25
+},
+{
+"w": "their",
+"t": 351.65
+},
+{
+"w": "shorts",
+"t": 351.79
+},
+{
+"w": "channel",
+"t": 351.99
+}
+]
+},
+{
+"id": "P10b",
+"text": "Using live stream recordings ranking different anime, MultiCut can automatically create one-minute summaries for each show, while following the same intro, description, and tier list ranking format.",
+"start": 353.18,
+"end": 362.78,
+"take": true,
+"words": [
+{
+"w": "Using",
+"t": 353.18
+},
+{
+"w": "live",
+"t": 353.3
+},
+{
+"w": "stream",
+"t": 353.425
+},
+{
+"w": "recordings",
+"t": 353.84
+},
+{
+"w": "ranking",
+"t": 354.34
+},
+{
+"w": "different",
+"t": 354.62
+},
+{
+"w": "anime",
+"t": 354.92
+},
+{
+"w": "MultiCut",
+"t": 356.02
+},
+{
+"w": "can",
+"t": 356.36
+},
+{
+"w": "automatically",
+"t": 356.6
+},
+{
+"w": "create",
+"t": 357.02
+},
+{
+"w": "one-minute",
+"t": 357.14
+},
+{
+"w": "summaries",
+"t": 357.64
+},
+{
+"w": "for",
+"t": 358.14
+},
+{
+"w": "each",
+"t": 358.4
+},
+{
+"w": "show",
+"t": 358.62
+},
+{
+"w": "while",
+"t": 358.98
+},
+{
+"w": "following",
+"t": 359.38
+},
+{
+"w": "the",
+"t": 359.64
+},
+{
+"w": "same",
+"t": 359.84
+},
+{
+"w": "intro",
+"t": 360.04
+},
+{
+"w": "description",
+"t": 360.92
+},
+{
+"w": "and",
+"t": 361.58
+},
+{
+"w": "tier",
+"t": 361.62
+},
+{
+"w": "list",
+"t": 361.76
+},
+{
+"w": "ranking",
+"t": 361.94
+},
+{
+"w": "format",
+"t": 362.26
+}
+]
+},
+{
+"id": "P11",
+"text": "Or, the same hour-long computer music lecture recording can be customized for different audiences.",
+"start": 425.78,
+"end": 430.29,
+"take": true,
+"words": [
+{
+"w": "Or",
+"t": 425.78
+},
+{
+"w": "the",
+"t": 426.06
+},
+{
+"w": "same",
+"t": 426.3
+},
+{
+"w": "hour-long",
+"t": 426.42
+},
+{
+"w": "computer",
+"t": 426.98
+},
+{
+"w": "music",
+"t": 427.28
+},
+{
+"w": "lecture",
+"t": 427.6
+},
+{
+"w": "recording",
+"t": 427.92
+},
+{
+"w": "can",
+"t": 428.28
+},
+{
+"w": "be",
+"t": 428.48
+},
+{
+"w": "customized",
+"t": 428.64
+},
+{
+"w": "for",
+"t": 428.96
+},
+{
+"w": "different",
+"t": 429.32
+},
+{
+"w": "audiences",
+"t": 429.58
+}
+]
+},
+{
+"id": "P12",
+"text": "By defining labels and expressing soft objectives to maximize them, different audiences with different backgrounds and interests may get versions that fit their goals.",
+"start": 430.89,
+"end": 438.31,
+"take": true,
+"words": [
+{
+"w": "By",
+"t": 430.89
+},
+{
+"w": "defining",
+"t": 431.09
+},
+{
+"w": "labels",
+"t": 431.37
+},
+{
+"w": "and",
+"t": 431.71
+},
+{
+"w": "expressing",
+"t": 431.95
+},
+{
+"w": "soft",
+"t": 432.29
+},
+{
+"w": "objectives",
+"t": 432.59
+},
+{
+"w": "to",
+"t": 432.95
+},
+{
+"w": "maximize",
+"t": 433.21
+},
+{
+"w": "them",
+"t": 433.55
+},
+{
+"w": "different",
+"t": 434.31
+},
+{
+"w": "audiences",
+"t": 434.51
+},
+{
+"w": "with",
+"t": 434.91
+},
+{
+"w": "different",
+"t": 435.17
+},
+{
+"w": "backgrounds",
+"t": 435.41
+},
+{
+"w": "and",
+"t": 435.77
+},
+{
+"w": "interests",
+"t": 435.97
+},
+{
+"w": "may",
+"t": 436.27
+},
+{
+"w": "get",
+"t": 436.65
+},
+{
+"w": "versions",
+"t": 436.83
+},
+{
+"w": "that",
+"t": 437.19
+},
+{
+"w": "fit",
+"t": 437.45
+},
+{
+"w": "their",
+"t": 437.67
+},
+{
+"w": "goals",
+"t": 437.87
+}
+]
+},
+{
+"id": "PL",
+"text": "For example, a musician may be interested in more music content,",
+"start": 438.91,
+"end": 441.87,
+"take": true,
+"words": [
+{
+"w": "For",
+"t": 438.91
+},
+{
+"w": "example",
+"t": 439.07
+},
+{
+"w": "a",
+"t": 439.67
+},
+{
+"w": "musician",
+"t": 439.73
+},
+{
+"w": "may",
+"t": 440.07
+},
+{
+"w": "be",
+"t": 440.31
+},
+{
+"w": "interested",
+"t": 440.43
+},
+{
+"w": "in",
+"t": 440.75
+},
+{
+"w": "more",
+"t": 441.05
+},
+{
+"w": "music",
+"t": 441.23
+},
+{
+"w": "content",
+"t": 441.51
+}
+]
+},
+{
+"id": "PLb",
+"text": "a programmer might want to see more coding details,",
+"start": 442.32,
+"end": 444.45,
+"take": true,
+"words": [
+{
+"w": "a",
+"t": 442.32
+},
+{
+"w": "programmer",
+"t": 442.42
+},
+{
+"w": "might",
+"t": 442.8
+},
+{
+"w": "want",
+"t": 443.04
+},
+{
+"w": "to",
+"t": 443.2
+},
+{
+"w": "see",
+"t": 443.3
+},
+{
+"w": "more",
+"t": 443.46
+},
+{
+"w": "coding",
+"t": 443.66
+},
+{
+"w": "details",
+"t": 443.92
+}
+]
+},
+{
+"id": "PLc",
+"text": "an enrolled student would want to see syllabus and logistics,",
+"start": 444.9,
+"end": 447.69,
+"take": true,
+"words": [
+{
+"w": "an",
+"t": 444.9
+},
+{
+"w": "enrolled",
+"t": 444.98
+},
+{
+"w": "student",
+"t": 445.36
+},
+{
+"w": "would",
+"t": 445.68
+},
+{
+"w": "want",
+"t": 445.88
+},
+{
+"w": "to",
+"t": 446.06
+},
+{
+"w": "see",
+"t": 446.18
+},
+{
+"w": "syllabus",
+"t": 446.34
+},
+{
+"w": "and",
+"t": 446.82
+},
+{
+"w": "logistics",
+"t": 447.16
+}
+]
+},
+{
+"id": "PLd",
+"text": "while a casual viewer who just wants a sense of what computer music is could focus on big picture content.",
+"start": 448.14,
+"end": 452.68,
+"take": true,
+"words": [
+{
+"w": "while",
+"t": 448.14
+},
+{
+"w": "a",
+"t": 448.36
+},
+{
+"w": "casual",
+"t": 448.5
+},
+{
+"w": "viewer",
+"t": 448.7
+},
+{
+"w": "who",
+"t": 448.98
+},
+{
+"w": "just",
+"t": 449.18
+},
+{
+"w": "wants",
+"t": 449.34
+},
+{
+"w": "a",
+"t": 449.54
+},
+{
+"w": "sense",
+"t": 449.64
+},
+{
+"w": "of",
+"t": 449.84
+},
+{
+"w": "what",
+"t": 449.94
+},
+{
+"w": "computer",
+"t": 450.06
+},
+{
+"w": "music",
+"t": 450.3
+},
+{
+"w": "is",
+"t": 450.58
+},
+{
+"w": "could",
+"t": 450.96
+},
+{
+"w": "focus",
+"t": 451.34
+},
+{
+"w": "on",
+"t": 451.64
+},
+{
+"w": "big",
+"t": 451.82
+},
+{
+"w": "picture",
+"t": 452.04
+},
+{
+"w": "content",
+"t": 452.32
+}
+]
+},
+{
+"id": "P13",
+"text": "For researchers, MultiCut can make many 30 seconds and five minute versions of your research teaser with customizable parameters such as more implementation details or study results that different audiences might want to focus on.",
+"start": 453.48,
+"end": 464.71,
+"take": true,
+"words": [
+{
+"w": "For",
+"t": 453.48
+},
+{
+"w": "researchers",
+"t": 453.72
+},
+{
+"w": "MultiCut",
+"t": 454.52
+},
+{
+"w": "can",
+"t": 454.74
+},
+{
+"w": "make",
+"t": 454.9
+},
+{
+"w": "many",
+"t": 455.1
+},
+{
+"w": "30 seconds",
+"t": 455.22
+},
+{
+"w": "and",
+"t": 455.98
+},
+{
+"w": "five",
+"t": 456.18
+},
+{
+"w": "minute",
+"t": 456.38
+},
+{
+"w": "versions",
+"t": 456.56
+},
+{
+"w": "of",
+"t": 456.82
+},
+{
+"w": "your",
+"t": 457.0
+},
+{
+"w": "research",
+"t": 457.14
+},
+{
+"w": "teaser",
+"t": 457.42
+},
+{
+"w": "with",
+"t": 457.74
+},
+{
+"w": "customizable",
+"t": 458.18
+},
+{
+"w": "parameters",
+"t": 458.7
+},
+{
+"w": "such",
+"t": 459.32
+},
+{
+"w": "as",
+"t": 459.84
+},
+{
+"w": "more",
+"t": 460.0
+},
+{
+"w": "implementation",
+"t": 460.18
+},
+{
+"w": "details",
+"t": 460.66
+},
+{
+"w": "or",
+"t": 461.16
+},
+{
+"w": "study",
+"t": 461.6
+},
+{
+"w": "results",
+"t": 461.88
+},
+{
+"w": "that",
+"t": 462.3
+},
+{
+"w": "different",
+"t": 462.96
+},
+{
+"w": "audiences",
+"t": 463.22
+},
+{
+"w": "might",
+"t": 463.62
+},
+{
+"w": "want",
+"t": 463.98
+},
+{
+"w": "to",
+"t": 464.16
+},
+{
+"w": "focus",
+"t": 464.24
+},
+{
+"w": "on",
+"t": 464.44
+}
+]
+},
+{
+"id": "P14",
+"text": "In fact, this video is also a variation created by MultiCut.",
+"start": 465.31,
+"end": 468.13,
+"take": true,
+"words": [
+{
+"w": "In",
+"t": 465.31
+},
+{
+"w": "fact",
+"t": 465.45
+},
+{
+"w": "this",
+"t": 466.01
+},
+{
+"w": "video",
+"t": 466.13
+},
+{
+"w": "is",
+"t": 466.35
+},
+{
+"w": "also",
+"t": 466.57
+},
+{
+"w": "a",
+"t": 466.75
+},
+{
+"w": "variation",
+"t": 466.89
+},
+{
+"w": "created",
+"t": 467.23
+},
+{
+"w": "by",
+"t": 467.61
+},
+{
+"w": "MultiCut",
+"t": 467.77
+}
+]
+},
+{
+"id": "PV",
+"text": "From the same 13 minute presentation, we created 24 variations with different length and topic focus. Such as versions with more evaluation or implementation details.",
+"start": 468.73,
+"end": 476.95,
+"take": true,
+"words": [
+{
+"w": "From",
+"t": 468.73
+},
+{
+"w": "the",
+"t": 468.97
+},
+{
+"w": "same",
+"t": 469.13
+},
+{
+"w": "13",
+"t": 469.25
+},
+{
+"w": "minute",
+"t": 469.55
+},
+{
+"w": "presentation",
+"t": 469.71
+},
+{
+"w": "we",
+"t": 470.45
+},
+{
+"w": "created",
+"t": 470.71
+},
+{
+"w": "24",
+"t": 471.01
+},
+{
+"w": "variations",
+"t": 471.39
+},
+{
+"w": "with",
+"t": 471.85
+},
+{
+"w": "different",
+"t": 472.11
+},
+{
+"w": "length",
+"t": 472.33
+},
+{
+"w": "and",
+"t": 472.61
+},
+{
+"w": "topic",
+"t": 472.85
+},
+{
+"w": "focus",
+"t": 473.11
+},
+{
+"w": "Such",
+"t": 473.51
+},
+{
+"w": "as",
+"t": 474.17
+},
+{
+"w": "versions",
+"t": 474.31
+},
+{
+"w": "with",
+"t": 474.57
+},
+{
+"w": "more",
+"t": 474.75
+},
+{
+"w": "evaluation",
+"t": 474.91
+},
+{
+"w": "or",
+"t": 475.53
+},
+{
+"w": "implementation",
+"t": 475.85
+},
+{
+"w": "details",
+"t": 476.33
+}
+]
+},
+{
+"id": "PW",
+"text": "To view other variations, please visit our website.",
+"start": 477.55,
+"end": 479.71,
+"take": true,
+"words": [
+{
+"w": "To",
+"t": 477.55
+},
+{
+"w": "view",
+"t": 477.63
+},
+{
+"w": "other",
+"t": 477.75
+},
+{
+"w": "variations",
+"t": 477.99
+},
+{
+"w": "please",
+"t": 478.79
+},
+{
+"w": "visit",
+"t": 478.93
+},
+{
+"w": "our",
+"t": 479.17
+},
+{
+"w": "website",
+"t": 479.31
+}
+]
+},
+{
+"id": "E1",
+"text": "To understand how policy-based authoring fits into real-world video editing workflows, we conducted a study with five professional video creators, each with over 15 years of editing experience.",
+"start": 480.5,
+"end": 489.73,
+"take": true,
+"words": [
+{
+"w": "To",
+"t": 480.5
+},
+{
+"w": "understand",
+"t": 480.68
+},
+{
+"w": "how",
+"t": 480.98
+},
+{
+"w": "policy-based",
+"t": 481.1
+},
+{
+"w": "authoring",
+"t": 481.78
+},
+{
+"w": "fits",
+"t": 482.2
+},
+{
+"w": "into",
+"t": 482.38
+},
+{
+"w": "real-world",
+"t": 482.5
+},
+{
+"w": "video",
+"t": 483.14
+},
+{
+"w": "editing",
+"t": 483.34
+},
+{
+"w": "workflows",
+"t": 483.66
+},
+{
+"w": "we",
+"t": 484.5
+},
+{
+"w": "conducted",
+"t": 484.64
+},
+{
+"w": "a",
+"t": 485.02
+},
+{
+"w": "study",
+"t": 485.18
+},
+{
+"w": "with",
+"t": 485.44
+},
+{
+"w": "five",
+"t": 485.7
+},
+{
+"w": "professional",
+"t": 485.92
+},
+{
+"w": "video",
+"t": 486.34
+},
+{
+"w": "creators",
+"t": 486.62
+},
+{
+"w": "each",
+"t": 487.32
+},
+{
+"w": "with",
+"t": 487.56
+},
+{
+"w": "over",
+"t": 487.78
+},
+{
+"w": "15 years",
+"t": 487.9
+},
+{
+"w": "of",
+"t": 488.58
+},
+{
+"w": "editing",
+"t": 488.72
+},
+{
+"w": "experience",
+"t": 489.0
+}
+]
+},
+{
+"id": "E1b",
+"text": "These creators came from diverse production backgrounds, including film, music videos, commercials, documentaries, and social media. All participants had experience delivering multiple variations of the same video, with some working on large-scale campaigns requiring extensive collections of variants.",
+"start": 490.33,
+"end": 505.64,
+"take": true,
+"words": [
+{
+"w": "These",
+"t": 490.33
+},
+{
+"w": "creators",
+"t": 490.55
+},
+{
+"w": "came",
+"t": 490.81
+},
+{
+"w": "from",
+"t": 491.01
+},
+{
+"w": "diverse",
+"t": 491.19
+},
+{
+"w": "production",
+"t": 491.49
+},
+{
+"w": "backgrounds",
+"t": 491.89
+},
+{
+"w": "including",
+"t": 492.59
+},
+{
+"w": "film",
+"t": 492.95
+},
+{
+"w": "music",
+"t": 493.71
+},
+{
+"w": "videos",
+"t": 493.89
+},
+{
+"w": "commercials",
+"t": 494.65
+},
+{
+"w": "documentaries",
+"t": 495.53
+},
+{
+"w": "and",
+"t": 496.25
+},
+{
+"w": "social",
+"t": 496.37
+},
+{
+"w": "media",
+"t": 496.57
+},
+{
+"w": "All",
+"t": 497.61
+},
+{
+"w": "participants",
+"t": 497.73
+},
+{
+"w": "had",
+"t": 498.11
+},
+{
+"w": "experience",
+"t": 498.41
+},
+{
+"w": "delivering",
+"t": 498.77
+},
+{
+"w": "multiple",
+"t": 499.19
+},
+{
+"w": "variations",
+"t": 499.57
+},
+{
+"w": "of",
+"t": 500.07
+},
+{
+"w": "the",
+"t": 500.35
+},
+{
+"w": "same",
+"t": 500.47
+},
+{
+"w": "video",
+"t": 500.61
+},
+{
+"w": "with",
+"t": 501.35
+},
+{
+"w": "some",
+"t": 501.45
+},
+{
+"w": "working",
+"t": 501.61
+},
+{
+"w": "on",
+"t": 501.87
+},
+{
+"w": "large-scale",
+"t": 501.99
+},
+{
+"w": "campaigns",
+"t": 502.41
+},
+{
+"w": "requiring",
+"t": 502.95
+},
+{
+"w": "extensive",
+"t": 503.47
+},
+{
+"w": "collections",
+"t": 504.29
+},
+{
+"w": "of",
+"t": 504.83
+},
+{
+"w": "variants",
+"t": 505.13
+}
+]
+},
+{
+"id": "E1c",
+"text": "For example, P2 led a global album campaign for a major pop artist with a couple hundred versions across markets, audiences, durations, and platforms, and P3 produces law firm commercials in up to eighty versions across durations and aspect ratios.",
+"start": 506.24,
+"end": 519.79,
+"take": true,
+"words": [
+{
+"w": "For",
+"t": 506.24
+},
+{
+"w": "example",
+"t": 506.42
+},
+{
+"w": "P2",
+"t": 506.96
+},
+{
+"w": "led",
+"t": 507.16
+},
+{
+"w": "a",
+"t": 507.34
+},
+{
+"w": "global",
+"t": 507.46
+},
+{
+"w": "album",
+"t": 507.7
+},
+{
+"w": "campaign",
+"t": 508.0
+},
+{
+"w": "for",
+"t": 508.36
+},
+{
+"w": "a",
+"t": 508.52
+},
+{
+"w": "major",
+"t": 508.64
+},
+{
+"w": "pop",
+"t": 508.82
+},
+{
+"w": "artist",
+"t": 509.06
+},
+{
+"w": "with",
+"t": 509.36
+},
+{
+"w": "a",
+"t": 509.8
+},
+{
+"w": "couple",
+"t": 509.92
+},
+{
+"w": "hundred",
+"t": 510.12
+},
+{
+"w": "versions",
+"t": 510.4
+},
+{
+"w": "across",
+"t": 510.76
+},
+{
+"w": "markets",
+"t": 511.06
+},
+{
+"w": "audiences",
+"t": 512.16
+},
+{
+"w": "durations",
+"t": 513.06
+},
+{
+"w": "and",
+"t": 513.74
+},
+{
+"w": "platforms",
+"t": 513.82
+},
+{
+"w": "and",
+"t": 514.9
+},
+{
+"w": "P3",
+"t": 514.98
+},
+{
+"w": "produces",
+"t": 515.28
+},
+{
+"w": "law",
+"t": 515.66
+},
+{
+"w": "firm",
+"t": 515.9
+},
+{
+"w": "commercials",
+"t": 516.1
+},
+{
+"w": "in",
+"t": 516.5
+},
+{
+"w": "up",
+"t": 516.82
+},
+{
+"w": "to",
+"t": 516.94
+},
+{
+"w": "eighty",
+"t": 517.16
+},
+{
+"w": "versions",
+"t": 517.38
+},
+{
+"w": "across",
+"t": 517.8
+},
+{
+"w": "durations",
+"t": 518.14
+},
+{
+"w": "and",
+"t": 518.56
+},
+{
+"w": "aspect",
+"t": 518.76
+},
+{
+"w": "ratios",
+"t": 519.1
+}
+]
+},
+{
+"id": "M6a",
+"text": "Each session lasted ninety minutes over Zoom. We first interviewed participants about their current workflow, then introduced the system and guided them through an example project. Most of the session was free exploration, in which participants created the outputs they wanted. Each session ended with an interview and a questionnaire.",
+"start": 520.39,
+"end": 536.08,
+"take": true,
+"words": [
+{
+"w": "Each",
+"t": 520.39
+},
+{
+"w": "session",
+"t": 520.63
+},
+{
+"w": "lasted",
+"t": 520.95
+},
+{
+"w": "ninety",
+"t": 521.33
+},
+{
+"w": "minutes",
+"t": 521.59
+},
+{
+"w": "over",
+"t": 521.85
+},
+{
+"w": "Zoom",
+"t": 522.11
+},
+{
+"w": "We",
+"t": 523.03
+},
+{
+"w": "first",
+"t": 523.25
+},
+{
+"w": "interviewed",
+"t": 523.55
+},
+{
+"w": "participants",
+"t": 523.95
+},
+{
+"w": "about",
+"t": 524.41
+},
+{
+"w": "their",
+"t": 524.73
+},
+{
+"w": "current",
+"t": 524.89
+},
+{
+"w": "workflow",
+"t": 525.11
+},
+{
+"w": "then",
+"t": 525.97
+},
+{
+"w": "introduced",
+"t": 526.15
+},
+{
+"w": "the",
+"t": 526.51
+},
+{
+"w": "system",
+"t": 526.71
+},
+{
+"w": "and",
+"t": 527.03
+},
+{
+"w": "guided",
+"t": 527.39
+},
+{
+"w": "them",
+"t": 527.61
+},
+{
+"w": "through",
+"t": 527.77
+},
+{
+"w": "an",
+"t": 527.93
+},
+{
+"w": "example",
+"t": 528.07
+},
+{
+"w": "project",
+"t": 528.39
+},
+{
+"w": "Most",
+"t": 529.31
+},
+{
+"w": "of",
+"t": 529.47
+},
+{
+"w": "the",
+"t": 529.59
+},
+{
+"w": "session",
+"t": 529.69
+},
+{
+"w": "was",
+"t": 529.95
+},
+{
+"w": "free",
+"t": 530.21
+},
+{
+"w": "exploration",
+"t": 530.43
+},
+{
+"w": "in",
+"t": 530.99
+},
+{
+"w": "which",
+"t": 531.39
+},
+{
+"w": "participants",
+"t": 531.57
+},
+{
+"w": "created",
+"t": 532.01
+},
+{
+"w": "the",
+"t": 532.35
+},
+{
+"w": "outputs",
+"t": 532.53
+},
+{
+"w": "they",
+"t": 532.69
+},
+{
+"w": "wanted",
+"t": 532.87
+},
+{
+"w": "Each",
+"t": 533.69
+},
+{
+"w": "session",
+"t": 533.85
+},
+{
+"w": "ended",
+"t": 534.19
+},
+{
+"w": "with",
+"t": 534.45
+},
+{
+"w": "an",
+"t": 534.69
+},
+{
+"w": "interview",
+"t": 534.85
+},
+{
+"w": "and",
+"t": 535.15
+},
+{
+"w": "a",
+"t": 535.27
+},
+{
+"w": "questionnaire",
+"t": 535.45
+}
+]
+},
+{
+"id": "M6b",
+"text": "In the exit questionnaire, participants rated nine statements on a five-point scale.",
+"start": 536.68,
+"end": 540.21,
+"take": true,
+"words": [
+{
+"w": "In",
+"t": 536.68
+},
+{
+"w": "the",
+"t": 536.84
+},
+{
+"w": "exit",
+"t": 537.0
+},
+{
+"w": "questionnaire",
+"t": 537.14
+},
+{
+"w": "participants",
+"t": 537.82
+},
+{
+"w": "rated",
+"t": 538.16
+},
+{
+"w": "nine",
+"t": 538.52
+},
+{
+"w": "statements",
+"t": 538.78
+},
+{
+"w": "on",
+"t": 539.14
+},
+{
+"w": "a",
+"t": 539.42
+},
+{
+"w": "five-point",
+"t": 539.54
+},
+{
+"w": "scale",
+"t": 539.88
+}
+]
+},
+{
+"id": "N0",
+"text": "Here are some key findings.",
+"start": 540.81,
+"end": 542.02,
+"take": true,
+"words": [
+{
+"w": "Here",
+"t": 540.81
+},
+{
+"w": "are",
+"t": 540.99
+},
+{
+"w": "some",
+"t": 541.09
+},
+{
+"w": "key",
+"t": 541.21
+},
+{
+"w": "findings",
+"t": 541.37
+}
+]
+},
+{
+"id": "W1a",
+"text": "Through interviewing creators on their current workflows and challenges in creating multivariant videos, we learned that it is a real challenge faced by creators today.",
+"start": 542.62,
+"end": 549.75,
+"take": true,
+"words": [
+{
+"w": "Through",
+"t": 542.62
+},
+{
+"w": "interviewing",
+"t": 542.84
+},
+{
+"w": "creators",
+"t": 543.22
+},
+{
+"w": "on",
+"t": 543.56
+},
+{
+"w": "their",
+"t": 543.82
+},
+{
+"w": "current",
+"t": 543.94
+},
+{
+"w": "workflows",
+"t": 544.12
+},
+{
+"w": "and",
+"t": 544.5
+},
+{
+"w": "challenges",
+"t": 544.68
+},
+{
+"w": "in",
+"t": 545.12
+},
+{
+"w": "creating",
+"t": 545.38
+},
+{
+"w": "multivariant",
+"t": 545.62
+},
+{
+"w": "videos",
+"t": 546.1
+},
+{
+"w": "we",
+"t": 546.98
+},
+{
+"w": "learned",
+"t": 547.08
+},
+{
+"w": "that",
+"t": 547.28
+},
+{
+"w": "it",
+"t": 547.42
+},
+{
+"w": "is",
+"t": 547.56
+},
+{
+"w": "a",
+"t": 547.7
+},
+{
+"w": "real",
+"t": 547.86
+},
+{
+"w": "challenge",
+"t": 548.1
+},
+{
+"w": "faced",
+"t": 548.48
+},
+{
+"w": "by",
+"t": 548.72
+},
+{
+"w": "creators",
+"t": 548.88
+},
+{
+"w": "today",
+"t": 549.14
+}
+]
+},
+{
+"id": "W1b",
+"text": "Creators expressed the need for more content: P1 described that “Nowadays, the more content the better”, and how they often need to make many variations of their podcast to expand the lifespan of the project.",
+"start": 550.35,
+"end": 559.73,
+"take": true,
+"words": [
+{
+"w": "Creators",
+"t": 550.35
+},
+{
+"w": "expressed",
+"t": 550.73
+},
+{
+"w": "the",
+"t": 551.05
+},
+{
+"w": "need",
+"t": 551.21
+},
+{
+"w": "for",
+"t": 551.37
+},
+{
+"w": "more",
+"t": 551.55
+},
+{
+"w": "content",
+"t": 551.71
+},
+{
+"w": "P1",
+"t": 552.53
+},
+{
+"w": "described",
+"t": 552.75
+},
+{
+"w": "that",
+"t": 553.07
+},
+{
+"w": "Nowadays",
+"t": 553.25
+},
+{
+"w": "the",
+"t": 553.59
+},
+{
+"w": "more",
+"t": 553.79
+},
+{
+"w": "content",
+"t": 553.97
+},
+{
+"w": "the",
+"t": 554.29
+},
+{
+"w": "better",
+"t": 554.41
+},
+{
+"w": "and",
+"t": 554.97
+},
+{
+"w": "how",
+"t": 555.21
+},
+{
+"w": "they",
+"t": 555.37
+},
+{
+"w": "often",
+"t": 555.49
+},
+{
+"w": "need",
+"t": 555.67
+},
+{
+"w": "to",
+"t": 555.83
+},
+{
+"w": "make",
+"t": 555.97
+},
+{
+"w": "many",
+"t": 556.09
+},
+{
+"w": "variations",
+"t": 556.35
+},
+{
+"w": "of",
+"t": 556.81
+},
+{
+"w": "their",
+"t": 557.09
+},
+{
+"w": "podcast",
+"t": 557.25
+},
+{
+"w": "to",
+"t": 557.59
+},
+{
+"w": "expand",
+"t": 558.11
+},
+{
+"w": "the",
+"t": 558.43
+},
+{
+"w": "lifespan",
+"t": 558.63
+},
+{
+"w": "of",
+"t": 558.95
+},
+{
+"w": "the",
+"t": 559.33
+},
+{
+"w": "project",
+"t": 559.43
+}
+]
+},
+{
+"id": "W1c",
+"text": "However, the process of creating this content is extremely time consuming, taking up to half of their time for content creation.",
+"start": 560.33,
+"end": 566.14,
+"take": true,
+"words": [
+{
+"w": "However",
+"t": 560.33
+},
+{
+"w": "the",
+"t": 560.95
+},
+{
+"w": "process",
+"t": 561.03
+},
+{
+"w": "of",
+"t": 561.33
+},
+{
+"w": "creating",
+"t": 561.49
+},
+{
+"w": "this",
+"t": 561.73
+},
+{
+"w": "content",
+"t": 561.91
+},
+{
+"w": "is",
+"t": 562.23
+},
+{
+"w": "extremely",
+"t": 562.51
+},
+{
+"w": "time",
+"t": 562.93
+},
+{
+"w": "consuming",
+"t": 563.17
+},
+{
+"w": "taking",
+"t": 563.83
+},
+{
+"w": "up",
+"t": 564.09
+},
+{
+"w": "to",
+"t": 564.25
+},
+{
+"w": "half",
+"t": 564.43
+},
+{
+"w": "of",
+"t": 564.67
+},
+{
+"w": "their",
+"t": 564.83
+},
+{
+"w": "time",
+"t": 564.95
+},
+{
+"w": "for",
+"t": 565.19
+},
+{
+"w": "content",
+"t": 565.39
+},
+{
+"w": "creation",
+"t": 565.61
+}
+]
+},
+{
+"id": "N2a",
+"text": "While MultiCut guarantees that hard constraints are satisfied, creators still need to learn how to effectively articulate their editorial intent through policies.",
+"start": 566.74,
+"end": 574.46,
+"take": true,
+"words": [
+{
+"w": "While",
+"t": 566.74
+},
+{
+"w": "MultiCut",
+"t": 566.9
+},
+{
+"w": "guarantees",
+"t": 567.26
+},
+{
+"w": "that",
+"t": 567.88
+},
+{
+"w": "hard",
+"t": 568.22
+},
+{
+"w": "constraints",
+"t": 568.4
+},
+{
+"w": "are",
+"t": 568.68
+},
+{
+"w": "satisfied",
+"t": 568.9
+},
+{
+"w": "creators",
+"t": 570.0
+},
+{
+"w": "still",
+"t": 570.22
+},
+{
+"w": "need",
+"t": 570.44
+},
+{
+"w": "to",
+"t": 570.6
+},
+{
+"w": "learn",
+"t": 570.76
+},
+{
+"w": "how",
+"t": 570.96
+},
+{
+"w": "to",
+"t": 571.3
+},
+{
+"w": "effectively",
+"t": 571.48
+},
+{
+"w": "articulate",
+"t": 571.84
+},
+{
+"w": "their",
+"t": 572.32
+},
+{
+"w": "editorial",
+"t": 572.62
+},
+{
+"w": "intent",
+"t": 573.14
+},
+{
+"w": "through",
+"t": 573.5
+},
+{
+"w": "policies",
+"t": 573.74
+}
+]
+},
+{
+"id": "N2b",
+"text": "The combination of reliable policy execution and near-instantaneous feedback allowed creators to progressively refine their policies and establish trust in the system over time.",
+"start": 575.06,
+"end": 583.8,
+"take": true,
+"words": [
+{
+"w": "The",
+"t": 575.06
+},
+{
+"w": "combination",
+"t": 575.06
+},
+{
+"w": "of",
+"t": 575.44
+},
+{
+"w": "reliable",
+"t": 575.78
+},
+{
+"w": "policy",
+"t": 576.08
+},
+{
+"w": "execution",
+"t": 576.48
+},
+{
+"w": "and",
+"t": 577.0
+},
+{
+"w": "near-instantaneous",
+"t": 577.12
+},
+{
+"w": "feedback",
+"t": 578.08
+},
+{
+"w": "allowed",
+"t": 578.56
+},
+{
+"w": "creators",
+"t": 579.12
+},
+{
+"w": "to",
+"t": 579.44
+},
+{
+"w": "progressively",
+"t": 579.68
+},
+{
+"w": "refine",
+"t": 580.14
+},
+{
+"w": "their",
+"t": 580.58
+},
+{
+"w": "policies",
+"t": 580.76
+},
+{
+"w": "and",
+"t": 581.18
+},
+{
+"w": "establish",
+"t": 581.72
+},
+{
+"w": "trust",
+"t": 582.1
+},
+{
+"w": "in",
+"t": 582.52
+},
+{
+"w": "the",
+"t": 582.82
+},
+{
+"w": "system",
+"t": 582.94
+},
+{
+"w": "over",
+"t": 583.16
+},
+{
+"w": "time",
+"t": 583.4
+}
+]
+},
+{
+"id": "N2c",
+"text": "As their confidence grew, creators became more comfortable scaling up production and shifting from exhaustively reviewing every video to selectively inspecting outputs that required their attention.",
+"start": 584.4,
+"end": 593.12,
+"take": true,
+"words": [
+{
+"w": "As",
+"t": 584.4
+},
+{
+"w": "their",
+"t": 584.54
+},
+{
+"w": "confidence",
+"t": 584.68
+},
+{
+"w": "grew",
+"t": 585.02
+},
+{
+"w": "creators",
+"t": 585.68
+},
+{
+"w": "became",
+"t": 585.88
+},
+{
+"w": "more",
+"t": 586.16
+},
+{
+"w": "comfortable",
+"t": 586.4
+},
+{
+"w": "scaling",
+"t": 586.7
+},
+{
+"w": "up",
+"t": 587.04
+},
+{
+"w": "production",
+"t": 587.2
+},
+{
+"w": "and",
+"t": 587.62
+},
+{
+"w": "shifting",
+"t": 588.06
+},
+{
+"w": "from",
+"t": 588.32
+},
+{
+"w": "exhaustively",
+"t": 588.52
+},
+{
+"w": "reviewing",
+"t": 589.02
+},
+{
+"w": "every",
+"t": 589.34
+},
+{
+"w": "video",
+"t": 589.6
+},
+{
+"w": "to",
+"t": 589.96
+},
+{
+"w": "selectively",
+"t": 590.26
+},
+{
+"w": "inspecting",
+"t": 590.78
+},
+{
+"w": "outputs",
+"t": 591.3
+},
+{
+"w": "that",
+"t": 591.66
+},
+{
+"w": "required",
+"t": 592.06
+},
+{
+"w": "their",
+"t": 592.28
+},
+{
+"w": "attention",
+"t": 592.46
+}
+]
+},
+{
+"id": "N3",
+"text": "Participants saw opportunities for MultiCut to automate the tedious repetitive work of producing video variations, freeing up more time for the creative aspects of editing they enjoyed the most, such as crafting narratives and establishing emotional hooks.",
+"start": 593.72,
+"end": 605.83,
+"take": true,
+"words": [
+{
+"w": "Participants",
+"t": 593.72
+},
+{
+"w": "saw",
+"t": 594.08
+},
+{
+"w": "opportunities",
+"t": 594.36
+},
+{
+"w": "for",
+"t": 594.9
+},
+{
+"w": "MultiCut",
+"t": 595.1
+},
+{
+"w": "to",
+"t": 595.46
+},
+{
+"w": "automate",
+"t": 595.6
+},
+{
+"w": "the",
+"t": 595.9
+},
+{
+"w": "tedious",
+"t": 596.1
+},
+{
+"w": "repetitive",
+"t": 596.36
+},
+{
+"w": "work",
+"t": 596.72
+},
+{
+"w": "of",
+"t": 597.1
+},
+{
+"w": "producing",
+"t": 597.34
+},
+{
+"w": "video",
+"t": 597.64
+},
+{
+"w": "variations",
+"t": 597.92
+},
+{
+"w": "freeing",
+"t": 599.0
+},
+{
+"w": "up",
+"t": 599.18
+},
+{
+"w": "more",
+"t": 599.38
+},
+{
+"w": "time",
+"t": 599.54
+},
+{
+"w": "for",
+"t": 599.88
+},
+{
+"w": "the",
+"t": 600.08
+},
+{
+"w": "creative",
+"t": 600.26
+},
+{
+"w": "aspects",
+"t": 600.54
+},
+{
+"w": "of",
+"t": 600.96
+},
+{
+"w": "editing",
+"t": 601.2
+},
+{
+"w": "they",
+"t": 601.44
+},
+{
+"w": "enjoyed",
+"t": 601.7
+},
+{
+"w": "the",
+"t": 601.92
+},
+{
+"w": "most",
+"t": 602.08
+},
+{
+"w": "such",
+"t": 602.78
+},
+{
+"w": "as",
+"t": 602.88
+},
+{
+"w": "crafting",
+"t": 603.04
+},
+{
+"w": "narratives",
+"t": 603.34
+},
+{
+"w": "and",
+"t": 603.76
+},
+{
+"w": "establishing",
+"t": 604.14
+},
+{
+"w": "emotional",
+"t": 604.68
+},
+{
+"w": "hooks",
+"t": 605.18
+}
+]
+},
+{
+"id": "E2",
+"text": "Through authoring video variations with MultiCut, they found that policy-based authoring provided the control and flexibility needed to manage variations at scale, and were excited by the potential of this tool in helping them reduce repetitive and tedious manual work, freeing more of their time for the creative storytelling work they value the most.",
+"start": 606.43,
+"end": 622.17,
+"take": true,
+"words": [
+{
+"w": "Through",
+"t": 606.43
+},
+{
+"w": "authoring",
+"t": 606.77
+},
+{
+"w": "video",
+"t": 607.19
+},
+{
+"w": "variations",
+"t": 607.39
+},
+{
+"w": "with",
+"t": 607.87
+},
+{
+"w": "MultiCut",
+"t": 608.07
+},
+{
+"w": "they",
+"t": 608.85
+},
+{
+"w": "found",
+"t": 608.95
+},
+{
+"w": "that",
+"t": 609.13
+},
+{
+"w": "policy-based",
+"t": 609.25
+},
+{
+"w": "authoring",
+"t": 609.85
+},
+{
+"w": "provided",
+"t": 610.27
+},
+{
+"w": "the",
+"t": 610.55
+},
+{
+"w": "control",
+"t": 610.75
+},
+{
+"w": "and",
+"t": 611.07
+},
+{
+"w": "flexibility",
+"t": 611.27
+},
+{
+"w": "needed",
+"t": 611.75
+},
+{
+"w": "to",
+"t": 612.17
+},
+{
+"w": "manage",
+"t": 612.61
+},
+{
+"w": "variations",
+"t": 612.85
+},
+{
+"w": "at",
+"t": 613.35
+},
+{
+"w": "scale",
+"t": 613.51
+},
+{
+"w": "and",
+"t": 614.21
+},
+{
+"w": "were",
+"t": 614.29
+},
+{
+"w": "excited",
+"t": 614.39
+},
+{
+"w": "by",
+"t": 614.71
+},
+{
+"w": "the",
+"t": 614.89
+},
+{
+"w": "potential",
+"t": 615.03
+},
+{
+"w": "of",
+"t": 615.33
+},
+{
+"w": "this",
+"t": 615.51
+},
+{
+"w": "tool",
+"t": 615.61
+},
+{
+"w": "in",
+"t": 615.85
+},
+{
+"w": "helping",
+"t": 616.05
+},
+{
+"w": "them",
+"t": 616.29
+},
+{
+"w": "reduce",
+"t": 616.49
+},
+{
+"w": "repetitive",
+"t": 616.77
+},
+{
+"w": "and",
+"t": 617.29
+},
+{
+"w": "tedious",
+"t": 617.61
+},
+{
+"w": "manual",
+"t": 617.91
+},
+{
+"w": "work",
+"t": 618.21
+},
+{
+"w": "freeing",
+"t": 618.87
+},
+{
+"w": "more",
+"t": 619.07
+},
+{
+"w": "of",
+"t": 619.31
+},
+{
+"w": "their",
+"t": 619.43
+},
+{
+"w": "time",
+"t": 619.55
+},
+{
+"w": "for",
+"t": 619.79
+},
+{
+"w": "the",
+"t": 619.99
+},
+{
+"w": "creative",
+"t": 620.13
+},
+{
+"w": "storytelling",
+"t": 620.35
+},
+{
+"w": "work",
+"t": 620.77
+},
+{
+"w": "they",
+"t": 621.07
+},
+{
+"w": "value",
+"t": 621.35
+},
+{
+"w": "the",
+"t": 621.57
+},
+{
+"w": "most",
+"t": 621.71
+}
+]
+},
+{
+"id": "E3",
+"text": "We performed a technical evaluation by generating 109 video clips using both MultiCut and an agentic editing baseline.",
+"start": 622.97,
+"end": 629.76,
+"take": true,
+"words": [
+{
+"w": "We",
+"t": 622.97
+},
+{
+"w": "performed",
+"t": 623.27
+},
+{
+"w": "a",
+"t": 623.65
+},
+{
+"w": "technical",
+"t": 623.81
+},
+{
+"w": "evaluation",
+"t": 624.17
+},
+{
+"w": "by",
+"t": 624.73
+},
+{
+"w": "generating",
+"t": 625.01
+},
+{
+"w": "109",
+"t": 625.41
+},
+{
+"w": "video",
+"t": 625.97
+},
+{
+"w": "clips",
+"t": 626.27
+},
+{
+"w": "using",
+"t": 626.57
+},
+{
+"w": "both",
+"t": 626.99
+},
+{
+"w": "MultiCut",
+"t": 627.11
+},
+{
+"w": "and",
+"t": 627.65
+},
+{
+"w": "an",
+"t": 628.19
+},
+{
+"w": "agentic",
+"t": 628.35
+},
+{
+"w": "editing",
+"t": 628.85
+},
+{
+"w": "baseline",
+"t": 629.15
+}
+]
+},
+{
+"id": "M5a",
+"text": "We replicated the dual-agent design of EditDuet, in which a critic agent iteratively corrects the edits of an editor agent. Both agents run on Claude Sonnet 5, with at most five critic rounds.",
+"start": 630.36,
+"end": 640.2,
+"take": true,
+"words": [
+{
+"w": "We",
+"t": 630.36
+},
+{
+"w": "replicated",
+"t": 630.5
+},
+{
+"w": "the",
+"t": 630.98
+},
+{
+"w": "dual-agent",
+"t": 631.1
+},
+{
+"w": "design",
+"t": 631.6
+},
+{
+"w": "of",
+"t": 631.9
+},
+{
+"w": "EditDuet",
+"t": 632.1
+},
+{
+"w": "in",
+"t": 632.72
+},
+{
+"w": "which",
+"t": 632.88
+},
+{
+"w": "a",
+"t": 633.04
+},
+{
+"w": "critic",
+"t": 633.2
+},
+{
+"w": "agent",
+"t": 633.4
+},
+{
+"w": "iteratively",
+"t": 633.76
+},
+{
+"w": "corrects",
+"t": 634.38
+},
+{
+"w": "the",
+"t": 634.86
+},
+{
+"w": "edits",
+"t": 634.88
+},
+{
+"w": "of",
+"t": 635.12
+},
+{
+"w": "an",
+"t": 635.4
+},
+{
+"w": "editor",
+"t": 635.54
+},
+{
+"w": "agent",
+"t": 635.78
+},
+{
+"w": "Both",
+"t": 636.8
+},
+{
+"w": "agents",
+"t": 636.94
+},
+{
+"w": "run",
+"t": 637.3
+},
+{
+"w": "on",
+"t": 637.54
+},
+{
+"w": "Claude",
+"t": 637.74
+},
+{
+"w": "Sonnet",
+"t": 637.92
+},
+{
+"w": "5",
+"t": 638.22
+},
+{
+"w": "with",
+"t": 638.46
+},
+{
+"w": "at",
+"t": 638.9
+},
+{
+"w": "most",
+"t": 639.0
+},
+{
+"w": "five",
+"t": 639.22
+},
+{
+"w": "critic",
+"t": 639.5
+},
+{
+"w": "rounds",
+"t": 639.74
+}
+]
+},
+{
+"id": "M5b",
+"text": "Both systems received the same source videos, preprocessed transcripts and labels, and editing policies for all one hundred and nine variations.",
+"start": 640.8,
+"end": 648.33,
+"take": true,
+"words": [
+{
+"w": "Both",
+"t": 640.8
+},
+{
+"w": "systems",
+"t": 641.06
+},
+{
+"w": "received",
+"t": 641.4
+},
+{
+"w": "the",
+"t": 641.7
+},
+{
+"w": "same",
+"t": 641.88
+},
+{
+"w": "source",
+"t": 642.04
+},
+{
+"w": "videos",
+"t": 642.3
+},
+{
+"w": "preprocessed",
+"t": 643.02
+},
+{
+"w": "transcripts",
+"t": 643.64
+},
+{
+"w": "and",
+"t": 643.86
+},
+{
+"w": "labels",
+"t": 644.06
+},
+{
+"w": "and",
+"t": 644.72
+},
+{
+"w": "editing",
+"t": 645.0
+},
+{
+"w": "policies",
+"t": 645.34
+},
+{
+"w": "for",
+"t": 645.82
+},
+{
+"w": "all",
+"t": 646.26
+},
+{
+"w": "one",
+"t": 646.38
+},
+{
+"w": "hundred",
+"t": 646.54
+},
+{
+"w": "and",
+"t": 646.66
+},
+{
+"w": "nine",
+"t": 646.851
+},
+{
+"w": "variations",
+"t": 647.54
+}
+]
+},
+{
+"id": "M5c",
+"text": "We found that MultiCut was significantly faster. Each variation took on average less than a second, while the agentic approach took over twelve minutes.",
+"start": 648.93,
+"end": 656.46,
+"take": true,
+"words": [
+{
+"w": "We",
+"t": 648.93
+},
+{
+"w": "found",
+"t": 649.13
+},
+{
+"w": "that",
+"t": 649.31
+},
+{
+"w": "MultiCut",
+"t": 649.45
+},
+{
+"w": "was",
+"t": 649.81
+},
+{
+"w": "significantly",
+"t": 649.99
+},
+{
+"w": "faster",
+"t": 650.53
+},
+{
+"w": "Each",
+"t": 651.67
+},
+{
+"w": "variation",
+"t": 651.81
+},
+{
+"w": "took",
+"t": 652.23
+},
+{
+"w": "on",
+"t": 652.47
+},
+{
+"w": "average",
+"t": 652.73
+},
+{
+"w": "less",
+"t": 653.03
+},
+{
+"w": "than",
+"t": 653.31
+},
+{
+"w": "a",
+"t": 653.47
+},
+{
+"w": "second",
+"t": 653.61
+},
+{
+"w": "while",
+"t": 654.09
+},
+{
+"w": "the",
+"t": 654.33
+},
+{
+"w": "agentic",
+"t": 654.51
+},
+{
+"w": "approach",
+"t": 654.89
+},
+{
+"w": "took",
+"t": 655.19
+},
+{
+"w": "over",
+"t": 655.45
+},
+{
+"w": "twelve",
+"t": 655.71
+},
+{
+"w": "minutes",
+"t": 655.99
+}
+]
+},
+{
+"id": "M5d",
+"text": "MultiCut was also significantly cheaper. Excluding the tokens used for preprocessing and labeling, MultiCut requires no additional tokens during editing, while the agentic approach used about two and a half million tokens per variation, which is roughly six dollars.",
+"start": 657.06,
+"end": 669.64,
+"take": true,
+"words": [
+{
+"w": "MultiCut",
+"t": 657.06
+},
+{
+"w": "was",
+"t": 657.48
+},
+{
+"w": "also",
+"t": 657.66
+},
+{
+"w": "significantly",
+"t": 657.86
+},
+{
+"w": "cheaper",
+"t": 658.38
+},
+{
+"w": "Excluding",
+"t": 659.38
+},
+{
+"w": "the",
+"t": 659.74
+},
+{
+"w": "tokens",
+"t": 659.94
+},
+{
+"w": "used",
+"t": 660.18
+},
+{
+"w": "for",
+"t": 660.44
+},
+{
+"w": "preprocessing",
+"t": 660.56
+},
+{
+"w": "and",
+"t": 661.14
+},
+{
+"w": "labeling",
+"t": 661.36
+},
+{
+"w": "MultiCut",
+"t": 662.14
+},
+{
+"w": "requires",
+"t": 662.34
+},
+{
+"w": "no",
+"t": 662.7
+},
+{
+"w": "additional",
+"t": 663.06
+},
+{
+"w": "tokens",
+"t": 663.4
+},
+{
+"w": "during",
+"t": 663.78
+},
+{
+"w": "editing",
+"t": 664.02
+},
+{
+"w": "while",
+"t": 664.76
+},
+{
+"w": "the",
+"t": 664.84
+},
+{
+"w": "agentic",
+"t": 664.98
+},
+{
+"w": "approach",
+"t": 665.34
+},
+{
+"w": "used",
+"t": 665.6
+},
+{
+"w": "about",
+"t": 666.0
+},
+{
+"w": "two",
+"t": 666.34
+},
+{
+"w": "and",
+"t": 666.54
+},
+{
+"w": "a",
+"t": 666.64
+},
+{
+"w": "half",
+"t": 666.74
+},
+{
+"w": "million",
+"t": 666.82
+},
+{
+"w": "tokens",
+"t": 667.16
+},
+{
+"w": "per",
+"t": 667.5
+},
+{
+"w": "variation",
+"t": 667.68
+},
+{
+"w": "which",
+"t": 668.46
+},
+{
+"w": "is",
+"t": 668.56
+},
+{
+"w": "roughly",
+"t": 668.68
+},
+{
+"w": "six",
+"t": 668.88
+},
+{
+"w": "dollars",
+"t": 669.0
+}
+]
+},
+{
+"id": "M5e",
+"text": "Finally, MultiCut was more reliable. It fulfilled every hard requirement, while the agentic approach missed the exact duration in sixty-five of the one hundred and nine variations and violated a clip dependency in seven.",
+"start": 670.24,
+"end": 680.93,
+"take": true,
+"words": [
+{
+"w": "Finally",
+"t": 670.24
+},
+{
+"w": "MultiCut",
+"t": 670.76
+},
+{
+"w": "was",
+"t": 671.04
+},
+{
+"w": "more",
+"t": 671.24
+},
+{
+"w": "reliable",
+"t": 671.5
+},
+{
+"w": "It",
+"t": 672.44
+},
+{
+"w": "fulfilled",
+"t": 672.52
+},
+{
+"w": "every",
+"t": 672.72
+},
+{
+"w": "hard",
+"t": 673.04
+},
+{
+"w": "requirement",
+"t": 673.24
+},
+{
+"w": "while",
+"t": 673.94
+},
+{
+"w": "the",
+"t": 674.1
+},
+{
+"w": "agentic",
+"t": 674.26
+},
+{
+"w": "approach",
+"t": 674.68
+},
+{
+"w": "missed",
+"t": 674.96
+},
+{
+"w": "the",
+"t": 675.28
+},
+{
+"w": "exact",
+"t": 675.44
+},
+{
+"w": "duration",
+"t": 675.68
+},
+{
+"w": "in",
+"t": 676.06
+},
+{
+"w": "sixty-five",
+"t": 676.32
+},
+{
+"w": "of",
+"t": 676.84
+},
+{
+"w": "the",
+"t": 677.08
+},
+{
+"w": "one",
+"t": 677.2
+},
+{
+"w": "hundred",
+"t": 677.281
+},
+{
+"w": "and",
+"t": 677.427
+},
+{
+"w": "nine",
+"t": 677.508
+},
+{
+"w": "variations",
+"t": 677.8
+},
+{
+"w": "and",
+"t": 678.32
+},
+{
+"w": "violated",
+"t": 678.78
+},
+{
+"w": "a",
+"t": 679.06
+},
+{
+"w": "clip",
+"t": 679.36
+},
+{
+"w": "dependency",
+"t": 679.54
+},
+{
+"w": "in",
+"t": 680.14
+},
+{
+"w": "seven",
+"t": 680.48
+}
+]
+},
+{
+"id": "M5f",
+"text": "We also measured perceived quality through two crowdsourced studies on Prolific, with twenty raters each. Raters watched paired outputs from both systems in random order, and rated three statements on a five-point scale.",
+"start": 681.53,
+"end": 691.73,
+"take": true,
+"words": [
+{
+"w": "We",
+"t": 681.53
+},
+{
+"w": "also",
+"t": 681.73
+},
+{
+"w": "measured",
+"t": 681.91
+},
+{
+"w": "perceived",
+"t": 682.17
+},
+{
+"w": "quality",
+"t": 682.49
+},
+{
+"w": "through",
+"t": 682.87
+},
+{
+"w": "two",
+"t": 683.09
+},
+{
+"w": "crowdsourced",
+"t": 683.35
+},
+{
+"w": "studies",
+"t": 683.69
+},
+{
+"w": "on",
+"t": 683.99
+},
+{
+"w": "Prolific",
+"t": 684.15
+},
+{
+"w": "with",
+"t": 685.01
+},
+{
+"w": "twenty",
+"t": 685.27
+},
+{
+"w": "raters",
+"t": 685.55
+},
+{
+"w": "each",
+"t": 685.87
+},
+{
+"w": "Raters",
+"t": 686.95
+},
+{
+"w": "watched",
+"t": 687.15
+},
+{
+"w": "paired",
+"t": 687.43
+},
+{
+"w": "outputs",
+"t": 687.65
+},
+{
+"w": "from",
+"t": 687.97
+},
+{
+"w": "both",
+"t": 688.15
+},
+{
+"w": "systems",
+"t": 688.31
+},
+{
+"w": "in",
+"t": 688.63
+},
+{
+"w": "random",
+"t": 688.81
+},
+{
+"w": "order",
+"t": 689.03
+},
+{
+"w": "and",
+"t": 689.85
+},
+{
+"w": "rated",
+"t": 689.93
+},
+{
+"w": "three",
+"t": 690.17
+},
+{
+"w": "statements",
+"t": 690.41
+},
+{
+"w": "on",
+"t": 690.77
+},
+{
+"w": "a",
+"t": 691.01
+},
+{
+"w": "five-point",
+"t": 691.13
+},
+{
+"w": "scale",
+"t": 691.43
+}
+]
+},
+{
+"id": "M5g",
+"text": "Across both studies and all three measures, we found no significant difference between MultiCut and the agentic baseline.",
+"start": 692.33,
+"end": 697.68,
+"take": true,
+"words": [
+{
+"w": "Across",
+"t": 692.33
+},
+{
+"w": "both",
+"t": 692.57
+},
+{
+"w": "studies",
+"t": 692.79
+},
+{
+"w": "and",
+"t": 693.07
+},
+{
+"w": "all",
+"t": 693.23
+},
+{
+"w": "three",
+"t": 693.37
+},
+{
+"w": "measures",
+"t": 693.49
+},
+{
+"w": "we",
+"t": 693.89
+},
+{
+"w": "found",
+"t": 694.03
+},
+{
+"w": "no",
+"t": 694.21
+},
+{
+"w": "significant",
+"t": 694.39
+},
+{
+"w": "difference",
+"t": 694.89
+},
+{
+"w": "between",
+"t": 695.33
+},
+{
+"w": "MultiCut",
+"t": 695.81
+},
+{
+"w": "and",
+"t": 696.25
+},
+{
+"w": "the",
+"t": 696.55
+},
+{
+"w": "agentic",
+"t": 696.69
+},
+{
+"w": "baseline",
+"t": 697.03
+}
+]
+},
+{
+"id": "E4",
+"text": "MultiCut and agentic editing resulted in comparable levels of perceived quality by human raters, while being significantly faster, cheaper, and more reliable in fulfilling hard constraints.",
+"start": 698.28,
+"end": 708.04,
+"take": true,
+"words": [
+{
+"w": "MultiCut",
+"t": 698.28
+},
+{
+"w": "and",
+"t": 698.8
+},
+{
+"w": "agentic",
+"t": 698.96
+},
+{
+"w": "editing",
+"t": 699.38
+},
+{
+"w": "resulted",
+"t": 699.68
+},
+{
+"w": "in",
+"t": 700.06
+},
+{
+"w": "comparable",
+"t": 700.28
+},
+{
+"w": "levels",
+"t": 700.68
+},
+{
+"w": "of",
+"t": 701.04
+},
+{
+"w": "perceived",
+"t": 701.2
+},
+{
+"w": "quality",
+"t": 701.52
+},
+{
+"w": "by",
+"t": 701.92
+},
+{
+"w": "human",
+"t": 702.24
+},
+{
+"w": "raters",
+"t": 702.44
+},
+{
+"w": "while",
+"t": 703.2
+},
+{
+"w": "being",
+"t": 703.3
+},
+{
+"w": "significantly",
+"t": 703.48
+},
+{
+"w": "faster",
+"t": 704.1
+},
+{
+"w": "cheaper",
+"t": 705.16
+},
+{
+"w": "and",
+"t": 705.92
+},
+{
+"w": "more",
+"t": 706.02
+},
+{
+"w": "reliable",
+"t": 706.18
+},
+{
+"w": "in",
+"t": 706.6
+},
+{
+"w": "fulfilling",
+"t": 706.9
+},
+{
+"w": "hard",
+"t": 707.18
+},
+{
+"w": "constraints",
+"t": 707.44
+}
+]
+},
+{
+"id": "K1",
+"text": "Compared to prior work in steering multivariant outputs, MultiCut moves from natural language steering to explicit policies that are verifiable and optimizable to always guarantee consistent control.",
+"start": 709.04,
+"end": 719.28,
+"take": true,
+"words": [
+{
+"w": "Compared",
+"t": 709.04
+},
+{
+"w": "to",
+"t": 709.38
+},
+{
+"w": "prior",
+"t": 709.56
+},
+{
+"w": "work",
+"t": 709.74
+},
+{
+"w": "in",
+"t": 709.96
+},
+{
+"w": "steering",
+"t": 710.14
+},
+{
+"w": "multivariant",
+"t": 710.26
+},
+{
+"w": "outputs",
+"t": 711.14
+},
+{
+"w": "MultiCut",
+"t": 712.12
+},
+{
+"w": "moves",
+"t": 712.34
+},
+{
+"w": "from",
+"t": 712.56
+},
+{
+"w": "natural",
+"t": 712.74
+},
+{
+"w": "language",
+"t": 713.02
+},
+{
+"w": "steering",
+"t": 713.24
+},
+{
+"w": "to",
+"t": 713.6
+},
+{
+"w": "explicit",
+"t": 713.92
+},
+{
+"w": "policies",
+"t": 714.32
+},
+{
+"w": "that",
+"t": 714.9
+},
+{
+"w": "are",
+"t": 715.22
+},
+{
+"w": "verifiable",
+"t": 715.38
+},
+{
+"w": "and",
+"t": 715.92
+},
+{
+"w": "optimizable",
+"t": 716.22
+},
+{
+"w": "to",
+"t": 716.84
+},
+{
+"w": "always",
+"t": 717.28
+},
+{
+"w": "guarantee",
+"t": 717.76
+},
+{
+"w": "consistent",
+"t": 718.14
+},
+{
+"w": "control",
+"t": 718.6
+}
+]
+},
+{
+"id": "K2",
+"text": "Beyond video editing, our work also speaks to a broader HCI conversation about controlling creative tools.",
+"start": 720.08,
+"end": 725.08,
+"take": true,
+"words": [
+{
+"w": "Beyond",
+"t": 720.08
+},
+{
+"w": "video",
+"t": 720.38
+},
+{
+"w": "editing",
+"t": 720.66
+},
+{
+"w": "our",
+"t": 721.3
+},
+{
+"w": "work",
+"t": 721.38
+},
+{
+"w": "also",
+"t": 721.52
+},
+{
+"w": "speaks",
+"t": 721.74
+},
+{
+"w": "to",
+"t": 721.98
+},
+{
+"w": "a",
+"t": 722.14
+},
+{
+"w": "broader",
+"t": 722.24
+},
+{
+"w": "HCI",
+"t": 722.44
+},
+{
+"w": "conversation",
+"t": 722.82
+},
+{
+"w": "about",
+"t": 723.36
+},
+{
+"w": "controlling",
+"t": 723.7
+},
+{
+"w": "creative",
+"t": 724.08
+},
+{
+"w": "tools",
+"t": 724.4
+}
+]
+},
+{
+"id": "K2b",
+"text": "Direct manipulation provides great control but can make multivariant authoring tedious and infeasible at scale.",
+"start": 725.68,
+"end": 731.36,
+"take": true,
+"words": [
+{
+"w": "Direct",
+"t": 725.68
+},
+{
+"w": "manipulation",
+"t": 726.0
+},
+{
+"w": "provides",
+"t": 726.44
+},
+{
+"w": "great",
+"t": 726.96
+},
+{
+"w": "control",
+"t": 727.2
+},
+{
+"w": "but",
+"t": 727.62
+},
+{
+"w": "can",
+"t": 727.92
+},
+{
+"w": "make",
+"t": 728.04
+},
+{
+"w": "multivariant",
+"t": 728.2
+},
+{
+"w": "authoring",
+"t": 728.88
+},
+{
+"w": "tedious",
+"t": 729.32
+},
+{
+"w": "and",
+"t": 729.64
+},
+{
+"w": "infeasible",
+"t": 730.0
+},
+{
+"w": "at",
+"t": 730.56
+},
+{
+"w": "scale",
+"t": 730.76
+}
+]
+},
+{
+"id": "K2c",
+"text": "Generative tools, on the other hand, automate much of the process but risk deviating from creator intent, as key decisions are delegated to the system, leaving creators with limited visibility into how these decisions are made and how consistently their intent is applied across outputs.",
+"start": 731.96,
+"end": 745.4,
+"take": true,
+"words": [
+{
+"w": "Generative",
+"t": 731.96
+},
+{
+"w": "tools",
+"t": 732.48
+},
+{
+"w": "on",
+"t": 732.76
+},
+{
+"w": "the",
+"t": 732.9
+},
+{
+"w": "other",
+"t": 733.02
+},
+{
+"w": "hand",
+"t": 733.16
+},
+{
+"w": "automate",
+"t": 733.5
+},
+{
+"w": "much",
+"t": 733.74
+},
+{
+"w": "of",
+"t": 733.94
+},
+{
+"w": "the",
+"t": 734.12
+},
+{
+"w": "process",
+"t": 734.22
+},
+{
+"w": "but",
+"t": 734.76
+},
+{
+"w": "risk",
+"t": 734.88
+},
+{
+"w": "deviating",
+"t": 735.06
+},
+{
+"w": "from",
+"t": 735.62
+},
+{
+"w": "creator",
+"t": 735.84
+},
+{
+"w": "intent",
+"t": 736.1
+},
+{
+"w": "as",
+"t": 736.82
+},
+{
+"w": "key",
+"t": 736.84
+},
+{
+"w": "decisions",
+"t": 737.1
+},
+{
+"w": "are",
+"t": 737.5
+},
+{
+"w": "delegated",
+"t": 737.68
+},
+{
+"w": "to",
+"t": 738.06
+},
+{
+"w": "the",
+"t": 738.3
+},
+{
+"w": "system",
+"t": 738.42
+},
+{
+"w": "leaving",
+"t": 738.88
+},
+{
+"w": "creators",
+"t": 739.08
+},
+{
+"w": "with",
+"t": 739.42
+},
+{
+"w": "limited",
+"t": 739.68
+},
+{
+"w": "visibility",
+"t": 739.98
+},
+{
+"w": "into",
+"t": 740.54
+},
+{
+"w": "how",
+"t": 740.88
+},
+{
+"w": "these",
+"t": 741.1
+},
+{
+"w": "decisions",
+"t": 741.28
+},
+{
+"w": "are",
+"t": 741.68
+},
+{
+"w": "made",
+"t": 741.82
+},
+{
+"w": "and",
+"t": 742.34
+},
+{
+"w": "how",
+"t": 742.48
+},
+{
+"w": "consistently",
+"t": 742.66
+},
+{
+"w": "their",
+"t": 743.18
+},
+{
+"w": "intent",
+"t": 743.46
+},
+{
+"w": "is",
+"t": 743.72
+},
+{
+"w": "applied",
+"t": 743.92
+},
+{
+"w": "across",
+"t": 744.22
+},
+{
+"w": "outputs",
+"t": 744.56
+}
+]
+},
+{
+"id": "K3",
+"text": "Policy-based authoring offers an intermediate representation of creator intent that is explicit, inspectable, and editable. By making high-level creative goals inspectable and reliably applying them across outputs, policies enable creators to maintain control even as the space of variations grows in scale.",
+"start": 746.0,
+"end": 761.95,
+"take": true,
+"words": [
+{
+"w": "Policy-based",
+"t": 746.0
+},
+{
+"w": "authoring",
+"t": 746.48
+},
+{
+"w": "offers",
+"t": 746.92
+},
+{
+"w": "an",
+"t": 747.18
+},
+{
+"w": "intermediate",
+"t": 747.36
+},
+{
+"w": "representation",
+"t": 747.82
+},
+{
+"w": "of",
+"t": 748.42
+},
+{
+"w": "creator",
+"t": 748.72
+},
+{
+"w": "intent",
+"t": 748.94
+},
+{
+"w": "that",
+"t": 749.32
+},
+{
+"w": "is",
+"t": 749.82
+},
+{
+"w": "explicit",
+"t": 749.96
+},
+{
+"w": "inspectable",
+"t": 750.84
+},
+{
+"w": "and",
+"t": 751.6
+},
+{
+"w": "editable",
+"t": 751.7
+},
+{
+"w": "By",
+"t": 752.86
+},
+{
+"w": "making",
+"t": 753.02
+},
+{
+"w": "high-level",
+"t": 753.14
+},
+{
+"w": "creative",
+"t": 753.68
+},
+{
+"w": "goals",
+"t": 753.94
+},
+{
+"w": "inspectable",
+"t": 754.22
+},
+{
+"w": "and",
+"t": 754.8
+},
+{
+"w": "reliably",
+"t": 754.98
+},
+{
+"w": "applying",
+"t": 755.42
+},
+{
+"w": "them",
+"t": 755.76
+},
+{
+"w": "across",
+"t": 755.94
+},
+{
+"w": "outputs",
+"t": 756.2
+},
+{
+"w": "policies",
+"t": 757.26
+},
+{
+"w": "enable",
+"t": 757.62
+},
+{
+"w": "creators",
+"t": 757.98
+},
+{
+"w": "to",
+"t": 758.3
+},
+{
+"w": "maintain",
+"t": 758.48
+},
+{
+"w": "control",
+"t": 758.76
+},
+{
+"w": "even",
+"t": 759.14
+},
+{
+"w": "as",
+"t": 759.52
+},
+{
+"w": "the",
+"t": 759.74
+},
+{
+"w": "space",
+"t": 759.86
+},
+{
+"w": "of",
+"t": 760.08
+},
+{
+"w": "variations",
+"t": 760.22
+},
+{
+"w": "grows",
+"t": 760.6
+},
+{
+"w": "in",
+"t": 760.98
+},
+{
+"w": "scale",
+"t": 761.28
+}
+]
+},
+{
+"id": "F1",
+"text": "Our work points towards a future in which creators author and control large spaces of media variations, enabling content creators to produce variations at previously impractical scales, and new opportunities for how media can be authored, delivered, and experienced.",
+"start": 762.96,
+"end": 776.73,
+"take": true,
+"words": [
+{
+"w": "Our",
+"t": 762.96
+},
+{
+"w": "work",
+"t": 763.18
+},
+{
+"w": "points",
+"t": 763.34
+},
+{
+"w": "towards",
+"t": 763.6
+},
+{
+"w": "a",
+"t": 763.9
+},
+{
+"w": "future",
+"t": 764.12
+},
+{
+"w": "in",
+"t": 764.4
+},
+{
+"w": "which",
+"t": 764.66
+},
+{
+"w": "creators",
+"t": 764.84
+},
+{
+"w": "author",
+"t": 765.18
+},
+{
+"w": "and",
+"t": 765.56
+},
+{
+"w": "control",
+"t": 765.8
+},
+{
+"w": "large",
+"t": 766.1
+},
+{
+"w": "spaces",
+"t": 766.38
+},
+{
+"w": "of",
+"t": 766.7
+},
+{
+"w": "media",
+"t": 766.96
+},
+{
+"w": "variations",
+"t": 767.2
+},
+{
+"w": "enabling",
+"t": 768.22
+},
+{
+"w": "content",
+"t": 768.6
+},
+{
+"w": "creators",
+"t": 768.94
+},
+{
+"w": "to",
+"t": 769.22
+},
+{
+"w": "produce",
+"t": 769.5
+},
+{
+"w": "variations",
+"t": 769.8
+},
+{
+"w": "at",
+"t": 770.28
+},
+{
+"w": "previously",
+"t": 770.64
+},
+{
+"w": "impractical",
+"t": 770.98
+},
+{
+"w": "scales",
+"t": 771.5
+},
+{
+"w": "and",
+"t": 772.66
+},
+{
+"w": "new",
+"t": 772.78
+},
+{
+"w": "opportunities",
+"t": 772.94
+},
+{
+"w": "for",
+"t": 773.5
+},
+{
+"w": "how",
+"t": 773.82
+},
+{
+"w": "media",
+"t": 774.0
+},
+{
+"w": "can",
+"t": 774.28
+},
+{
+"w": "be",
+"t": 774.48
+},
+{
+"w": "authored",
+"t": 774.66
+},
+{
+"w": "delivered",
+"t": 775.48
+},
+{
+"w": "and",
+"t": 776.12
+},
+{
+"w": "experienced",
+"t": 776.18
+}
+]
+},
+{
+"id": "TY",
+"text": "Thank you for watching.",
+"start": 778.48,
+"end": 779.39,
+"take": true,
+"words": [
+{
+"w": "Thank",
+"t": 778.48
+},
+{
+"w": "you",
+"t": 778.7
+},
+{
+"w": "for",
+"t": 778.8
+},
+{
+"w": "watching",
+"t": 778.92
+}
+]
+}
+]
+}
