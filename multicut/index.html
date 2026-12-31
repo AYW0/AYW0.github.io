@@ -105,6 +105,7 @@
     .sugg button { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: var(--glass); border: 1px solid var(--edge2); font-family: var(--display); font-size: 12px; font-weight: 700; }
     .sugg button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
     @media (max-width: 899px) { .sugg { display: flex; } }
+    @media (max-width: 899px) { .film.flat { padding: 28px 0 40px; } .film.flat::before, .film.flat::after { display: none; } .sugg { margin-top: 18px; gap: 10px; } .sugg button { padding: 10px 14px; font-size: 14px; } }   /* phones: a plain player and a few versions to choose from */
     /* the variations at the bottom: the full explainer, MultiCut, and every cut it produced */
     .flow { margin-top: 120px; }
     .flow-row { display: grid; grid-template-columns: 200px 40px 200px 40px 1fr; align-items: center; gap: 0; }
@@ -231,6 +232,6 @@
   </section>
 </main>
 <script>(function(){var s=document.getElementById("ttlstage");function f(){var w=innerWidth,hh=innerHeight,n=w<760;s.classList.toggle("narrow",n);s.style.setProperty("--s",(n?w/560:Math.min(w/960,hh/540)).toFixed(4));}f();addEventListener("resize",f);})();</script>
-<script type="module" src="cosmos.js?v=24"></script>
+<script type="module" src="cosmos.js?v=25"></script>
 </body>
 </html>

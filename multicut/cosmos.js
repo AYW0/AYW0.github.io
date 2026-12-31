@@ -209,6 +209,9 @@ function flyIn(c, first) {
   if (!first) show(c, false);
 }
 const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// phones get no 3D space: just the player and the version buttons under it
+const phone = window.matchMedia && window.matchMedia('(max-width: 899px)').matches;
+if (phone) { canvas.style.display = 'none'; film.classList.add('flat'); }
 
 // ---- the loop
 const clock = new THREE.Clock(); let rot = 0, introStarted = false, introDone = false;
@@ -330,10 +333,10 @@ const markGrid = () => {};
 const start = (location.hash || '').slice(1).replace(/-/g, '_');
 const first = cells.find((c) => c.name === start) || byKey['general|5 min'] || cells[0];
 show(first, false);
-if (reduce) { introStarted = true; introDone = true; camera.position.copy(CAM_END); }
+if (reduce || phone) { introStarted = true; introDone = true; camera.position.copy(CAM_END); }
 else {
   player.classList.add('hidden');
   new IntersectionObserver((es, ob) => { if (es.some((e) => e.isIntersecting)) { ob.disconnect(); introStarted = true; setTimeout(() => { const c = cur; cur = null; flyIn(c, true); }, 1400); } }, { threshold: 0.35 }).observe(film);
 }
 window.__mc = { dbg() { return near.map((c) => ({ n: c.name, b: +c.card.userData.bloom.toFixed(2), v: +c.card.userData.vis.toFixed(2), d: +c.at.distanceTo(sideTarget(near.indexOf(c))).toFixed(2) })).concat([{ introDone, cur: cur && cur.name }]); }, nearPos() { const fr = film.getBoundingClientRect(); return near.map((c) => { const q = c.card.getWorldPosition(new THREE.Vector3()).project(camera); return { name: c.name, x: ((q.x + 1) / 2) * fr.width + fr.left, y: ((1 - q.y) / 2) * fr.height + fr.top }; }); }, get hover() { return hover && hover.name; }, get cur() { return cur && cur.name; }, get intro() { return intro.on; } };
-requestAnimationFrame(frame);
+if (!phone) requestAnimationFrame(frame);
