@@ -441,6 +441,14 @@ export class Room {
       p.rotation.y = Math.PI / 2; p.position.set(-3.075, 0.82, z);
       S.add(p);
     });
+    // MultiCut hangs on its own on the back wall, above the plant to the right of the window
+    {
+      const g = framed('img/story/poster-multicut.png', 0.6, 0.6 * 2111 / 1292, 'poster', { id: 'multicut', title: 'MultiCut', venue: 'CHI 2027', href: 'https://ayw0.github.io/multicut/', paper: null });
+      this.posterFrames.multicut = g;
+      g.position.set(2.62, 1.8, -2.57); S.add(g);
+      const p = plaque('chi2027', 'CHI 2027', 'Pittsburgh, PA');
+      p.position.set(2.62, 1.12, -2.575); S.add(p);
+    }
 
     // rug
     const rug = box(2.8, 0.012, 1.9, halftone({ paper: '#ffffff', base: 0.18, range: 0.05, cell: 3.6 }), { soft: false });
