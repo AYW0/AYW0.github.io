@@ -326,7 +326,7 @@ grid.innerHTML = gh;
 const gv = $('gvideo'), gn = $('gname');
 const gshow = (c, play) => {
   if (c) { gv.src = BASE + c.file; gv.poster = BASE + c.poster; gn.innerHTML = `<i style="--c:${COL[c.audience]}"></i>${titleOf(c)}`; }
-  else { gv.src = BASE + 'multicut_long_myvoice.mp4?v=31dec'; gv.poster = BASE + 'clips/wall.jpg'; gn.innerHTML = '<i style="--c:#ffffff"></i>Full explainer'; }
+  else { gv.src = BASE + 'multicut_long_myvoice.mp4?v=31dec2'; gv.poster = BASE + 'clips/wall.jpg'; gn.innerHTML = '<i style="--c:#ffffff"></i>Full explainer'; }
   grid.querySelectorAll('.vthumb').forEach((b) => b.classList.toggle('on', !!c && b.dataset.key === c.key));
   document.querySelector('.vthumb[data-master]').classList.toggle('on', !c);
   if (play) gv.play().catch(() => {});

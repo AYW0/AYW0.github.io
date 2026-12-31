@@ -1422,7 +1422,7 @@ $('#phoneapp').addEventListener('click', (e) => {
 function goHome(finished = false) {
   const btn = document.getElementById('homebtn');
   try { if (finished) sessionStorage.setItem('aw-story-done', '1'); } catch (e) {}
-  if (btn) btn.click(); else location.href = 'https://ayw0.github.io/';
+  if (btn) btn.click(); else location.href = 'https://alexanderwanghci.com/';
 }
 
 // Runs the chapters in order; a click on the chapter bar jumps to any of them.

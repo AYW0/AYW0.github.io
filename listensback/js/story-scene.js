@@ -443,7 +443,7 @@ export class Room {
     });
     // MultiCut hangs on its own on the back wall, above the plant to the right of the window
     {
-      const g = framed('img/story/poster-multicut.png', 0.6, 0.6 * 2111 / 1292, 'poster', { id: 'multicut', title: 'MultiCut', venue: 'CHI 2027', href: 'https://ayw0.github.io/multicut/', paper: null });
+      const g = framed('img/story/poster-multicut.png', 0.6, 0.6 * 2111 / 1292, 'poster', { id: 'multicut', title: 'MultiCut', venue: 'CHI 2027', href: 'https://alexanderwanghci.com/multicut/', paper: null });
       this.posterFrames.multicut = g;
       g.position.set(2.62, 1.8, -2.57); S.add(g);
       const p = plaque('chi2027', 'CHI 2027', 'Pittsburgh, PA');
