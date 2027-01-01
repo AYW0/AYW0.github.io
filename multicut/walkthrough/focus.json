@@ -39,11 +39,6 @@
    "E4"
   ],
   "demos": [
-   "L3",
-   "P5",
-   "P6",
-   "P6b",
-   "PS",
    "P7",
    "P8",
    "V1",
@@ -77,5 +72,10 @@
   "math": "the formulation and implementation",
   "evaluation": "the user study and the technical evaluation",
   "demos": "the video examples"
+ },
+ "tails": {
+  "demos": [
+   "PS"
+  ]
  }
 }

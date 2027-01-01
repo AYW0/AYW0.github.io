@@ -69,8 +69,9 @@
     .film { position: relative; z-index: 3; width: 100vw; margin-left: 50%; transform: translateX(-50%); padding: 300px 0 400px; }
     #cosmos { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .film .stagewrap { position: relative; z-index: 2; width: min(1000px, 100vw - 44px); margin: 0 auto; }
-    .player.hidden { opacity: 0; } .player { transition: opacity 0.45s ease; }
-    .player { position: relative; z-index: 2; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 50px 140px rgba(0,0,0,0.85), 0 0 0 1px var(--edge2), 0 0 140px rgba(124,92,240,0.3); }
+    .player.hidden { opacity: 0; } .player { transition: opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    .player .big { transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1.15); } .player.pre .big { opacity: 0; transform: scale(0.6); } .player.pre .chrome { opacity: 0; }
+    .player { position: relative; z-index: 2; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 50px 140px rgba(0,0,0,0.85), 0 0 0 1px color-mix(in srgb, var(--pc, #a78bfa) 70%, white), 0 0 5px 1px var(--pc, #a78bfa), 0 0 12px color-mix(in srgb, var(--pc, #a78bfa) 55%, transparent); }   /* a short, bright lit edge instead of a wide faint glow */
     .player video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: #000; cursor: pointer; }
     .big { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(124,92,240,0.9); box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 60px rgba(124,92,240,0.6); display: flex; align-items: center; justify-content: center; transition: transform 0.15s, opacity 0.2s; }
     .big svg { width: 34px; height: 34px; fill: #fff; margin-left: 4px; } .big:hover { transform: scale(1.06); } .player.playing .big { opacity: 0; pointer-events: none; }
@@ -94,13 +95,34 @@
     .focusnote.on { opacity: 1; } .focusnote i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
     /* the light under the pointer: its name, length and what it is about */
     #now { display: none; }
-    .plab { position: absolute; z-index: 4; transform: translateX(-50%); pointer-events: none; white-space: nowrap; font: 500 13px/1 var(--body); color: var(--ink); letter-spacing: 0.01em; text-shadow: 0 1px 8px rgba(0,0,0,0.9); opacity: 0; display: flex; align-items: center; gap: 7px; }
-    .plab i { width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
-    .plab { transition: color 0.4s; } .plab.hov { color: #fff; } .plab.now { left: 50%; top: calc(100% + 16px); font-size: 15px; transition: opacity 0.35s; }
+    .plab { position: absolute; z-index: 4; transform: translateX(-50%); pointer-events: none; white-space: nowrap; display: flex; flex-direction: column; align-items: center; gap: 5px; font: 700 15px/1 var(--display); color: var(--ink); letter-spacing: -0.005em; text-shadow: 0 1px 12px rgba(0,0,0,0.95); opacity: 0; }
+    .plab em { order: -1; font: 600 10.5px/1 var(--body); font-style: normal; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
+    .plab i { display: none; }
+    .plab { transition: color 0.4s; } .plab.hov { color: #fff; } .plab.now { left: 50%; bottom: calc(100% + 22px); flex-direction: row; align-items: baseline; gap: 0.32em; font: 500 26px/1.2 var(--display); letter-spacing: -0.015em; color: rgba(255,255,255,0.72); transition: opacity 0.35s; }
+    .plab.now b { font-weight: 750; color: #fff; padding: 0 0.12em 3px; border-bottom: 1.5px solid rgba(255,255,255,0.35); } .plab.now b.f { color: var(--c); border-bottom-color: color-mix(in srgb, var(--c) 60%, transparent); }
     .orbtip { position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, calc(-100% - 18px)); padding: 9px 13px; border-radius: 12px; background: rgba(10,9,18,0.9); border: 1px solid var(--edge); backdrop-filter: blur(10px); white-space: nowrap; opacity: 0; transition: opacity 0.15s; }
     .orbtip.on { opacity: 1; } .orbtip b { display: block; font-family: var(--display); font-size: 15px; } .orbtip span { font-size: 12px; color: var(--muted); } .orbtip em { font-style: normal; color: var(--c); }
     .hint { position: relative; z-index: 2; margin: 18px auto 0; text-align: center; font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
     @media (max-width: 760px) { .bar nav { gap: 14px; font-size: 13px; } .bar nav a.x { display: none; } .hero .wrap { padding-top: 110px; } .chrome .name, .chrome .t span { display: none; } .film { padding: 40px 0 70px; } }
+    .src { position: relative; z-index: 2; margin-top: 14px; height: 24px; cursor: default; }
+    .src canvas { display: block; width: 100%; height: 100%; }
+    .srctip { position: absolute; bottom: calc(100% + 4px); transform: translateX(-50%) translateY(3px); display: flex; align-items: center; gap: 7px; white-space: nowrap; font: 500 12.5px/1 var(--body); letter-spacing: 0.01em; color: var(--ink); text-shadow: 0 1px 10px rgba(0,0,0,0.95), 0 0 2px rgba(0,0,0,0.9); opacity: 0; pointer-events: none; transition: opacity 0.15s, transform 0.15s; z-index: 5; }
+    .srctip.on { opacity: 1; transform: translateX(-50%); }
+    .srctip { flex-direction: column; gap: 6px; bottom: calc(100% + 8px); }
+    .srctip .th { width: 160px; height: 90px; border-radius: 8px; background: #000 no-repeat; background-size: 3200px 1800px; box-shadow: 0 0 0 1.5px var(--c), 0 0 10px color-mix(in srgb, var(--c) 45%, transparent), 0 12px 30px rgba(0,0,0,0.7); }
+    .srctip.off .th { display: none; }
+    .srctip span { font: 600 12.5px/1 var(--body); font-variant-numeric: tabular-nums; }
+    .send { position: absolute; top: 50%; transform: translateY(-50%); font: 500 11.5px/1 var(--body); font-variant-numeric: tabular-nums; color: var(--muted); pointer-events: none; }
+    .send.a { right: calc(100% + 12px); } .send.b { left: calc(100% + 12px); }
+    .srctip i, .srchint i { flex: none; width: 14px; height: 4px; border-radius: 2px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+    .srctip.off { color: var(--muted); } .srctip.off i { background: rgba(255,255,255,0.28); box-shadow: none; }
+    .srchint { position: absolute; top: calc(100% + 14px); left: 0; padding-left: 22px; display: flex; align-items: center; gap: 9px; white-space: nowrap; font: 400 13.5px/1 var(--body); color: var(--muted); letter-spacing: 0.01em; pointer-events: none; transition: opacity 0.45s; }
+    .srchint::before { content: ""; position: absolute; left: 0; top: -19px; width: 14px; height: 26px; border-left: 1px solid var(--c); border-bottom: 1px solid var(--c); border-bottom-left-radius: 9px; opacity: 0.7; -webkit-mask: linear-gradient(to bottom, transparent, #000 35%); mask: linear-gradient(to bottom, transparent, #000 35%); }
+    .srchint.flip { padding-left: 0; padding-right: 22px; } .srchint.flip::before { left: auto; right: 0; border-left: 0; border-right: 1px solid var(--c); border-bottom-left-radius: 0; border-bottom-right-radius: 9px; }
+        .srchint i { display: none; }
+    .srchint.gone { opacity: 0; }
+    .src { transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); } .player.hidden ~ .src, .src.pre { opacity: 0; transform: translateY(8px); pointer-events: none; transition: none; }
+    .srchint { transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); } .srchint.pre { opacity: 0; transform: translateY(5px); transition: none; }
     .sugg { display: none; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
     .sugg button { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: var(--glass); border: 1px solid var(--edge2); font-family: var(--display); font-size: 12px; font-weight: 700; }
     .sugg button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
@@ -184,6 +206,7 @@
           </div>
         </div>
       </div>
+      <div class="src" id="src" ><canvas id="srccv"></canvas><div class="srctip" id="srctip"><div class="th" id="srcth"></div><span id="srctt"></span></div><span class="send a">0:00</span><span class="send b" id="srcend"></span><div class="srchint" id="srchint"><i></i>The colored parts of this timeline are the clips chosen for this variation.</div></div>
       <div class="orbtip" id="orbtip"><b></b><span></span></div>
       <div class="sugg" id="sugg"></div>
     </div>
@@ -232,6 +255,6 @@
   </section>
 </main>
 <script>(function(){var s=document.getElementById("ttlstage");function f(){var w=innerWidth,hh=innerHeight,n=w<760;s.classList.toggle("narrow",n);s.style.setProperty("--s",(n?w/560:Math.min(w/960,hh/540)).toFixed(4));}f();addEventListener("resize",f);})();</script>
-<script type="module" src="cosmos.js?v=26"></script>
+<script type="module" src="cosmos.js?v=52"></script>
 </body>
 </html>

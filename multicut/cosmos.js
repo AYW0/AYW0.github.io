@@ -10,9 +10,10 @@ import { OutputPass } from './vendor/jsm/postprocessing/OutputPass.js';
 const BASE = '/multicut/walkthrough/';
 const $ = (id) => document.getElementById(id);
 const fmt = (s) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0')}`;
-const [V, N, F] = await Promise.all(['variations.json', 'v3dub.json', 'focus.json'].map((f) => fetch(BASE + f).then((r) => r.json())));
+const [V, N, F] = await Promise.all(['variations.json', 'v3dub.json', 'focus.json'].map((f) => fetch(BASE + f + (f === 'focus.json' ? '?v=4' : '')).then((r) => r.json())));
 const COL = { general: '#a78bfa', math: '#38bdf8', evaluation: '#fbbf24', demos: '#f472b6' };
 const NAME = F.names;
+const FOCUS_WORD = { math: 'Implementation', evaluation: 'Evaluation', demos: 'Video example' };
 const cells = V.cells.map((c) => ({ ...c, key: `${c.audience}|${c.duration}`, set: new Set(c.lines) }));
 const byKey = Object.fromEntries(cells.map((c) => [c.key, c]));
 const titleOf = (c) => `${NAME[c.audience]} · ${c.duration}`;   // one naming scheme everywhere: focus · length
@@ -52,31 +53,127 @@ const NP = 2600, dust = new THREE.BufferGeometry(), dp = new Float32Array(NP * 3
 for (let i = 0; i < NP; i++) {
   const r = Math.pow(Math.random(), 0.6) * 26, a = Math.random() * Math.PI * 2, b = (Math.random() - 0.5) * Math.PI;
   dp[3 * i] = Math.cos(a) * Math.cos(b) * r * 1.4; dp[3 * i + 1] = Math.sin(b) * r * 0.55; dp[3 * i + 2] = Math.sin(a) * Math.cos(b) * r;
-  dv[3 * i] = (Math.random() - 0.5) * 0.08; dv[3 * i + 1] = (Math.random() - 0.5) * 0.05; dv[3 * i + 2] = (Math.random() - 0.5) * 0.08;
+  const sp = 0.3 + 2.4 * Math.pow(Math.random(), 2); dv[3 * i] = (Math.random() - 0.5) * 0.08 * sp; dv[3 * i + 1] = (Math.random() - 0.5) * 0.05 * sp; dv[3 * i + 2] = (Math.random() - 0.5) * 0.08 * sp;   // a few drift much faster than the rest
 }
 dust.setAttribute('position', new THREE.BufferAttribute(dp, 3));
 const dotTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); const r = g.createRadialGradient(16, 16, 0, 16, 16, 16); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.4, 'rgba(255,255,255,0.5)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); })();
-world.add(new THREE.Points(dust, new THREE.PointsMaterial({ size: 0.2, map: dotTex, color: 0xc4b5fd, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending })));
+// the dust is made of tiny flat squares turning in 3D, each one more video: the four focus colours, pulled toward violet so they read as far away
+// a small square of light: a soft-cornered bright core inside a wide blurred glow, so each speck has fuzzy edges
+const sqTex = (() => { const n = 128, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d');
+  const sq = (w, r, a, blur) => { g.save(); g.filter = `blur(${blur}px)`; g.fillStyle = `rgba(255,255,255,${a})`; g.beginPath(); g.roundRect((n - w) / 2, (n - w) / 2, w, w, r); g.fill(); g.restore(); };
+  sq(50, 7, 0.3, 3); sq(40, 4, 1, 0.8);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const cubeGeo = new THREE.PlaneGeometry(0.14, 0.14);
+const cubes = new THREE.InstancedMesh(cubeGeo, new THREE.MeshBasicMaterial({ map: sqTex, side: THREE.DoubleSide, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending }), NP);
+const cq = [], cw = [], cs = new Float32Array(NP), FAR = new THREE.Color('#8b5cf6'), PAL = Object.values(COL).map((h) => new THREE.Color(h).lerp(FAR, 0.45).multiplyScalar(0.85));
+for (let i = 0; i < NP; i++) { cq.push(new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random() * 6.3, Math.random() * 6.3, Math.random() * 6.3))); cw.push(new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize()); cs[i] = 0.5 + Math.random() * 0.9; cubes.setColorAt(i, PAL[i % PAL.length]); }
+// the glow around each square is a round light that always faces the viewer, so a far square reads as a soft point and only a near one shows its shape
+// the light of a small source: a hot core, a halo that falls off like real light with no visible rim, and faint long streaks
+// (strong along one cross, weaker along the diagonals), so a speck reads as a lit point rather than a painted disc
+const glowTex = (() => { const n = 128, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), im = g.createImageData(n, n);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const u = (x + 0.5) / n * 2 - 1, v = (y + 0.5) / n * 2 - 1, r = Math.hypot(u, v), win = Math.pow(Math.max(0, 1 - r * r), 3);
+    const core = Math.exp(-Math.pow(r / 0.05, 2)), halo = 0.32 / (1 + Math.pow(r / 0.07, 2)) + 0.06 * Math.exp(-r / 0.35);
+    const du = (u + v) / Math.SQRT2, dv = (u - v) / Math.SQRT2;
+    const st = 0.28 * (Math.exp(-Math.pow(v / 0.012, 2)) * Math.exp(-Math.abs(u) / 0.22) + Math.exp(-Math.pow(u / 0.012, 2)) * Math.exp(-Math.abs(v) / 0.22))
+             + 0.1 * (Math.exp(-Math.pow(dv / 0.01, 2)) * Math.exp(-Math.abs(du) / 0.12) + Math.exp(-Math.pow(du / 0.01, 2)) * Math.exp(-Math.abs(dv) / 0.12));
+    const a = Math.min(1, (core + halo + st) * win), k = 4 * (y * n + x);
+    im.data[k] = 255; im.data[k + 1] = 255 - 20 * (1 - core); im.data[k + 2] = 255; im.data[k + 3] = 255 * a; }
+  g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const glows = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.55, 0.55), new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), NP);
+// not every square is equally bright: most are dim, a few are bright
+// most are faint, a few really glow
+const lumI = new Float32Array(NP); for (let i = 0; i < NP; i++) { lumI[i] = 0.04 + (Math.random() < 0.06 ? 1.6 + 1.6 * Math.random() : 0.9 * Math.pow(Math.random(), 2.5)); glows.setColorAt(i, PAL[0]); }
+world.add(glows, cubes);
+const _wq = new THREE.Quaternion(), _wp = new THREE.Vector3(); const _zax = new THREE.Vector3(0, 0, 1);
+const _e = new THREE.Euler(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _p = new THREE.Vector3(), _s = new THREE.Vector3();
+const GREY = new THREE.Color(0.35, 0.34, 0.38), _cc = new THREE.Color(), cb = new Float32Array(NP * 2), rr = Float32Array.from({ length: NP }, () => 0.3 + 2.2 * Math.pow(Math.random(), 2)); for (let i = 0; i < NP * 2; i++) cb[i] = (Math.random() < 0.5 ? -1 : 1) * (0.35 + Math.random() * 0.45);
+function placeCubes(t) { _wq.copy(world.quaternion).invert().multiply(camera.quaternion); for (let i = 0; i < NP; i++) { const ph = cs[i] * 7.1 + i;
+    { const sw = 0.5 + 0.5 * Math.sin(t * (0.12 + 0.18 * cw[i].z * cw[i].z + 0.08 * cs[i]) + ph * 2.3), br = 0.15 + 0.85 * sw * sw * (3 - 2 * sw) + 1.6 * Math.pow(Math.max(0, Math.sin(t * 0.09 * cs[i] + ph * 3.1)), 10);   // each one swells and dims slowly over several seconds, and now and then flares   // each one breathes slowly and now and then catches the light
+      _p.set(dp[3 * i], dp[3 * i + 1], dp[3 * i + 2]); const dist = _wp.copy(_p).applyMatrix4(world.matrixWorld).distanceTo(camera.position), near = Math.max(0, Math.min(1, (36 - dist) / 20));
+      const L = br * lumI[i], on = Math.max(0, Math.min(1, (L - 0.25) / 0.9)), on2 = on * on * (3 - 2 * on);   // a square that is not lit all but disappears: dim, grey
+      cubes.setColorAt(i, _cc.copy(PAL[i % PAL.length]).lerp(GREY, 1 - on2).multiplyScalar(L * near * near * (0.08 + 0.92 * on2))); glows.setColorAt(i, _cc.copy(PAL[i % PAL.length]).multiplyScalar(L * (lumI[i] > 1.5 ? 0.7 : 0.4) * (0.12 + 0.88 * on2)));
+      _s.setScalar(cs[i] * (0.7 + 0.35 * lumI[i])); _q.setFromAxisAngle(_zax, ph * 1.3 + t * 0.04 * cw[i].y).premultiply(_wq); glows.setMatrixAt(i, _m.compose(_p, _q, _s)); }   // each light's streaks sit at its own angle and turn very slowly   // each square rocks and turns but never goes edge-on, so none becomes a sliver
+    // each keeps its own lean, so none ever faces you flat or turns edge-on; each turns and rocks at its own speed
+    _e.set(cb[i] + Math.sin(t * 0.4 * cs[i] * rr[i] + ph) * 0.45, cb[NP + i] + Math.sin(t * 0.33 * cs[i] * rr[i] + ph * 1.7) * 0.45, t * (0.1 + 1.1 * Math.abs(cw[i].x)) * rr[i] * Math.sign(cw[i].x) + ph); _q.setFromEuler(_e).premultiply(_wq); _p.set(dp[3 * i], dp[3 * i + 1], dp[3 * i + 2]); _s.setScalar(cs[i]); cubes.setMatrixAt(i, _m.compose(_p, _q, _s)); } cubes.instanceMatrix.needsUpdate = true; cubes.instanceColor.needsUpdate = true; glows.instanceMatrix.needsUpdate = true; glows.instanceColor.needsUpdate = true; }
 // every cut is a star among the particles: a point of light no bigger than the dust. Only when a cut comes forward does
 // its star open into a thin glowing pane with its poster.
 const loader = new THREE.TextureLoader();
 const TITLE = BASE + 'variations/title_poster.jpg?v=31dec';
 const titleTex = loader.load(TITLE); titleTex.colorSpace = THREE.SRGBColorSpace;   // a travelling pane turns into the title slide as it reaches the player
 const CW = 2.2, CH = CW * 9 / 16;
+// the title pane has the player's rounded corners, so when the player appears over it nothing but the play button changes
+const roundA = (() => { const w = 1600, h = 900, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  const r = 18 / Math.max(300, $('player').getBoundingClientRect().width || 1000) * w; x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.fillStyle = '#fff'; x.beginPath(); x.roundRect(0, 0, w, h, r); x.fill(); return new THREE.CanvasTexture(c); })();
+// the light a pane gives off while it travels or fades: a bright thin edge, a soft halo that falls off around it, a faint
+// inner glow with a slow sheen and a little sparkle (additive, so it reads as light rather than a painted shape)
+const LIGHT_VS = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+const LIGHT_FS = `varying vec2 vUv; uniform vec3 uColor; uniform vec2 uS; uniform float uI, uFill, uTime, uEdge, uHalo, uGain;
+float sdRR(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+void main() {
+  vec2 hs = 0.5 * vec2(${CW.toFixed(3)}, ${CH.toFixed(3)}) * uS; float H = 2.0 * hs.y;
+  vec2 p = (vUv - 0.5) * 4.0 * hs; float d = sdRR(p, hs, 0.06 * H);
+  float inside = smoothstep(0.004 * H, -0.004 * H, d);
+  float ang = atan(p.y / hs.y, p.x / hs.x);
+  float glint = pow(0.5 + 0.5 * cos(ang - uTime * 1.7), 14.0) + 0.7 * pow(0.5 + 0.5 * cos(ang + uTime * 1.1 + 2.4), 22.0);   // two lights slide around the rim in opposite directions
+  vec2 cq = abs(p) / hs; float corner = smoothstep(0.82, 1.0, min(cq.x, cq.y));   // corners catch a little more light
+  float line = exp(-abs(d) / (0.0045 * H));   // the hot line itself, barely a pixel or two
+  float bleed = exp(-max(d, 0.0) / (0.03 * H)) * (1.0 - inside) + 0.15 * exp(d / (0.02 * H)) * inside;   // its light spills a little, mostly outward
+  float lit = 0.55 + 0.9 * glint + 0.35 * corner;
+  float edge = line * lit * 0.9 + bleed * (0.3 + 0.3 * glint); float gn = 1.0 + (uGain - 1.0) * 0.55;
+  float halo = exp(-max(d, 0.0) / (0.16 * H)) * (1.0 - inside);
+  vec2 q = p / hs; float core = inside * (0.22 + 0.28 * (1.0 - 0.5 * dot(q, q)));
+  float band = q.x * 0.55 + q.y * 0.35 - (fract(uTime * 0.18) * 3.6 - 1.8); float sheen = inside * 0.22 * exp(-band * band * 9.0);
+  vec2 cell = floor(p / (0.03 * H)); float tw = step(0.985, hash(cell)) * (0.5 + 0.5 * sin(uTime * 3.0 + hash(cell + 7.0) * 6.28)) * inside * 0.35;
+  float win = 1.0 - smoothstep(0.25 * H, 0.46 * H, d);   // the halo is gone well before the plane's own edge, so it never shows a square border
+  float a = uI * (uEdge * edge * 0.85 * gn + uHalo * halo * 0.5 * win + uFill * (core + sheen + tw));
+  gl_FragColor = vec4(uColor * a + vec3(1.0, 0.97, 1.0) * (uEdge * line * lit * 0.5 * gn + uFill * core * 0.25) * uI, 1.0);   // the line burns white at its centre, coloured where it spills
+}`;
+// the glow around a pane is worked out on screen: it follows the pane's outline as it is seen, however the pane is turned
+const AURA_FS = `uniform vec3 uColor; uniform vec2 uP[4]; uniform float uI, uR;
+float seg(vec2 p, vec2 a, vec2 b) { vec2 pa = p - a, ba = b - a; return length(pa - ba * clamp(dot(pa, ba) / max(dot(ba, ba), 1e-4), 0.0, 1.0)); }
+float cr(vec2 a, vec2 b, vec2 p) { return (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x); }
+void main() {
+  vec2 p = gl_FragCoord.xy;
+  float d = min(min(seg(p, uP[0], uP[1]), seg(p, uP[1], uP[2])), min(seg(p, uP[2], uP[3]), seg(p, uP[3], uP[0])));
+  float c0 = cr(uP[0], uP[1], p), c1 = cr(uP[1], uP[2], p), c2 = cr(uP[2], uP[3], p), c3 = cr(uP[3], uP[0], p);
+  bool inside = (c0 >= 0.0 && c1 >= 0.0 && c2 >= 0.0 && c3 >= 0.0) || (c0 <= 0.0 && c1 <= 0.0 && c2 <= 0.0 && c3 <= 0.0);
+  float o = inside ? 0.0 : d;
+  float a = uI * (0.5 * exp(-o / uR) + 0.35 * exp(-o / (0.25 * uR))) * (1.0 - smoothstep(2.5 * uR, 3.6 * uR, o));
+  gl_FragColor = vec4(uColor * a, 1.0);
+}`;
+const _dbs = new THREE.Vector2(), _cv = new THREE.Vector3(), CORN = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+// place the aura over pane g and hand it the pane's four corners in screen pixels; r is the glow's reach as a share of the pane's size
+function setAura(u, g, I, r) {
+  const A = u.aura, AU = A.material.uniforms; AU.uI.value = I; if (I <= 0.001) return;
+  g.updateMatrixWorld(true); renderer.getDrawingBufferSize(_dbs);
+  let lo = 1e9, hi = -1e9, lx = 1e9, hx = -1e9;
+  CORN.forEach(([sx, sy], i) => { _cv.set(sx * CW / 2, sy * CH / 2, 0).applyMatrix4(g.matrixWorld).project(camera); const x = (_cv.x + 1) / 2 * _dbs.x, y = (_cv.y + 1) / 2 * _dbs.y; AU.uP.value[i].set(x, y); lx = Math.min(lx, x); hx = Math.max(hx, x); lo = Math.min(lo, y); hi = Math.max(hi, y); });
+  const m = Math.max(g.scale.x, g.scale.y); AU.uR.value = Math.max(2, r * m * CH / worldPerPx(camera.position.distanceTo(g.getWorldPosition(_cv))) * _dbs.y / film.getBoundingClientRect().height);
+  A.position.copy(g.position); A.scale.setScalar(m * 1.9);
+}
 cells.forEach((c) => {
   const col = new THREE.Color(COL[c.audience]);
-  const star = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex, color: new THREE.Color(0xc4b5fd).lerp(col, 0.35), transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
-  star.scale.setScalar(0.22); star.position.copy(c.pos); world.add(star);
+  const star = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: new THREE.Color(0xc4b5fd).lerp(col, 0.5).multiplyScalar(1.6), transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+  star.scale.setScalar(0.6); star.position.copy(c.pos); world.add(star);
   const g = new THREE.Group();
   // a fine rim in the focus colour, bright enough that the bloom turns it into the pane's glow
   const halo = new THREE.Mesh(new THREE.PlaneGeometry(CW + 0.05, CH + 0.05), new THREE.MeshBasicMaterial({ color: col.clone().multiplyScalar(0.24 / Math.max(0.05, 0.2126 * col.r + 0.7152 * col.g + 0.0722 * col.b)), transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
   halo.position.z = -0.005;
   const tex = loader.load(BASE + c.poster); tex.colorSpace = THREE.SRGBColorSpace;
   const face = new THREE.Mesh(new THREE.PlaneGeometry(CW, CH), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
-  const tface = new THREE.Mesh(new THREE.PlaneGeometry(CW, CH), new THREE.MeshBasicMaterial({ map: titleTex, transparent: true, opacity: 0, depthWrite: false }));
+  const tface = new THREE.Mesh(new THREE.PlaneGeometry(CW, CH), new THREE.MeshBasicMaterial({ map: titleTex, alphaMap: roundA, transparent: true, opacity: 0, depthWrite: false }));
   tface.position.z = 0.003;
-  g.add(halo, face, tface); g.scale.setScalar(0.001);
-  g.position.copy(c.pos); g.userData = { c, col, base: 0.001, phase: Math.random() * 6.28, face, edge: halo, tface, star, bloom: 0, glow: 0, hs: 1, vis: 1, held: false, hold: 0 };
+  const light = new THREE.Mesh(new THREE.PlaneGeometry(CW * 2, CH * 2), new THREE.ShaderMaterial({ vertexShader: LIGHT_VS, fragmentShader: LIGHT_FS, side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+    uniforms: { uColor: { value: col.clone() }, uS: { value: new THREE.Vector2(1, 1) }, uI: { value: 0 }, uFill: { value: 0 }, uTime: { value: 0 }, uEdge: { value: 1 }, uHalo: { value: 0 }, uGain: { value: 1 } } }));
+  light.position.z = 0.006; light.renderOrder = 5;   // drawn over the pane, so its glare can hide the title slide coming in
+  // the halo is not part of the pane: it is light around it, always facing the viewer, so it never tilts like paper when the pane turns
+  const aura = new THREE.Mesh(light.geometry, new THREE.ShaderMaterial({ vertexShader: LIGHT_VS, fragmentShader: AURA_FS, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, toneMapped: false,
+    uniforms: { uColor: { value: col.clone() }, uP: { value: [new THREE.Vector2(), new THREE.Vector2(), new THREE.Vector2(), new THREE.Vector2()] }, uI: { value: 0 }, uR: { value: 10 } } }));
+  aura.renderOrder = -1; world.add(aura);
+  g.add(light, halo, face, tface); g.scale.setScalar(0.001);
+  g.position.copy(c.pos); g.userData = { c, col, base: 0.001, phase: Math.random() * 6.28, face, edge: halo, tface, light, aura, star, bloom: 0, glow: 0, hs: 1, vis: 1, held: false, hold: 0 };
   c.card = g; c.home = c.pos.clone(); c.at = c.pos.clone(); world.add(g);
 });
 // bloom: only the brightest things (stars, rims, the travelling star) glow; the posters stay crisp
@@ -117,15 +214,16 @@ function focusSpans(c) {
   const lines = F.focus[c.audience]; if (!lines) return [];
   const keep = ids.filter((id) => c.set.has(id)); const out = [];
   keep.forEach((id, i) => {
-    if (!lines.includes(id) || c.starts[id] == null) return;
-    const s = c.starts[id], e = i + 1 < keep.length && c.starts[keep[i + 1]] != null ? c.starts[keep[i + 1]] : c.seconds;
+    const tail = ((F.tails || {})[c.audience] || []).includes(id);   // only what plays after the line is spoken counts (the output that the solving produces)
+    if ((!lines.includes(id) && !tail) || c.starts[id] == null) return;
+    const L = N.lines.find((l) => l.id === id), s = c.starts[id] + (tail && L ? L.end - L.start : 0), e = i + 1 < keep.length && c.starts[keep[i + 1]] != null ? c.starts[keep[i + 1]] : c.seconds;
     const last = out[out.length - 1]; if (last && Math.abs(last[1] - s) < 0.3) last[1] = e; else out.push([s, e]);
   });
   return out;
 }
 function show(c, play) {
   if (!c || c === cur) { if (play) video.play().catch(() => {}); return; }
-  cur = c; video.src = BASE + c.file; video.poster = TITLE;   // every cut opens on the title slide
+  cur = c; player.style.setProperty('--pc', COL[c.audience]); video.src = BASE + c.file; video.poster = TITLE;   // every cut opens on the title slide
   const col = COL[c.audience];
   $('now').innerHTML = `<i style="--c:${col}"></i>${titleOf(c)}`;
   spans = focusSpans(c);
@@ -133,12 +231,52 @@ function show(c, play) {
   spans.forEach(([s, e]) => { const d = document.createElement('div'); d.className = 'hl'; d.style.cssText = `left:${(100 * s / c.seconds).toFixed(2)}%;width:${(100 * (e - s) / c.seconds).toFixed(2)}%;--c:${col}`; bar.insertBefore(d, fill); });
   $('tdur').textContent = '/ ' + fmt(Math.round(c.seconds)); $('tcur').textContent = '0:00'; fill.style.width = '0';
   if (play) video.play().catch(() => {}); setIcon();
-  pickNear(); if (typeof markGrid === 'function') markGrid();
+  pickNear(); if (typeof markGrid === 'function') markGrid(); if (typeof drawSrc === 'function') drawSrc();
   try { history.replaceState(null, '', '#' + c.name.replace(/_/g, '-')); } catch (e) {}
 }
+// ---- the full source video under the player as a timeline: the current cut's clips in its colour, the skipped footage grey (read-only)
+const srcEl = $('src'), srccv = $('srccv'), srctip = $('srctip');
+video.addEventListener('play', () => $('srchint').classList.add('gone'), { once: true });
+function drawSrc() {
+  if (!srccv || !cur) return; srcEl.style.setProperty('--c', COL[cur.audience]);
+  const r = srccv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); if (!r.width) return;
+  srccv.width = Math.round(r.width * dpr); srccv.height = Math.round(r.height * dpr);
+  const g = srccv.getContext('2d'), W = srccv.width, H = srccv.height, th = 8 * dpr, y = (H - th) / 2, X = (t) => (t / N.length) * W;
+  g.clearRect(0, 0, W, H);
+  const track = () => { g.beginPath(); g.roundRect(0, y, W, th, th / 2); };
+  track(); g.fillStyle = 'rgba(255,255,255,0.16)'; g.fill();
+  g.save(); track(); g.clip(); g.fillStyle = COL[cur.audience];
+  (cur.segments || []).forEach(([a, b]) => g.fillRect(X(a), y, Math.max(dpr, X(b) - X(a)), th)); g.restore();
+  // the hint under the timeline points at the longest chosen clip
+  const hint = $('srchint'); if (hint && (cur.segments || []).length) {
+    const [a, b] = cur.segments.reduce((m, sg) => (sg[1] - sg[0] > m[1] - m[0] ? sg : m)), ax = ((a + b) / 2 / N.length) * r.width, hw = hint.offsetWidth;
+    const flip = ax + hw > r.width; hint.classList.toggle('flip', flip); hint.style.left = (flip ? ax - hw : ax) + 'px';   // the leader starts at that clip and bends into the sentence
+  }
+  // where the cut is now, in the full video
+  const st = srcTime(video.currentTime); if (st != null) { g.fillStyle = '#fff'; g.beginPath(); g.roundRect(X(st) - 1.5 * dpr, y - 4 * dpr, 3 * dpr, th + 8 * dpr, 1.5 * dpr); g.fill(); }
+}
+function srcTime(t) { if (!cur || !cur.segments) return null; let acc = 0; for (const [a, b] of cur.segments) { if (t < acc + (b - a)) return a + (t - acc); acc += b - a; } return null; }
+new ResizeObserver(drawSrc).observe(srcEl);
+srcEl.addEventListener('pointermove', (e) => {
+  const r = srcEl.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), t = f * N.length;
+  const inCut = (cur.segments || []).some(([a, b]) => t >= a && t < b);
+  // a chosen clip shows a small frame and the time in this variation it plays at; skipped footage just says so
+  let ct = 0; for (const [a, b] of cur.segments || []) { if (t >= a && t < b) { ct += t - a; break; } ct += b - a; }
+  srctip.classList.toggle('off', !inCut); srctt.textContent = inCut ? fmt(ct) : 'Skipped footage';
+  if (inCut) { const k = Math.min(399, Math.floor(t / 2)); srcth.style.backgroundImage = `url(${BASE}src_thumbs.jpg?v=1)`; srcth.style.backgroundPosition = `${-(k % 20) * 160}px ${-Math.floor(k / 20) * 90}px`; }
+  srcEl.style.cursor = inCut ? 'pointer' : '';
+  const half = srctip.offsetWidth / 2 + 4; srctip.style.left = Math.max(half, Math.min(r.width - half, f * r.width)) + 'px'; srctip.classList.add('on');
+});
+// clicking a chosen clip plays the variation from that moment
+srcEl.addEventListener('click', (e) => {
+  if (!cur || !cur.segments) return; const r = srcEl.getBoundingClientRect(), t = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * N.length;
+  let acc = 0; for (const [a, b] of cur.segments) { if (t >= a && t < b) { video.currentTime = acc + (t - a); video.play().catch(() => {}); drawSrc(); return; } acc += b - a; }
+});
+const srcth = $('srcth'), srctt = $('srctt'); $('srcend').textContent = fmt(N.length);
+srcEl.addEventListener('pointerleave', () => srctip.classList.remove('on'));
 video.addEventListener('timeupdate', () => {
   const f = video.currentTime / (video.duration || (cur ? cur.seconds : N.length) || 1);
-  fill.style.width = (100 * f) + '%'; knob.style.left = (100 * f) + '%'; $('tcur').textContent = fmt(video.currentTime);
+  fill.style.width = (100 * f) + '%'; knob.style.left = (100 * f) + '%'; $('tcur').textContent = fmt(video.currentTime); drawSrc();
 });
 function seek(e) { const r = bar.getBoundingClientRect(); const f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); video.currentTime = f * (video.duration || cur.seconds); }
 let drag = false;
@@ -146,7 +284,7 @@ bar.addEventListener('pointerdown', (e) => { drag = true; seek(e); bar.setPointe
 bar.addEventListener('pointermove', (e) => {
   const r = bar.getBoundingClientRect(); const f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); const t = f * (cur ? cur.seconds : 0);
   const inSpan = spans.some(([s, e2]) => t >= s && t < e2);
-  tip.innerHTML = fmt(t) + (inSpan ? `<span>${F.topics[cur.audience]}</span>` : ''); tip.style.left = (f * 100) + '%'; tip.classList.add('on');
+  tip.innerHTML = fmt(t) + (inSpan ? `<span><b style="color:${COL[cur.audience]}">${FOCUS_WORD[cur.audience]}</b> content</span>` : ''); tip.style.left = (f * 100) + '%'; tip.classList.add('on');
   if (drag) seek(e);
 });
 bar.addEventListener('pointerup', () => { drag = false; }); bar.addEventListener('pointerleave', () => tip.classList.remove('on'));
@@ -200,6 +338,10 @@ function pick() {
 }
 
 // ---- the intro, and the same flight whenever a card is chosen: the card flies to the player and becomes the video
+const _tq = new THREE.Quaternion(), _ta = new THREE.Vector3(), _rt = new THREE.Vector3(), _up = new THREE.Vector3();
+// a comet tail of light behind the first flight
+const trail = Array.from({ length: 110 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); world.add(s); return s; });
+const trailPos = [];
 const intro = { on: false, t: 0, card: null, from: null, fromScale: 1, target: null };
 function playerTarget() {
   const wr = $('player').getBoundingClientRect(), fr = film.getBoundingClientRect(), dist = 12;
@@ -211,8 +353,20 @@ function flyIn(c, first) {
   const u = c.card.userData; u.held = false;
   intro.from = c.card.position.clone(); intro.fromScale = Math.max(c.card.scale.x, 0.02);
   intro.fromFace = u.face.material.opacity; intro.fromEdge = u.edge.material.opacity; intro.fromStar = u.star.material.opacity; intro.fromStarS = u.star.scale.x;
-  player.classList.add('hidden');
+  if (first) {   // the first one comes from far away: a speck deep behind the player that spirals out toward you
+    const pt = playerTarget(), cam = world.worldToLocal(camera.position.clone()), dir = pt.pos.clone().sub(cam).normalize();
+    intro.from = pt.pos.clone().addScaledVector(dir, 38); intro.fromScale = 0.02; intro.fromFace = 0; intro.fromEdge = 0; intro.fromStar = 0;
+    trail.forEach((s) => { s.material.color.set(COL[c.audience]); }); trailPos.length = 0;
+  }
+  player.classList.add('hidden', 'pre'); $('src').classList.add('pre'); $('srchint').classList.add('pre');
   if (!first) show(c, false);
+}
+// after landing, one thing at a time: the title slide, the play button, the timeline, then its hint
+let revealT = [];
+function reveal(first) {
+  revealT.forEach(clearTimeout); player.classList.remove('hidden');
+  const at = first ? [650, 1250, 1950] : [250, 650, 0];
+  revealT = [setTimeout(() => player.classList.remove('pre'), at[0]), setTimeout(() => { $('src').classList.remove('pre'); drawSrc(); }, at[1]), first ? setTimeout(() => $('srchint').classList.remove('pre'), at[2]) : 0];
 }
 const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // phones get no 3D space: just the player and the version buttons under it
@@ -231,9 +385,9 @@ function frame() {
   // particles drift and wrap
   const pa = dust.attributes.position.array;
   for (let i = 0; i < NP * 3; i++) { pa[i] += dv[i] * dt; if (pa[i] > 32) pa[i] -= 64; else if (pa[i] < -32) pa[i] += 64; }
-  dust.attributes.position.needsUpdate = true;
+  placeCubes(t);
   const showNear = introDone && !narrow() && !intro.on;   // the suggestions come out only once the video has landed
-  if (intro.on) intro.t += dt / (intro.first ? 2.4 : 1.3);
+  if (intro.on) intro.t += dt / (intro.first ? 4.4 : 2.2);
   const facing = world.quaternion.clone().invert().multiply(camera.quaternion);
   const k1 = (r) => 1 - Math.exp(-dt * r);   // frame-rate independent easing toward a target
   cells.forEach((c) => {
@@ -241,25 +395,55 @@ function frame() {
     u.glow += ((c === hover && !fly ? 1 : 0) - u.glow) * k1(5.5);
     u.hs += ((c === hover ? 1.08 : 1) - u.hs) * k1(5);
     if (fly) {
-      // the star swells, then opens into the pane and travels to the player; everything starts from where it was
-      const pt = playerTarget(), e = ease(Math.min(1, intro.t));
-      c.at.copy(intro.from).lerp(pt.pos, e); g.position.copy(c.at); g.quaternion.copy(facing);
-      g.scale.setScalar(intro.fromScale + (pt.scale - intro.fromScale) * e);
-      u.face.material.opacity = intro.fromFace + (1 - intro.fromFace) * Math.min(1, e * 2.5);
-      const tt = Math.max(0, Math.min(1, (e - 0.35) / 0.5)); u.tface.material.opacity = tt * tt * (3 - 2 * tt);
-      u.edge.material.opacity = intro.fromEdge + (1 - intro.fromEdge) * Math.min(1, e * 2.5); rim(u, 0.24 + 1.34 * u.glow * u.glow * (3 - 2 * u.glow));
-      u.star.position.copy(c.at); u.star.scale.setScalar(intro.fromStarS + 2.0 * Math.sin(Math.PI * Math.min(1, e * 1.6)) * intro.fromStar); u.star.material.opacity = intro.fromStar * Math.max(0, 1 - e * 1.4);
+      const pt = playerTarget(), T = Math.min(1, intro.t), sm = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+      // shrink into a small square glow where it is, travel to the middle, widen to the video's shape, then fade into the title slide
+      const s1 = sm(T / 0.18), a = intro.first ? sm((T - 0.02) / 0.62) : ease(sm((T - 0.12) / 0.43)), w = intro.first ? ease(sm((T - 0.6) / 0.14)) : ease(sm((T - 0.55) / 0.2)), f = intro.first ? sm((T - 0.74) / 0.26) : sm((T - 0.72) / 0.28);
+      c.at.copy(intro.from).lerp(pt.pos, a);
+      if (intro.first) {   // it winds in on a widening-then-closing spiral across the screen, two and a half turns, leaving a trail of light
+        const th = a * Math.PI * 5 + 0.6, dep = c.at.distanceTo(world.worldToLocal(_up.copy(camera.position))) / 12, R = 5.5 * Math.sin(Math.PI * Math.min(1, a * 1.05)) * dep;   // a spiral that stays wide on screen even while it is far away
+        _rt.set(1, 0, 0).applyQuaternion(facing); _up.set(0, 1, 0).applyQuaternion(facing);
+        c.at.addScaledVector(_rt, Math.cos(th) * R * 1.5).addScaledVector(_up, Math.sin(th) * R * 0.8);
+        trailPos.unshift(c.at.clone()); const _wpos = world.worldToLocal(_up.copy(camera.position)).clone(); if (trailPos.length > 300) trailPos.pop();
+        const fade = 1 - sm((a - 0.8) / 0.18);
+        // the tail is a continuous streak: its lights are spaced evenly along the path it has flown, up to a fixed length on screen
+        let tot = 0; const seglen = []; for (let j = 1; j < trailPos.length; j++) { const l = trailPos[j].distanceTo(trailPos[j - 1]) / Math.max(1, trailPos[j].distanceTo(_wpos) / 12); seglen.push(l); tot += l; }
+        const tl = Math.min(tot, 9), step = tl / trail.length; let j = 0, acc = 0;
+        trail.forEach((s, i) => { const want = i * step; while (j < seglen.length && acc + seglen[j] < want) { acc += seglen[j]; j++; }
+          if (j >= seglen.length || !trailPos.length) { s.material.opacity = 0; return; }
+          const q = _cv.copy(trailPos[j]).lerp(trailPos[j + 1], seglen[j] ? (want - acc) / seglen[j] : 0), k = 1 - i / trail.length;
+          s.position.copy(q); s.scale.setScalar((0.35 + 0.25 * pt.scale) * (0.3 + 0.7 * k) * (0.7 + 0.3 * Math.sin(t * 20 + i)) * Math.max(1, q.distanceTo(_wpos) / 12)); s.material.opacity = 0.55 * k * k * fade; });
+      }
+      g.position.copy(c.at);
+      // it tumbles on the way, a turn and a half around a tilted axis, and settles flat just as it starts to widen
+      const spin = intro.first ? (1 - ease(sm(T / 0.68))) * Math.PI * 7 : (1 - ease(sm(T / 0.58))) * Math.PI * 3, wob = intro.first ? Math.sin(T * 7) * 0.9 * (1 - sm(T / 0.68)) : Math.sin(T * 9) * 0.25 * (1 - sm(T / 0.58));
+      g.quaternion.copy(facing).multiply(_tq.setFromAxisAngle(_ta.set(0.35 + wob, 1, 0.25).normalize(), spin));
+      const h0 = Math.max(0.02, intro.fromScale), hs = pt.scale * 0.12, hm = pt.scale * 0.21, ar = 1 - (7 / 16) * s1;
+      const hT = h0 + (hs - h0) * s1 + (hm - hs) * a, hF = hT + (pt.scale - hm) * w, wF = hT * ar + (pt.scale - hm * ar) * w;
+      g.scale.set(wF, hF, 1);
+      u.face.material.opacity = intro.fromFace * (1 - s1); u.tface.material.opacity = sm((T - (intro.first ? 0.74 : 0.75)) / 0.05);
+      u.edge.material.opacity = intro.fromEdge * (1 - s1);   // the flat rim gives way to the light
+      // once it has its shape it flares to full brightness; the title slide comes in under the glare, and the glare fades off it
+      const Tw = intro.first ? 0.74 : 0.75, glare = sm((T - Tw + 0.08) / 0.1), gone = sm((T - Tw - 0.06) / (0.94 - Tw)), keep = 1 - gone;
+      const L = u.light.material.uniforms; L.uS.value.set(wF, hF); L.uTime.value = t; L.uI.value = sm(T / 0.12) * (1 - 0.55 * gone);
+      L.uGain.value = 1 + 3.2 * keep + (intro.first ? 2.4 : 1) * Math.exp(-Math.pow((T - 0.64) / 0.06, 2)); L.uFill.value = keep * (1 + 7 * glare * keep);
+      // the light around it faces the viewer and keeps the pane's full size while it turns; it shrinks to a thin border as the title appears
+      u.aura.quaternion.copy(facing); setAura(u, g, sm(T / 0.12) * keep * (1.7 + 2.5 * glare * keep), 0.16);
+      u.star.position.copy(c.at); u.star.scale.setScalar(intro.fromStarS * (1 + 1.5 * sm(T / 0.15))); u.star.material.opacity = intro.fromStar * (1 - sm(T / 0.2));
       u.vis = 1; return;
     }
     if (u.held) {
       // the playing cut's pane stays behind the player, a little inside its edges, so only its rim's glow spills out around the player;
       // when another cut is chosen it dims away and the cut returns to the space as a star
       u.hold += ((c === cur ? 1 : 0) - u.hold) * k1(c === cur ? 1.6 : 3);
-      const pt = playerTarget(); g.position.copy(pt.pos); g.scale.setScalar(pt.scale * 0.93); g.quaternion.copy(facing);
-      u.face.material.opacity = Math.max(0, u.face.material.opacity - dt * 1.2) * (c === cur ? 1 : 0.9); u.tface.material.opacity = u.face.material.opacity;
-      u.edge.material.opacity = Math.min(1, u.hold * 1.5); rim(u, 0.24 + 0.74 * u.hold * u.hold * (3 - 2 * u.hold));
+      const pt = playerTarget(), ps = c === cur ? pt.scale : pt.scale * 0.93; g.position.copy(pt.pos); g.scale.setScalar(ps); g.quaternion.copy(facing);
+      u.face.material.opacity = Math.max(0, u.face.material.opacity - dt * (c === cur ? 1.2 : 3.5)); if (c !== cur) u.tface.material.opacity = Math.max(0, u.tface.material.opacity - dt * 3.5);   // the playing cut's title slide stays, exactly under the player, so the player appears without a jump
+      u.edge.material.opacity = 0;   // no flat plane: the glow around the player (and the fade of a cut that leaves) is the light
+      { // the playing cut gives off no wide glow (the player has its own thin lit border); a cut that leaves fades out as light
+        const L = u.light.material.uniforms, s2 = ps, k = c === cur ? 0 : u.hold * u.hold * (3 - 2 * u.hold);
+        L.uS.value.set(s2, s2); L.uTime.value = t; L.uI.value = c === cur ? 0.45 * (1 - +getComputedStyle(player).opacity) : 0.45 * k; L.uFill.value = 0.6 * k;
+        u.aura.quaternion.copy(facing); setAura(u, g, 0.45 * k, 0.14); }
       u.star.material.opacity = 0;
-      if (c !== cur && u.hold < 0.02) { u.held = false; c.at.copy(c.home); u.bloom = 0; g.scale.setScalar(0.001); u.star.position.copy(c.home); u.vis = 0; u.face.material.opacity = 0; u.tface.material.opacity = 0; u.edge.material.opacity = 0; }
+      if (c !== cur && u.hold < 0.02) { u.held = false; c.at.copy(c.home); u.bloom = 0; g.scale.setScalar(0.001); u.star.position.copy(c.home); u.vis = 0; u.face.material.opacity = 0; u.tface.material.opacity = 0; u.edge.material.opacity = 0; u.light.material.uniforms.uI.value = 0; u.aura.material.uniforms.uI.value = 0; }
       return;
     }
     const out = k >= 0 && showNear;
@@ -273,14 +457,15 @@ function frame() {
     g.position.copy(c.at); g.position.y += Math.sin(t * 0.6 + u.phase) * 0.06 * u.bloom;
     g.scale.setScalar(Math.max(0.001, full * u.bloom)); g.quaternion.copy(facing);
     u.face.material.opacity = u.vis * Math.min(1, u.bloom * 1.4); u.tface.material.opacity = 0; u.edge.material.opacity = u.vis * u.bloom;
-    rim(u, 0.24 + 1.34 * u.glow * u.glow * (3 - 2 * u.glow));   // the rim glows only while the pointer is on the pane
-    u.star.position.copy(c.at); u.star.scale.setScalar(0.22 + 0.6 * u.bloom); u.star.material.opacity = 0.9 * u.vis * (1 - u.bloom);
+    rim(u, 0.24 * (1 + 0.18 * Math.sin(t * 0.9 + u.phase) + 0.08 * Math.sin(t * 2.3 + u.phase * 2)) + 1.34 * u.glow * u.glow * (3 - 2 * u.glow));   // the rim glows only while the pointer is on the pane
+    u.star.position.copy(c.at); u.star.scale.setScalar(0.6 + 0.6 * u.bloom); u.star.material.opacity = 0.9 * u.vis * (1 - u.bloom) * (0.7 + 0.3 * Math.sin(t * 1.1 + u.phase * 3));
   });
   if (intro.on && intro.t >= 1) {
     intro.on = false; const c = intro.card;
     if (intro.first) { show(c, false); introDone = true; }
-    player.classList.remove('hidden');
-    c.card.userData.held = true; c.card.userData.hold = 0;
+    c.card.scale.setScalar(c.card.scale.y);   // back to uniform scale for the held pane
+    reveal(intro.first);
+    c.card.userData.held = true; c.card.userData.hold = 1;   // its light carries on around the player without a dip
     if (!intro.first) video.play().catch(() => {});
   }
   hover = pick();
@@ -298,7 +483,7 @@ function frame() {
   requestAnimationFrame(frame);
 }
 // ---- names under the four panes, and under the player for the cut that is playing
-const labs = cells.map((c) => { const d = document.createElement('div'); d.className = 'plab'; d.innerHTML = `<i style="--c:${COL[c.audience]}"></i>${titleOf(c)}`; $('stagewrap').appendChild(d); return d; });
+const labs = cells.map((c) => { const d = document.createElement('div'); d.className = 'plab'; d.style.setProperty('--c', COL[c.audience]); d.innerHTML = `<em>${NAME[c.audience]}</em>${c.duration}`; $('stagewrap').appendChild(d); return d; });
 const nowlab = document.createElement('div'); nowlab.className = 'plab now'; $('stagewrap').appendChild(nowlab);
 function placeLabels() {
   const fr = film.getBoundingClientRect(), wr = $('stagewrap').getBoundingClientRect();
@@ -310,7 +495,7 @@ function placeLabels() {
     d.style.left = (px - wr.left) + 'px'; d.style.top = (((1 - p.y) / 2) * fr.height + fr.top - wr.top + 10) + 'px';
     d.classList.toggle('hov', c === hover);
   });
-  if (cur) { nowlab.innerHTML = `<i style="--c:${COL[cur.audience]}"></i>${titleOf(cur)}`; nowlab.style.opacity = player.classList.contains('hidden') ? 0 : 1; }
+  if (cur) { nowlab.style.setProperty('--c', COL[cur.audience]); nowlab.innerHTML = `MultiCut Presentation Video for <b class="f">${NAME[cur.audience]}</b><b>${cur.duration}</b>`; const hid = player.classList.contains('hidden'); nowlab.style.transition = hid ? 'none' : ''; nowlab.style.opacity = hid ? 0 : 1; }
 }
 
 // ---- the grid at the bottom: every cut, by focus and length, beside the full explainer
@@ -346,3 +531,8 @@ else {
 }
 window.__mc = { dbg() { return near.map((c) => ({ n: c.name, b: +c.card.userData.bloom.toFixed(2), v: +c.card.userData.vis.toFixed(2), d: +c.at.distanceTo(sideTarget(near.indexOf(c))).toFixed(2) })).concat([{ introDone, cur: cur && cur.name }]); }, nearPos() { const fr = film.getBoundingClientRect(); return near.map((c) => { const q = c.card.getWorldPosition(new THREE.Vector3()).project(camera); return { name: c.name, x: ((q.x + 1) / 2) * fr.width + fr.left, y: ((1 - q.y) / 2) * fr.height + fr.top }; }); }, get hover() { return hover && hover.name; }, get cur() { return cur && cur.name; }, get intro() { return intro.on; } };
 if (!phone) requestAnimationFrame(frame);
+// "Watch the video" lands with the player in the middle of the screen
+document.querySelector('a.down[href="#film"]')?.addEventListener('click', (e) => {
+  const r = $('player').getBoundingClientRect(); if (!r.height) return; e.preventDefault();
+  window.scrollTo({ top: window.scrollY + r.top + r.height / 2 - window.innerHeight / 2, behavior: reduce ? 'auto' : 'smooth' });
+});
