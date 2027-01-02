@@ -8,6 +8,10 @@
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap">
+  <script>/* the page opens on the space, with the title over it and the title screen one scroll above */
+  if (matchMedia('(min-width: 900px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('ov');
+  /* until the page's script has set the player's first state, keep it undrawn, so it never shows and then vanishes */
+  if (matchMedia('(min-width: 900px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('pre3d'); setTimeout(function () { document.documentElement.classList.remove('pre3d'); }, 6000); }</script>
   <style>
     /* cinematic product page: the wall of outputs runs behind the title, glass over black, one violet */
     :root { color-scheme: dark; --bg: #050508; --ink: #f5f4fb; --muted: #9b9bb3; --violet: #a78bfa; --violet2: #7c5cf0; --violet3: #5b3fd0;
@@ -68,7 +72,25 @@
     .film::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 440px; z-index: 1; pointer-events: none; background: linear-gradient(to top, var(--bg) 0%, var(--bg) 10%, rgba(5,5,8,0.95) 22%, rgba(5,5,8,0.78) 40%, rgba(5,5,8,0.4) 64%, rgba(5,5,8,0) 100%); }   /* and fade out above the variations */
     .film { position: relative; z-index: 3; width: 100vw; margin-left: 50%; transform: translateX(-50%); padding: 300px 0 400px; }
     #cosmos { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    /* the other opening (?space): no title screen; the title lies over the space, and the piece waits beside Watch */
+    html.pre3d .film .stagewrap { visibility: hidden; }
+    .cover { display: none; }
+    html.ov .film { margin-top: 0; padding-top: max(74px, calc(50vh - 64px - min(1000px, 100vw - 44px, (100vh - 270px) * 16 / 9) * 0.28125)); } html.ov .film::before { height: 150px; }   /* the title screen is still above; the page opens here, on the space */
+    html.ov .cover { display: flex; position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 100vh; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: "Roboto", system-ui, sans-serif; pointer-events: none; transition: opacity 0.7s ease; }
+    html.ov .cover.gone { opacity: 0; visibility: hidden; transition: opacity 0.7s ease, visibility 0s 0.7s; }
+    .cover h1 { margin: 0; font-size: clamp(56px, 7.2vw, 104px); font-weight: 900; color: #f5f4fb; line-height: 1; letter-spacing: -0.02em; text-shadow: 0 0 60px rgba(124,92,240,0.35); } .cover h1 i { font-style: normal; color: var(--violet); }
+    .cover p { margin: 14px 0 0; font-size: clamp(17px, 1.7vw, 23px); color: #f5f4fb; font-weight: 300; }
+    .cover .authors { margin-top: 22px; font-size: 15px; font-weight: 700; } .cover .affil { margin-top: 4px; font-size: 13px; color: var(--muted); }
+    .cover .logos { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 18px; } .cover .logos img { height: 30px; width: auto; display: block; opacity: 0.92; } .cover .logos img.hcii { height: 44px; } .cover .logos img.chi { height: 46px; margin-left: 6px; }
+    .cover .go { display: flex; align-items: center; gap: 8px; margin-top: 52px; margin-left: -44px; opacity: 0; transform: translateY(6px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .cover.ready .go { opacity: 1; transform: none; pointer-events: auto; }
+    .cover .go i { display: block; width: 36px; height: 36px; }
+    .cover .go button { position: relative; display: flex; align-items: center; gap: 10px; padding: 8px 2px; font: 500 24px/1 var(--display); letter-spacing: 0.01em; color: #f5f4fb; text-shadow: 0 0 22px rgba(167,139,250,0.55); transition: text-shadow 0.3s ease; }
+    .cover .go button svg { width: 18px; height: 18px; fill: var(--violet); filter: drop-shadow(0 0 8px var(--violet)); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .cover .go button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--violet) 30%, #fff 50%, var(--violet) 70%, transparent); opacity: 0.7; transform: scaleX(0.6); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease; }
+    .cover .go button:hover { text-shadow: 0 0 26px rgba(167,139,250,0.95), 0 0 60px rgba(167,139,250,0.5); } .cover .go button:hover::after { transform: none; opacity: 1; } .cover .go button:hover svg { transform: translateX(3px); }
     .film .stagewrap { position: relative; z-index: 2; width: min(1000px, 100vw - 44px); margin: 0 auto; }
+    @media (min-width: 900px) { .film .stagewrap { width: min(1000px, 100vw - 44px, max(560px, (100vh - 270px) * 16 / 9)); } }   /* never so tall that the title line above and the row of versions below fall out of the window */
     .player.hidden { opacity: 0; } .player { transition: opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1); }
     .player .big { transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1.15); } .player.pre .big { opacity: 0; transform: scale(0.6); } .player.pre .chrome { opacity: 0; }
     .player { position: relative; z-index: 2; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 50px 140px rgba(0,0,0,0.85), 0 0 0 1px color-mix(in srgb, var(--pc, #a78bfa) 70%, white), 0 0 5px 1px var(--pc, #a78bfa), 0 0 12px color-mix(in srgb, var(--pc, #a78bfa) 55%, transparent); }   /* a short, bright lit edge instead of a wide faint glow */
@@ -146,7 +168,17 @@
     #vgrid .rlab i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
     @media (max-width: 1000px) { .flow-row { grid-template-columns: 1fr; gap: 18px; } .flow .arrow { width: 2px; height: 28px; margin: 0 auto; background: linear-gradient(180deg, rgba(167,139,250,0.2), var(--violet)); } .flow .arrow::after { right: -5px; top: auto; bottom: -10px; border-left-color: transparent; border-top-color: var(--violet); } .flow .node.master, .flow .node.mc { max-width: 320px; margin: 0 auto; } #vgrid { overflow-x: auto; } }
     .gplayer { margin: 34px auto 0; max-width: 880px; }
-    .gplayer video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 14px; border: 1px solid var(--edge2); box-shadow: 0 30px 90px rgba(0,0,0,0.6); }
+    /* a pointer to the cut that is showing, until another is chosen: the words, and a line of light running down to its thumbnail */
+    #vgrid { position: relative; } @media (min-width: 1001px) { .flow-row { margin-top: 34px; } }
+    .ghint { position: absolute; z-index: 6; left: var(--x, 0); top: var(--y, 0); transform: translateY(-100%); display: flex; flex-direction: column; align-items: flex-start; pointer-events: none; transition: opacity 0.4s ease; animation: ghf 2.2s ease-in-out infinite; filter: drop-shadow(0 12px 14px rgba(0,0,0,0.85)); }   /* it floats over the grid, a little above everything under it */ .ghint.off { opacity: 0; }
+    .ghint span { position: relative; margin: 0 0 2px -4px; white-space: nowrap; font-family: var(--display); font-size: 15.5px; font-weight: 600; letter-spacing: 0.005em; color: #fff; text-shadow: 0 0 20px rgba(167,139,250,0.85), 0 1px 2px rgba(0,0,0,0.9); }
+    .ghint span::before { content: ""; position: absolute; z-index: -1; inset: -12px -26px -9px; background: radial-gradient(ellipse at 50% 50%, rgba(5,5,8,0.94) 48%, rgba(5,5,8,0) 74%); }   /* the dark it casts on what it passes over */
+    .ghint svg { display: block; width: 16px; margin-left: 6px; overflow: visible; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: ghb 1.7s ease-in-out infinite; }
+    @keyframes ghb { 0%, 100% { filter: drop-shadow(0 0 3px var(--violet)); } 50% { filter: drop-shadow(0 0 9px var(--violet)) drop-shadow(0 0 2px #fff); } }
+    @keyframes ghf { 0%, 100% { translate: 0 -6px; } 50% { translate: 0 0; } }
+    @media (max-width: 1000px) { .ghint { position: static; transform: none; animation: none; filter: none; grid-column: 1 / -1; order: -1; margin-bottom: 4px; } .ghint span { margin: 0; } .ghint svg { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .ghint, .ghint svg { animation: none; } }
+    .gplayer video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 14px; border: 1px solid var(--c, var(--edge2)); box-shadow: 0 30px 90px rgba(0,0,0,0.6), 0 0 0 1px var(--c, transparent), 0 0 26px color-mix(in srgb, var(--c, transparent) 55%, transparent); transition: border-color 0.3s, box-shadow 0.3s; }
     .gname { margin-top: 10px; text-align: center; font-family: var(--display); font-size: 14px; font-weight: 700; display: flex; justify-content: center; align-items: center; gap: 8px; } .gname i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
     /* the idea */
     .idea { margin-top: 120px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
@@ -162,7 +194,13 @@
     @media (max-width: 760px) { .exgrid { grid-template-columns: 1fr; } }
     #vgrid .ghead { white-space: nowrap; }
     .gscroll { min-width: 0; }
-    @media (max-width: 899px) { .plab:not(.now) { display: none; } }   /* the panes beside the player only exist on wide screens */
+    .film.flat .plab:not(.now) { display: none; }
+    .morehint { position: absolute; z-index: 4; top: calc(100% + 86px); right: calc(50% + 1.5 * min(210px, 100% / 4.2) + 40px); transform: translateY(-50%); display: flex; align-items: center; gap: 12px; pointer-events: none; opacity: 0; transition: opacity 0.8s ease; animation: mhf 1.7s ease-in-out infinite; } .morehint.on { opacity: 1; } .film.flat .morehint { display: none; }
+    .morehint span { white-space: nowrap; font-family: var(--display); font-size: 15.5px; font-weight: 600; letter-spacing: 0.005em; color: #fff; text-shadow: 0 0 20px rgba(167,139,250,0.85), 0 1px 2px rgba(0,0,0,0.9); }
+    .morehint svg { display: block; flex: none; width: 22px; height: 16px; overflow: visible; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: ghb 1.7s ease-in-out infinite; }
+    @keyframes mhf { 0%, 100% { translate: 0 0; } 50% { translate: 7px 0; } }
+    @media (max-width: 1240px) { .morehint { top: calc(100% + 168px); right: auto; left: 50%; transform: translate(-50%, 0); flex-direction: column-reverse; gap: 10px; } .morehint svg { rotate: -90deg; margin: 6px 0; } @keyframes mhf { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } } }   /* no room beside the row: it goes under it, pointing up */
+    @media (prefers-reduced-motion: reduce) { .morehint, .morehint svg { animation: none; } }
     @media (max-width: 760px) { .flow-row > * { min-width: 0; } .gscroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; } #vgrid { min-width: 660px; gap: 8px 10px; } #vgrid .rlab { position: sticky; left: 0; z-index: 1; background: var(--bg); padding: 6px 8px 6px 0; } }   /* phones: the grid keeps readable thumbnails and scrolls sideways, row names stay put */
     .cite { margin: 110px 0 100px; }
     .cite h2 { font-family: var(--display); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--violet); margin: 0 0 12px; }
@@ -190,6 +228,14 @@
 <main class="wrap">
   <section class="film" id="film">
     <canvas id="cosmos" aria-hidden="true"></canvas>
+    <div class="cover" id="cover">
+      <h1>Multi<i>Cut</i></h1>
+      <p>Creating Video Variations at Scale through Policy-Based Authoring</p>
+      <p class="authors">Alexander Wang, Chris Donahue, David Lindlbauer, Mackenzie Leake</p>
+      <p class="affil">Carnegie Mellon University and Adobe Research</p>
+      <div class="logos"><img class="cmu" src="/multicut/walkthrough/art/cmu.svg" alt="Carnegie Mellon University"><img class="hcii" src="/multicut/walkthrough/art/hcii.png" alt="Human-Computer Interaction Institute"><img src="/multicut/walkthrough/art/adobe.svg" alt="Adobe"><img class="chi" src="/multicut/walkthrough/art/chi2027_w.svg" alt="CHI 2027"></div>
+      <div class="go"><i id="ovslot"></i><button id="watch">Watch</button></div>
+    </div>
     <div class="stagewrap" id="stagewrap">
       <div class="player" id="player">
         <video id="video" playsinline preload="metadata"></video>
@@ -206,7 +252,8 @@
           </div>
         </div>
       </div>
-      <div class="src" id="src" ><canvas id="srccv"></canvas><div class="srctip" id="srctip"><div class="th" id="srcth"></div><span id="srctt"></span></div><span class="send a">0:00</span><span class="send b" id="srcend"></span><div class="srchint" id="srchint"><i></i>The colored parts of this timeline are the clips chosen for this variation.</div></div>
+      <div class="src" id="src" ><canvas id="srccv"></canvas><div class="srctip" id="srctip"><div class="th" id="srcth"></div><span id="srctt"></span></div><div class="srchint" id="srchint"><i></i>The colored parts of this timeline are the clips chosen for this variation.</div></div>
+      <div class="morehint" id="morehint"><span>Try a different variation</span><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 8h19M14 2l6 6-6 6"/></svg></div>
       <div class="orbtip" id="orbtip"><b></b><span></span></div>
       <div class="sugg" id="sugg"></div>
     </div>
@@ -235,10 +282,10 @@
   <section class="examples" id="examples">
     <h2 class="sec">Example outputs</h2>
     <div class="exgrid">
-      <figure class="ex"><video src="/multicut/examples/clips/_featured/food_spots.mp4" poster="/multicut/examples/clips/_featured/food_spots.jpg" controls playsinline preload="none"></video><figcaption><b>Amsterdam Food Tour</b><span>Vleminckx Frites · 15 s</span></figcaption></figure>
-      <figure class="ex"><video src="/multicut/examples/clips/_featured/anime.mp4" poster="/multicut/examples/clips/_featured/anime.jpg" controls playsinline preload="none"></video><figcaption><b>Winter 2026 Anime Tier List</b><span>Jujutsu Kaisen S3 · 1 min</span></figcaption></figure>
-      <figure class="ex"><video src="/multicut/examples/clips/_featured/semanticadapt.mp4" poster="/multicut/examples/clips/_featured/semanticadapt.jpg" controls playsinline preload="none"></video><figcaption><b>SemanticAdapt · UIST 2021</b><span>Must cover every section · 2 min</span></figcaption></figure>
-      <figure class="ex"><video src="/multicut/examples/clips/_featured/music_lecture.mp4" poster="/multicut/examples/clips/_featured/music_lecture.jpg" controls playsinline preload="none"></video><figcaption><b>MIT 21M.383 · Music Theory</b><span>Novice summary · 5 min</span></figcaption></figure>
+      <figure class="ex"><video src="/multicut/examples/clips/_featured/food_spots.mp4" poster="/multicut/examples/clips/_featured/food_spots.jpg" controls playsinline preload="none"></video><figcaption><b>Amsterdam Food Tour</b></figcaption></figure>
+      <figure class="ex"><video src="/multicut/examples/clips/_featured/anime.mp4" poster="/multicut/examples/clips/_featured/anime.jpg" controls playsinline preload="none"></video><figcaption><b>Winter 2026 Anime Tier List</b></figcaption></figure>
+      <figure class="ex"><video src="/multicut/examples/clips/_featured/semanticadapt.mp4" poster="/multicut/examples/clips/_featured/semanticadapt.jpg" controls playsinline preload="none"></video><figcaption><b>SemanticAdapt · UIST 2021</b></figcaption></figure>
+      <figure class="ex"><video src="/multicut/examples/clips/_featured/music_lecture.mp4" poster="/multicut/examples/clips/_featured/music_lecture.jpg" controls playsinline preload="none"></video><figcaption><b>MIT 21M.383 · Music Theory</b></figcaption></figure>
     </div>
   </section>
 
@@ -255,6 +302,6 @@
   </section>
 </main>
 <script>(function(){var s=document.getElementById("ttlstage");function f(){var w=innerWidth,hh=innerHeight,n=w<760;s.classList.toggle("narrow",n);s.style.setProperty("--s",(n?w/560:Math.min(w/960,hh/540)).toFixed(4));}f();addEventListener("resize",f);})();</script>
-<script type="module" src="cosmos.js?v=99"></script>
+<script type="module" src="cosmos.js?v=129"></script>
 </body>
 </html>

@@ -275,7 +275,7 @@ srcEl.addEventListener('click', (e) => {
   if (!cur || !cur.segments) return; const r = srcEl.getBoundingClientRect(), t = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * N.length;
   let acc = 0; for (const [a, b] of cur.segments) { if (t >= a && t < b) { video.currentTime = acc + (t - a); video.play().catch(() => {}); drawSrc(); return; } acc += b - a; }
 });
-const srcth = $('srcth'), srctt = $('srctt'); $('srcend').textContent = fmt(N.length);
+const srcth = $('srcth'), srctt = $('srctt');
 srcEl.addEventListener('pointerleave', () => srctip.classList.remove('on'));
 video.addEventListener('timeupdate', () => {
   const f = video.currentTime / (video.duration || (cur ? cur.seconds : N.length) || 1);
@@ -317,12 +317,10 @@ function screenToLocal(x, y, dist) {
 }
 const SIDE_DIST = 14;
 function sideTarget(i) {
+  // the other versions wait in a row under the player, below its timeline: four small lights, at any width
   const wr = $('stagewrap').getBoundingClientRect(), fr = film.getBoundingClientRect();
-  const right = i % 2 === 0, row = Math.floor(i / 2);
-  const gapR = fr.right - wr.right, gapL = wr.left - fr.left;
-  const x = right ? (wr.right - fr.left) + gapR * 0.5 : (wr.left - fr.left) - gapL * 0.5;
-  const y = (wr.top - fr.top) + wr.height * (row === 0 ? 0.3 : 0.7);
-  return screenToLocal(x, y, SIDE_DIST);
+  const x = wr.left + wr.width / 2 - fr.left + (i - 1.5) * Math.min(210, wr.width / 4.2);
+  return screenToLocal(x, wr.bottom - fr.top + 86, SIDE_DIST);
 }
 // how big a card has to be (in world units at a distance) to span a width in pixels
 const worldPerPx = (dist) => 2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / film.getBoundingClientRect().height;
@@ -333,11 +331,12 @@ const ray = new THREE.Raycaster(); const mouse = new THREE.Vector2(-9, -9); let 
 film.addEventListener('pointermove', (e) => { const r = film.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); mouseIn = !e.target.closest('.player'); });
 film.addEventListener('pointerleave', () => { mouseIn = false; });
 film.addEventListener('click', (e) => { if (e.target.closest('.player')) return; const r = film.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); mouseIn = true; hover = pick() || hover; if (hover) { flyIn(hover); } });
+const _pk = new THREE.Vector3();
 function pick() {
-  if (!mouseIn || narrow() || intro.on) return null;
-  ray.setFromCamera(mouse, camera);
-  const hit = ray.intersectObjects(near.map((c) => c.card.userData.face), false)[0];
-  return hit ? near.find((c) => c.card.userData.face === hit.object) : null;
+  if (!mouseIn || intro.on || !introDone) return null;
+  const fr = film.getBoundingClientRect(), mx = (mouse.x + 1) / 2 * fr.width, my = (1 - mouse.y) / 2 * fr.height; let best = null, bd = 1e9;
+  near.forEach((c) => { const p = c.card.getWorldPosition(_pk).project(camera), dx = Math.abs(mx - (p.x + 1) / 2 * fr.width), dy = my - (1 - p.y) / 2 * fr.height; if (dx < 80 && dy > -36 && dy < 66 && dx < bd) { best = c; bd = dx; } });
+  return best;
 }
 
 // ---- the intro, and the same flight whenever a card is chosen: the card flies to the player and becomes the video
@@ -402,6 +401,7 @@ function ghostsTo(g, L, t, keep) {
 function trailTo(p, fade, pt, t, size, bright, corners, mix) {
   // each point of the tail remembers how big and bright the head was when it passed, so the tail grows and brightens with it
   if (p) { const q = trailPos[0]; trailPos.unshift({ p: p.clone(), s: size, b: bright, tm: t, c: corners, m: mix, d: q ? q.d + q.p.distanceTo(p) / Math.max(0.05, size * CH) * 0.5 : 0 }); }   // d: how far along the path, counted in widths of the piece, so the light's grain keeps its proportions as the piece grows if (!trailPos.length) return; if (trailPos.length > 300) trailPos.pop();
+  if (!trailPos.length) return; if (trailPos.length > 300) trailPos.pop();
   const wpos = world.worldToLocal(camera.position.clone());
   let tot = 0; const seglen = []; for (let j = 1; j < trailPos.length; j++) { const l = trailPos[j].p.distanceTo(trailPos[j - 1].p) / Math.max(1, trailPos[j].p.distanceTo(wpos) / 12); seglen.push(l); tot += l; }
   const step = Math.min(tot, 9) / TR_N; let j = 0, acc = 0;
@@ -432,7 +432,7 @@ function playerTarget() {
   return { pos: screenToLocal(cx, cy, dist), scale: (wr.width * worldPerPx(dist)) / CW };
 }
 function flyIn(c, first) {
-  intro.on = true; intro.t = 0; intro.card = c; intro.first = !!first; intro.spiral = false; intro.chained = false; intro.square = false;
+  intro.on = true; intro.t = 0; intro.card = c; intro.first = !!first; intro.spiral = false; intro.chained = false; intro.square = false; intro.rev = 0; intro.waiting = false;
   const u = c.card.userData; u.held = false;
   intro.from = c.card.position.clone(); intro.fromScale = Math.max(c.card.scale.x, 0.02);
   intro.fromFace = u.face.material.opacity; intro.fromEdge = u.edge.material.opacity; intro.fromStar = u.star.material.opacity; intro.fromStarS = u.star.scale.x;
@@ -441,8 +441,10 @@ function flyIn(c, first) {
     intro.from = pt.pos.clone().addScaledVector(dir, 85);   // far down in depth, near the vanishing point intro.fromScale = 0.02; intro.fromFace = 0; intro.fromEdge = 0; intro.fromStar = 0;
     intro.end = sideTarget(1);   // it winds in to where a suggested card sits, becomes a card there, then makes exactly the flight of a clicked card
     intro.spiral = true; intro.chained = false; intro.square = false;
-    trailCol.set(COL[c.audience]); trailPos.length = 0; ghHist.length = 0; ghosts.forEach((m) => { m.visible = false; });
   }
+  trailCol.set(COL[c.audience]); trailPos.length = 0; trailFree = -1; ghHist.length = 0; ghosts.forEach((m) => { m.visible = false; });
+  if (!first) { moreDone = true; $('morehint').classList.remove('on'); }   // another version has been chosen: the pointer to them is not needed again
+  if (!first) { intro.chained = true; intro.square = true; intro.fromScale = Math.max(c.card.scale.y, 0.02); intro.rev = u.rev || 0; intro.revTo = Math.round(intro.rev / (Math.PI * 2)) * Math.PI * 2; }   // a chosen light flies exactly as the first one does from beside Watch
   player.classList.add('hidden', 'pre'); $('src').classList.add('pre'); $('srchint').classList.add('pre');
   if (!first) show(c, false);
 }
@@ -457,6 +459,16 @@ const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: 
 // phones get no 3D space: just the player and the version buttons under it
 const phone = window.matchMedia && window.matchMedia('(max-width: 899px)').matches;
 if (phone) { canvas.style.display = 'none'; film.classList.add('flat'); }
+// the other opening (?space): no title screen above; the title lies over the space, the piece flies in and waits beside Watch
+const OV = document.documentElement.classList.contains('ov') && !reduce && !phone, cover = $('cover');
+if (cover && !OV) document.documentElement.classList.remove('ov');
+const ovGo = () => { if (intro.go) return; intro.go = true; cover.classList.add('gone'); };
+// the page opens on the space, with the title screen one scroll above it
+const toSpace = (smooth) => window.scrollTo({ top: window.scrollY + film.getBoundingClientRect().top, behavior: smooth ? 'smooth' : 'instant' });
+if (OV) { $('watch').addEventListener('click', ovGo); $('watch').addEventListener('pointerenter', () => { intro.hotTo = 1; }); $('watch').addEventListener('pointerleave', () => { intro.hotTo = 0; }); if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  let moved = false; ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((ev) => window.addEventListener(ev, () => { moved = true; }, { once: true, passive: true }));
+  const hold = () => { if (!moved && !intro.go) toSpace(false); };   // until the visitor moves, the page stays opened on the space
+  hold(); document.fonts.ready.then(hold); window.addEventListener('load', hold); [150, 500, 1200].forEach((ms) => setTimeout(hold, ms)); }
 
 // ---- the loop
 const clock = new THREE.Clock(); let rot = 0, introStarted = false, introDone = false;
@@ -471,10 +483,11 @@ function frame() {
   const pa = dust.attributes.position.array;
   for (let i = 0; i < NP * 3; i++) { pa[i] += dv[i] * dt; if (pa[i] > 32) pa[i] -= 64; else if (pa[i] < -32) pa[i] += 64; }
   placeCubes(t);
-  const showNear = introDone && !narrow() && !intro.on;   // the suggestions come out only once the video has landed
-  if (intro.on) intro.t += dt / (intro.spiral ? SPIRAL_S : intro.chained ? 1.8 : 2.2);
-  if (intro.on && intro.spiral && intro.t >= 1) {   // the spiral hands over to the ordinary flight, from where it is and at the size it has
-    const u = intro.card.card.userData; intro.spiral = false; intro.chained = true; intro.square = true; intro.t = 0;
+  const showNear = introDone && !intro.on;   // the suggestions come out only once the video has landed
+  if (intro.on) intro.t += dt / (intro.spiral ? (OV ? 1.1 : SPIRAL_S) : intro.chained ? 1.8 : 2.2);
+  if (OV && intro.on && intro.spiral && !intro.go && intro.t >= 1) { intro.t = 1; if (!intro.waiting) { intro.waiting = true; intro.waitT = t; cover.classList.add('ready'); } }   // it has arrived: it floats beside Watch until asked
+  if (intro.on && intro.spiral && intro.t >= 1 && !(OV && !intro.go)) {   // the spiral hands over to the ordinary flight, from where it is and at the size it has
+    const u = intro.card.card.userData; intro.spiral = false; intro.chained = true; intro.square = true; intro.t = 0; intro.revTo = Math.round((intro.rev || 0) / (Math.PI * 2)) * Math.PI * 2;
     intro.from = intro.card.card.position.clone(); intro.fromScale = intro.card.card.scale.y; intro.fromFace = 0; intro.fromEdge = 0; intro.fromStar = 0;
   }
   const facing = world.quaternion.clone().invert().multiply(camera.quaternion);
@@ -488,33 +501,43 @@ function frame() {
       const pt = playerTarget(), sm = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
       if (intro.spiral) {
         // the first flight, part one: a speck far behind the player fades in and winds toward you on a spiral, spinning, leaving a trail of light
-        const S = Math.min(1, intro.t), full = (50 * worldPerPx(SIDE_DIST)) / CW, h = full * (0.03 + 0.97 * Math.pow(sm(S / 0.85), 1.6)), wd = h * 9 / 16, grow = 0.04 + 0.96 * Math.pow(sm(S / 0.8), 1.8), vel = 3 * (1 - S) * (1 - S), I0 = grow * (REST_GLOW + 2.2 * Math.min(1, vel * 4));   // it burns brightest while it is fast and calms as it slows to a stop
+        const S = Math.min(1, intro.t), full = ((OV ? 30 : 50) * worldPerPx(SIDE_DIST)) / CW, h = full * (0.03 + 0.97 * Math.pow(sm(S / 0.85), 1.6)), wd = h * 9 / 16, grow = 0.04 + 0.96 * Math.pow(sm(S / 0.8), 1.8), vel = 3 * (1 - S) * (1 - S), I0 = grow * (REST_GLOW + 2.2 * Math.min(1, vel * 4));   // it burns brightest while it is fast and calms as it slows to a stop
         { const wr = player.getBoundingClientRect(), fr = film.getBoundingClientRect();   // where it comes to rest: left of the player, inside the visible screen
           const x = Math.max(70, wr.left - fr.left - Math.min(140, wr.left * 0.55)), vy0 = Math.max(0, -fr.top), vy1 = Math.min(fr.height, window.innerHeight - fr.top);
           intro.end = screenToLocal(x, Math.min(vy1 - 80, Math.max(vy0 + 80, wr.top - fr.top + wr.height * 0.3)), SIDE_DIST); }
+          if (OV) { const sr = $('ovslot').getBoundingClientRect(), fr = film.getBoundingClientRect(); intro.end = screenToLocal(sr.left + sr.width / 2 - fr.left, sr.top + sr.height / 2 - fr.top, SIDE_DIST); }   // in the other opening it rests in its place beside Watch
         const mv = 1 - Math.pow(1 - S, 3);   // it comes in fast and calms down as it arrives
         c.at.copy(intro.from).lerp(intro.end, mv);
         const th = mv * Math.PI * 1.1 + 2.2, dep = c.at.distanceTo(world.worldToLocal(_up.copy(camera.position))) / 12, R = 3.2 * Math.sin(Math.PI * mv) * Math.pow(dep, 0.35);   // the curve narrows with distance, so the path reads as coming out of the depth   // one wide sweeping curve, not a spiral
         _rt.set(1, 0, 0).applyQuaternion(facing); _up.set(0, 1, 0).applyQuaternion(facing);
         c.at.addScaledVector(_rt, Math.cos(th) * R * 1.5).addScaledVector(_up, Math.sin(th) * R * 0.8);
+        // while it waits it is a small light: it rises and falls, turns slowly about its upright like a revolving door, and its glow swells and fades
+        intro.hot = (intro.hot || 0) + ((intro.hotTo || 0) - (intro.hot || 0)) * Math.min(1, dt * 7); const hot = intro.waiting ? intro.hot : 0;   // pointing at Watch makes the light flare
+        if (OV) c.at.copy(intro.end);   // in the other opening it does not fly in: it comes alight in its place, one more light in the space
+        const wt = intro.waiting ? t - intro.waitT : 0, fl = Math.min(1, wt / 1.5), rv = 0.9 * (wt - (1 - Math.exp(-wt))), pulse = Math.pow(0.5 + 0.5 * Math.sin(wt * 1.5 - 1.2), 3), IW = I0 * (1 + fl * (0.9 + 1.5 * pulse)); intro.rev = rv;
+        if (fl) c.at.addScaledVector(_up, Math.sin(wt * 1.1) * worldPerPx(SIDE_DIST) * 9 * fl);
         g.position.copy(c.at); u.occ.material.opacity = 1;
         // it spins at the rate the ordinary flight starts at, so the hand-over is seamless
-        g.quaternion.copy(facing).multiply(REST_Q).multiply(_tq.setFromAxisAngle(_ta.set(0.35, 1, 0.25).normalize(), Math.PI * 48 * Math.pow(1 - S, 3)));   // spinning fast, slowing to rest just as it arrives, in the pose a clicked card starts from
+        g.quaternion.copy(facing).multiply(_tq.setFromAxisAngle(_ta.set(0, 1, 0), rv)).multiply(REST_Q).multiply(_tq.setFromAxisAngle(_ta.set(0.35, 1, 0.25).normalize(), Math.PI * (OV ? 3 : 48) * Math.pow(1 - S, 3)));   // spinning fast, slowing to rest just as it arrives, in the pose a clicked card starts from
         g.scale.set(wd, h, 1);
-        u.face.material.opacity = 0; u.tface.material.opacity = 0; u.edge.material.opacity = 0; u.star.material.opacity = 0;
-        const L = u.light.material.uniforms; L.uS.value.set(wd, h); L.uTime.value = t; L.uI.value = Math.min(1.3, I0); L.uGain.value = 1 + 2.2 * Math.min(1.6, I0); L.uFill.value = 0.4 + 0.6 * Math.min(1.5, I0); ghostsTo(g, L, t, 1);
+        u.face.material.opacity = 0; u.tface.material.opacity = 0; u.edge.material.opacity = 0;
+        { const fx = Math.min(1, fl * pulse * pulse * 1.15 + hot);   // at the height of its glow a cross of light opens out of it, as on the lights in the space, and closes again
+          u.star.position.copy(c.at); u.star.scale.setScalar(worldPerPx(SIDE_DIST) * (70 + 90 * fx + 80 * hot)); u.star.material.opacity = fx; }
+        const L = u.light.material.uniforms; L.uS.value.set(wd, h); L.uTime.value = t; L.uI.value = Math.min(1.3, IW * (1 + hot)); L.uGain.value = 1 + 2.2 * Math.min(1.6, IW) + 2.5 * hot; L.uFill.value = (0.4 + 0.6 * Math.min(1.5, IW)) * (1 + 0.8 * hot); ghostsTo(OV || intro.waiting ? null : g, L, t, OV || intro.waiting ? 0 : 1);
+        if (OV || intro.waiting) trailTo(null, 1, pt, t); else   // no trail while it comes alight or waits in place
         trailTo(c.at, 1, pt, t, h, I0 * 0.6, cornersOf(g), Math.max(0, Math.min(1, (2.69 * (1 - S) * (1 - S) - 0.15) / 0.5)));   // a soft wake of light under the copies gives the trail its body
-        u.aura.quaternion.copy(facing); setAura(u, g, Math.min(1.3, I0) * (0.6 + 1.2 * Math.min(1.3, I0)), 0.16);   // capped: past this the glow's own window shows as a square
+        u.aura.quaternion.copy(facing); setAura(u, g, Math.min(1.3, IW) * (0.6 + 1.2 * Math.min(1.3, IW)) * (1 + 0.7 * hot), 0.16);   // capped: past this the glow's own window shows as a square
         u.vis = 1; return;
       }
       const T = Math.min(1, intro.t);
       // shrink into a small square glow where it is, travel to the middle, widen to the video's shape, then fade into the title slide
       const s1 = sm(T / 0.18), a = intro.chained ? 1 - Math.pow(1 - sm((T - 0.06) / 0.42), 4) : ease(sm((T - 0.12) / 0.43)), w = ease(sm((T - 0.55) / 0.2));
       c.at.copy(intro.from).lerp(pt.pos, a); g.position.copy(c.at);
-      if (intro.chained) u.occ.material.opacity = 1 - sm((T - 0.4) / 0.1);   // no new trail on the flick; what is left of the first one keeps dying away
+      u.occ.material.opacity = 1 - sm((T - 0.4) / 0.1);   // no new trail on the flick; what is left of the first one keeps dying away
       // it tumbles on the way, a turn and a half around a tilted axis, and settles flat just as it starts to widen
       const spin = intro.chained ? Math.pow(1 - Math.min(1, T / 0.55), 3) * Math.PI * 12 : (1 - ease(sm(T / 0.58))) * Math.PI * 2, wob = Math.sin(T * 9) * 0.25 * (1 - sm(T / 0.58));
-      g.quaternion.copy(facing); if (intro.chained) g.quaternion.multiply(_rq.copy(REST_Q).slerp(_iq, ease(sm(T / 0.55))));   // the intro's lean unwinds as it flies in
+      g.quaternion.copy(facing); if (intro.chained && intro.rev) g.quaternion.multiply(_tq.setFromAxisAngle(_ta.set(0, 1, 0), intro.rev + (intro.revTo - intro.rev) * ease(sm(T / 0.5))));   // the waiting turn runs out into the flight
+      if (intro.chained) g.quaternion.multiply(_rq.copy(REST_Q).slerp(_iq, ease(sm(T / 0.55))));   // the intro's lean unwinds as it flies in
       g.quaternion.multiply(_tq.setFromAxisAngle(_ta.set(0.35 + wob, 1, 0.25).normalize(), spin));
       const h0 = Math.max(0.02, intro.fromScale), hs = pt.scale * 0.12, hm = pt.scale * 0.21, ar = intro.square ? 9 / 16 : 1 - (7 / 16) * s1;
       const hT = h0 + (hs - h0) * s1 + (hm - hs) * a, hF = hT + (pt.scale - hm) * w, wF = hT * ar + (pt.scale - hm * ar) * w;
@@ -525,7 +548,7 @@ function frame() {
       const Tw = 0.75, glare = sm((T - Tw + 0.08) / 0.1), gone = sm((T - Tw - 0.06) / (0.94 - Tw)), keep = 1 - gone, I0 = intro.chained ? REST_GLOW + (1 - REST_GLOW) * sm(T / 0.1) : sm(T / 0.12);
       const L = u.light.material.uniforms; L.uS.value.set(wF, hF); L.uTime.value = t; L.uI.value = I0 * (1 - 0.55 * gone);
       L.uGain.value = 1 + 3.2 * keep + (intro.first ? 2.4 : 1) * Math.exp(-Math.pow((T - 0.64) / 0.06, 2)); L.uFill.value = keep * (1 + 7 * glare * keep);
-      if (intro.chained) { ghostsTo(T < 0.55 ? g : null, L, t, 1 - sm((T - 0.4) / 0.15));
+      { ghostsTo(T < 0.55 ? g : null, L, t, 1 - sm((T - 0.4) / 0.15));   // every flight to the player leaves the same trail
         if (T < 0.5) trailTo(c.at, 1, pt, t, hF, I0 * 0.55 * (1 - sm((T - 0.32) / 0.18)), cornersOf(g), Math.max(0, Math.min(1, 1 - T / 0.3))); else trailTo(null, 1, pt, t); }   // the copies follow it through the flick and are gone before it widens
       u.aura.quaternion.copy(facing); setAura(u, g, I0 * keep * (1.7 + 2.5 * glare * keep), 0.16);
       u.star.position.copy(c.at); u.star.scale.setScalar(intro.fromStarS * (1 + 1.5 * sm(T / 0.15))); u.star.material.opacity = intro.fromStar * (1 - sm(T / 0.2));
@@ -549,18 +572,24 @@ function frame() {
     const out = k >= 0 && showNear;
     u.vis += ((c === cur ? 0 : 1) - u.vis) * k1(2);
     const target = out ? sideTarget(k) : c.home;
-    c.at.lerp(target, k1(out ? 1.8 : 2.2));
-    // a suggestion opens once it has nearly arrived; back in the space it closes into a star again
-    const arrive = out ? Math.max(0, 1 - c.at.distanceTo(target) / 6) : 0;
-    u.bloom += (arrive - u.bloom) * k1(3);
-    const full = (150 * worldPerPx(SIDE_DIST)) / CW * u.hs;
-    g.position.copy(c.at); g.position.y += Math.sin(t * 0.6 + u.phase) * 0.06 * u.bloom;
-    g.scale.setScalar(Math.max(0.001, full * u.bloom)); g.quaternion.copy(facing);
-    u.face.material.opacity = u.vis * Math.min(1, u.bloom * 1.4); u.tface.material.opacity = 0; u.edge.material.opacity = u.vis * u.bloom;
-    rim(u, 0.24 * (1 + 0.18 * Math.sin(t * 0.9 + u.phase) + 0.08 * Math.sin(t * 2.3 + u.phase * 2)) + 1.34 * u.glow * u.glow * (3 - 2 * u.glow));   // the rim glows only while the pointer is on the pane
-    u.star.position.copy(c.at); u.star.scale.setScalar(0.6 + 0.6 * u.bloom); u.star.material.opacity = 0.9 * u.vis * (1 - u.bloom) * (0.7 + 0.3 * Math.sin(t * 1.1 + u.phase * 3));
+    // it comes to its place from straight behind it, far off in the depth, so it only grows and brightens where it will sit
+    if (out && !u.wasOut) { const cam = world.worldToLocal(_pk.copy(camera.position)); c.at.copy(target).addScaledVector(_ta.copy(target).sub(cam).normalize(), 70); u.bloom = 1; }
+    u.wasOut = out;
+    { const kk = k1(out ? 1.8 : 2.2), cl = out ? Math.max(0, 1 - c.at.distanceTo(target) / 1.5) : 0; c.at.lerp(target, kk + (1 - kk) * cl * cl); }   // once it is close it holds its place exactly: the space keeps turning, and a light that only chases its place sits beside its name
+    { const a0 = out ? Math.max(0, Math.min(1, (1 - c.at.distanceTo(target) / 70 - 0.04) / 0.7)) : 0; u.app = out ? a0 * a0 * (3 - 2 * a0) : 0; }   // unseen at first, then fading in as it nears
+    if (!out) u.bloom += (0 - u.bloom) * k1(3);   // back in the space it closes into a star again
+    // each waits as a small light, like the one beside Watch: it rises and falls, turns slowly about its upright, and its glow swells and fades
+    const hN = (34 * worldPerPx(SIDE_DIST)) / CW * u.hs * u.bloom, wN = hN * 9 / 16; u.rev = t * 0.9 + u.phase;
+    g.position.copy(c.at); g.position.y += Math.sin(t * 1.1 + u.phase * 2) * worldPerPx(SIDE_DIST) * 7 * u.bloom;
+    g.scale.set(Math.max(0.001, wN), Math.max(0.001, hN), 1); g.quaternion.copy(facing).multiply(_tq.setFromAxisAngle(_ta.set(0, 1, 0), u.rev)).multiply(REST_Q);
+    u.face.material.opacity = 0; u.tface.material.opacity = 0; u.edge.material.opacity = 0;
+    { const IN = u.vis * u.bloom * (out ? u.app : 1) * REST_GLOW * (1.9 + 1.5 * Math.pow(0.5 + 0.5 * Math.sin(t * 1.5 + u.phase * 3), 3) + 2.2 * u.glow), L = u.light.material.uniforms;
+      L.uS.value.set(Math.max(1e-3, wN), Math.max(1e-3, hN)); L.uTime.value = t; L.uI.value = Math.min(1.3, IN);   // never a zero size: the light's shader divides by it L.uGain.value = 1 + 2.2 * Math.min(1.6, IN); L.uFill.value = IN > 0.001 ? 0.4 + 0.6 * Math.min(1.5, IN) : 0;
+      u.aura.quaternion.copy(facing); setAura(u, g, Math.min(1.3, IN) * (0.6 + 1.2 * Math.min(1.3, IN)), 0.16); }
+    { const pz = Math.pow(0.5 + 0.5 * Math.sin(t * 1.5 + u.phase * 3), 3), fx = Math.min(1, pz * pz * 1.15 + u.glow) * u.bloom * u.vis * (out ? u.app : 1);
+      u.star.position.copy(g.position); u.star.scale.setScalar((0.6 + 0.6 * u.bloom) * (1 - u.bloom) + u.bloom * worldPerPx(SIDE_DIST) * (70 + 90 * fx)); u.star.material.opacity = 0.9 * u.vis * (1 - u.bloom) * (0.7 + 0.3 * Math.sin(t * 1.1 + u.phase * 3)) + fx; }
   });
-  if (intro.on && intro.t >= 1) {
+  if (intro.on && intro.t >= 1 && !intro.spiral) {
     intro.on = false; const c = intro.card;
     if (intro.first) { show(c, false); introDone = true; }
     c.card.scale.setScalar(c.card.scale.y);   // back to uniform scale for the held pane
@@ -584,15 +613,17 @@ function frame() {
 }
 // ---- names under the four panes, and under the player for the cut that is playing
 const labs = cells.map((c) => { const d = document.createElement('div'); d.className = 'plab'; d.style.setProperty('--c', COL[c.audience]); d.innerHTML = `<em>${NAME[c.audience]}</em>${c.duration}`; $('stagewrap').appendChild(d); return d; });
+// when the first video has played to its end, an arrow points to the other versions under it, until one is chosen
+let moreDone = false; video.addEventListener('ended', () => { if (!moreDone && !phone) $('morehint').classList.add('on'); });
 const nowlab = document.createElement('div'); nowlab.className = 'plab now'; $('stagewrap').appendChild(nowlab);
 function placeLabels() {
   const fr = film.getBoundingClientRect(), wr = $('stagewrap').getBoundingClientRect();
   cells.forEach((c, i) => {
-    const u = c.card.userData, d = labs[i], o = c === cur ? 0 : Math.max(0, (u.bloom - 0.6) / 0.4);
+    const u = c.card.userData, d = labs[i], o = c === cur ? 0 : Math.max(0, (u.bloom * (u.app || 0) - 0.6) / 0.4);
     d.style.opacity = o.toFixed(2); if (o <= 0) return;
-    const p = new THREE.Vector3(0, -CH / 2, 0).applyMatrix4(c.card.matrixWorld).project(camera);
+    const p = sideTarget(near.indexOf(c) < 0 ? 0 : near.indexOf(c)).applyMatrix4(world.matrixWorld).project(camera);   // under its place in the row, steady while the light bobs and turns
     const half = d.offsetWidth / 2 + 12, px = Math.max(fr.left + half, Math.min(fr.right - half, ((p.x + 1) / 2) * fr.width + fr.left));   // kept on screen
-    d.style.left = (px - wr.left) + 'px'; d.style.top = (((1 - p.y) / 2) * fr.height + fr.top - wr.top + 10) + 'px';
+    d.style.left = (px - wr.left) + 'px'; d.style.top = (((1 - p.y) / 2) * fr.height + fr.top - wr.top + 34) + 'px';
     d.classList.toggle('hov', c === hover);
   });
   if (cur) { nowlab.style.setProperty('--c', COL[cur.audience]); nowlab.innerHTML = `MultiCut Presentation Video for <b class="f">${NAME[cur.audience]}</b><b>${cur.duration}</b>`; const hid = player.classList.contains('hidden'); nowlab.style.transition = hid ? 'none' : ''; nowlab.style.opacity = hid ? 0 : 1; }
@@ -606,34 +637,44 @@ V.audiences.forEach((a) => {
   gh += `<div class="rlab" style="--c:${COL[a]}"><i></i>${NAME[a]}</div>`;
   V.durations.forEach((d) => { const c = byKey[`${a}|${d}`]; gh += c ? `<button class="vthumb" data-key="${c.key}" style="--c:${COL[a]}"><img loading="lazy" src="${BASE + c.poster}" alt=""><span class="len">${fmt(Math.round(c.seconds))}</span></button>` : '<div></div>'; });
 });
+gh += '<div class="ghint" id="ghint"><span>Click on any of the variations to view</span><svg aria-hidden="true"><path/></svg></div>';   // a pointer to the cut that is showing, until another is chosen
 grid.innerHTML = gh;
+// the pointer stands over the cut that is showing (General, 30 s), its line running down past the column's heading to the thumbnail
+const placeGhint = () => { const h = $('ghint'), b = grid.querySelector('.vthumb[data-key="general|30 s"]') || grid.querySelector('.vthumb'); if (!h || !b) return;
+  const H = Math.max(16, b.offsetTop - 9), sv = h.querySelector('svg'); h.style.setProperty('--x', (b.offsetLeft + 2) + 'px'); h.style.setProperty('--y', (b.offsetTop - 4) + 'px');
+  sv.setAttribute('viewBox', `0 0 16 ${H}`); sv.style.height = H + 'px'; sv.querySelector('path').setAttribute('d', `M8 1V${H - 2}M2 ${H - 8}l6 6 6-6`); };
+placeGhint(); window.addEventListener('resize', placeGhint); document.fonts.ready.then(placeGhint); window.addEventListener('load', placeGhint);
 // the grid has its own player, under it
 const gv = $('gvideo'), gn = $('gname');
 const gshow = (c, play) => {
+  gv.style.setProperty('--c', c ? COL[c.audience] : '#ffffff');   // the player is edged in the colour of the cut it is showing
   if (c) { gv.src = BASE + c.file; gv.poster = BASE + c.poster; gn.innerHTML = `<i style="--c:${COL[c.audience]}"></i>${titleOf(c)}`; }
   else { gv.src = BASE + 'multicut_long_myvoice.mp4?v=31dec2'; gv.poster = BASE + 'clips/wall.jpg'; gn.innerHTML = '<i style="--c:#ffffff"></i>Full explainer'; }
   grid.querySelectorAll('.vthumb').forEach((b) => b.classList.toggle('on', !!c && b.dataset.key === c.key));
   document.querySelector('.vthumb[data-master]').classList.toggle('on', !c);
   if (play) gv.play().catch(() => {});
 };
-grid.addEventListener('click', (e) => { const b = e.target.closest('.vthumb'); if (!b) return; gshow(byKey[b.dataset.key], true); });
+grid.addEventListener('click', (e) => { const b = e.target.closest('.vthumb'); if (!b) return; $('ghint').classList.add('off'); gshow(byKey[b.dataset.key], true); });
 const ml = $('masterlen'); if (ml) ml.textContent = fmt(N.length);
-document.querySelector('.vthumb[data-master]').addEventListener('click', () => gshow(null, true));
-gshow(null, false);
+document.querySelector('.vthumb[data-master]').addEventListener('click', () => { $('ghint').classList.add('off'); gshow(null, true); });
+gshow(byKey['general|30 s'] || null, false);
 const markGrid = () => {};
 const start = (location.hash || '').slice(1).replace(/-/g, '_');
 const first = cells.find((c) => c.name === start) || byKey['general|5 min'] || cells[0];
 show(first, false);
 if (reduce || phone) { introStarted = true; introDone = true; camera.position.copy(CAM_END); }
 else {
-  player.classList.add('hidden');
-  new IntersectionObserver((es, ob) => { if (es.some((e) => e.isIntersecting)) { ob.disconnect(); introStarted = true; setTimeout(() => { const c = cur; cur = null; flyIn(c, true); }, 1400); } }, { threshold: 0.35 }).observe(film);
+  player.style.transition = 'none'; player.classList.add('hidden'); void player.offsetWidth; player.style.transition = '';   // hidden at once, not faded out: it was never meant to be seen yet
+  new IntersectionObserver((es, ob) => { if (es.some((e) => e.isIntersecting)) { ob.disconnect(); introStarted = true; setTimeout(() => { const c = cur; cur = null; flyIn(c, true); }, OV ? 250 : 1400); } }, { threshold: 0.35 }).observe(film);
 }
 window.__mc = { dbg() { return near.map((c) => ({ n: c.name, b: +c.card.userData.bloom.toFixed(2), v: +c.card.userData.vis.toFixed(2), d: +c.at.distanceTo(sideTarget(near.indexOf(c))).toFixed(2) })).concat([{ introDone, cur: cur && cur.name }]); }, nearPos() { const fr = film.getBoundingClientRect(); return near.map((c) => { const q = c.card.getWorldPosition(new THREE.Vector3()).project(camera); return { name: c.name, x: ((q.x + 1) / 2) * fr.width + fr.left, y: ((1 - q.y) / 2) * fr.height + fr.top }; }); }, get hover() { return hover && hover.name; }, get cur() { return cur && cur.name; }, get intro() { return intro.on; } };
 if (!phone) requestAnimationFrame(frame);
 // "Watch the video" lands with the player in the middle of the screen
 // (also when the page is opened at #film: the browser's own jump puts the section's top edge at the top, which sits too high)
-function centerPlayer(smooth) { const r = $('player').getBoundingClientRect(); if (!r.height) return false; window.scrollTo({ top: window.scrollY + r.top + r.height / 2 - window.innerHeight / 2, behavior: smooth && !reduce ? 'smooth' : 'instant' }); return true; }
-document.querySelector('a.down[href="#film"]')?.addEventListener('click', (e) => { if (centerPlayer(true)) { e.preventDefault(); history.replaceState(null, '', '#film'); } });
-if (OPEN_AT) { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; centerPlayer(false); document.fonts.ready.then(() => centerPlayer(false)); [150, 500, 1200].forEach((ms) => setTimeout(() => centerPlayer(false), ms)); }
+// what is centred is the whole of it: the title line over the player, the player, its timeline, and the row of other versions under it
+function centerPlayer(smooth) { const r = $('player').getBoundingClientRect(); if (!r.height) return false; const wr = $('stagewrap').getBoundingClientRect(), top = r.top - 62, bot = wr.bottom + (phone ? 12 : 150), h = bot - top;
+  window.scrollTo({ top: window.scrollY + (h > window.innerHeight - 24 ? top - 12 : top + h / 2 - window.innerHeight / 2), behavior: smooth && !reduce ? 'smooth' : 'instant' }); return true; }
+document.querySelector('a.down[href="#film"]')?.addEventListener('click', (e) => { if (OV && !intro.go) { e.preventDefault(); toSpace(true); return; } if (centerPlayer(true)) { e.preventDefault(); history.replaceState(null, '', '#film'); } });
+if (OPEN_AT && !OV) { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; centerPlayer(false); document.fonts.ready.then(() => centerPlayer(false)); [150, 500, 1200].forEach((ms) => setTimeout(() => centerPlayer(false), ms)); }
 window.addEventListener('hashchange', () => { if (location.hash === '#film') centerPlayer(true); });
+document.documentElement.classList.remove('pre3d');   // the player's first state is set; it may be drawn now
