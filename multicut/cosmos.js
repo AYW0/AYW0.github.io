@@ -253,7 +253,7 @@ function drawSrc() {
   // the hint under the timeline points at the longest chosen clip
   const hint = $('srchint'); if (hint && (cur.segments || []).length) {
     const [a, b] = cur.segments.reduce((m, sg) => (sg[1] - sg[0] > m[1] - m[0] ? sg : m)), ax = ((a + b) / 2 / N.length) * r.width, hw = hint.offsetWidth;
-    const flip = ax + hw > r.width; hint.classList.toggle('flip', flip); hint.style.left = (flip ? ax - hw : ax) + 'px';   // the leader starts at that clip and bends into the sentence
+    const flip = ax + hw > r.width; hint.classList.toggle('flip', flip); hint.style.left = Math.max(0, flip ? ax - hw : ax) + 'px';   // the leader starts at that clip and bends into the sentence
   }
   // where the cut is now, in the full video
   const st = srcTime(video.currentTime); if (st != null) { g.fillStyle = '#fff'; g.beginPath(); g.roundRect(X(st) - 1.5 * dpr, y - 4 * dpr, 3 * dpr, th + 8 * dpr, 1.5 * dpr); g.fill(); }
@@ -328,9 +328,10 @@ const narrow = () => film.getBoundingClientRect().width < 900;
 
 // ---- hover and click on the four cards
 const ray = new THREE.Raycaster(); const mouse = new THREE.Vector2(-9, -9); let hover = null, mouseIn = false;
-film.addEventListener('pointermove', (e) => { const r = film.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); mouseIn = !e.target.closest('.player'); });
+let touchy = false; window.addEventListener('pointerdown', (e) => { touchy = e.pointerType === 'touch'; }, true);
+film.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const r = film.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); mouseIn = !e.target.closest('.player'); });
 film.addEventListener('pointerleave', () => { mouseIn = false; });
-film.addEventListener('click', (e) => { if (e.target.closest('.player')) return; const r = film.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); mouseIn = true; hover = pick() || hover; if (hover) { flyIn(hover); } });
+film.addEventListener('click', (e) => { if (e.target.closest('.player')) return; const r = film.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); mouseIn = true; hover = pick() || hover; if (hover) { flyIn(hover); } if (touchy) { mouseIn = false; hover = null; } });   // a finger does not stay pointing at what it tapped
 const _pk = new THREE.Vector3();
 function pick() {
   if (!mouseIn || intro.on || !introDone) return null;
@@ -456,8 +457,8 @@ function reveal(first) {
   revealT = [setTimeout(() => player.classList.remove('pre'), at[0]), setTimeout(() => { $('src').classList.remove('pre'); drawSrc(); }, at[1]), first ? setTimeout(() => $('srchint').classList.remove('pre'), at[2]) : 0];
 }
 const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-// phones get no 3D space: just the player and the version buttons under it
-const phone = window.matchMedia && window.matchMedia('(max-width: 899px)').matches;
+// a small screen gets the plain player and version buttons only when motion is to be kept down
+const smallScr = window.matchMedia && window.matchMedia('(max-width: 899px)').matches, phone = smallScr && reduce;
 if (phone) { canvas.style.display = 'none'; film.classList.add('flat'); }
 // the other opening (?space): no title screen above; the title lies over the space, the piece flies in and waits beside Watch
 const OV = document.documentElement.classList.contains('ov') && !reduce && !phone, cover = $('cover');

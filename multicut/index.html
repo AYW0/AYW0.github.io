@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap">
   <script>/* the page opens on the space, with the title over it and the title screen one scroll above */
-  if (matchMedia('(min-width: 900px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('ov');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('ov');
   /* until the page's script has set the player's first state, keep it undrawn, so it never shows and then vanishes */
-  if (matchMedia('(min-width: 900px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('pre3d'); setTimeout(function () { document.documentElement.classList.remove('pre3d'); }, 6000); }</script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('pre3d'); setTimeout(function () { document.documentElement.classList.remove('pre3d'); }, 6000); }</script>
   <style>
     /* cinematic product page: the wall of outputs runs behind the title, glass over black, one violet */
     :root { color-scheme: dark; --bg: #050508; --ink: #f5f4fb; --muted: #9b9bb3; --violet: #a78bfa; --violet2: #7c5cf0; --violet3: #5b3fd0;
@@ -89,6 +89,11 @@
     .cover .go button svg { width: 18px; height: 18px; fill: var(--violet); filter: drop-shadow(0 0 8px var(--violet)); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
     .cover .go button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--violet) 30%, #fff 50%, var(--violet) 70%, transparent); opacity: 0.7; transform: scaleX(0.6); transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease; }
     .cover .go button:hover { text-shadow: 0 0 26px rgba(167,139,250,0.95), 0 0 60px rgba(167,139,250,0.5); } .cover .go button:hover::after { transform: none; opacity: 1; } .cover .go button:hover svg { transform: translateX(3px); }
+    /* small screens: the same opening, sized to the screen */
+    @media (max-width: 899px) { html.ov .film { min-height: 100svh; padding: max(96px, calc(50svh - 90px - (100vw - 44px) * 0.28125)) 0 340px; } html.ov .film::before { height: 90px; } html.ov .film::after { height: 170px; }
+      html.ov .cover { height: 100svh; padding: 0 20px; } .cover h1 { font-size: clamp(44px, 14vw, 64px); } .cover p { font-size: 16px; line-height: 1.35; } .cover .authors { margin-top: 18px; font-size: 13.5px; line-height: 1.45; } .cover .affil { font-size: 12px; }
+      .cover .logos { gap: 14px; margin-top: 16px; } .cover .logos img { height: 21px; } .cover .logos img.hcii { height: 31px; } .cover .logos img.chi { height: 33px; margin-left: 2px; } .cover .go { margin-top: 36px; }
+      .plab:not(.now) { font-size: 13px; gap: 4px; } .plab:not(.now) em { width: 70px; white-space: normal; text-align: center; font-size: 8px; line-height: 1.25; letter-spacing: 0.04em; } .film .plab.now { font-size: 18px; white-space: normal; width: calc(100vw - 44px); justify-content: center; flex-wrap: wrap; text-align: center; } .film .srchint { width: min(290px, 100%); white-space: normal; line-height: 1.35; font-size: 12.5px; align-items: flex-start; } }
     .film .stagewrap { position: relative; z-index: 2; width: min(1000px, 100vw - 44px); margin: 0 auto; }
     @media (min-width: 900px) { .film .stagewrap { width: min(1000px, 100vw - 44px, max(560px, (100vh - 270px) * 16 / 9)); } }   /* never so tall that the title line above and the row of versions below fall out of the window */
     .player.hidden { opacity: 0; } .player { transition: opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1); }
@@ -148,7 +153,7 @@
     .sugg { display: none; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
     .sugg button { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: var(--glass); border: 1px solid var(--edge2); font-family: var(--display); font-size: 12px; font-weight: 700; }
     .sugg button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
-    @media (max-width: 899px) { .sugg { display: flex; } }
+    @media (max-width: 899px) { .film.flat .sugg { display: flex; } }
     @media (max-width: 899px) { .film.flat { padding: 28px 0 40px; } .film.flat::before, .film.flat::after { display: none; } .sugg { margin-top: 18px; gap: 10px; } .sugg button { padding: 10px 14px; font-size: 14px; } }   /* phones: a plain player and a few versions to choose from */
     /* the variations at the bottom: the full explainer, MultiCut, and every cut it produced */
     .flow { margin-top: 120px; }
@@ -302,6 +307,6 @@
   </section>
 </main>
 <script>(function(){var s=document.getElementById("ttlstage");function f(){var w=innerWidth,hh=innerHeight,n=w<760;s.classList.toggle("narrow",n);s.style.setProperty("--s",(n?w/560:Math.min(w/960,hh/540)).toFixed(4));}f();addEventListener("resize",f);})();</script>
-<script type="module" src="cosmos.js?v=134"></script>
+<script type="module" src="cosmos.js?v=136"></script>
 </body>
 </html>
