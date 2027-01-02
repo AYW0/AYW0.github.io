@@ -557,7 +557,7 @@ function frame() {
       u.star.position.copy(c.at); u.star.scale.setScalar(intro.fromStarS * (1 + 1.5 * sm(T / 0.15))); u.star.material.opacity = intro.fromStar * (1 - sm(T / 0.2));
       u.vis = 1; return;
     }
-    if (u.held) {
+    if (u.held) { u.app = 0; u.wasOut = false;   // while it is in the player it has no place in the row, and no name there
       // the playing cut's pane stays behind the player, a little inside its edges, so only its rim's glow spills out around the player;
       // when another cut is chosen it dims away and the cut returns to the space as a star
       u.hold += ((c === cur ? 1 : 0) - u.hold) * k1(c === cur ? 1.6 : 3);
