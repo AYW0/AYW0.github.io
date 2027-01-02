@@ -9,6 +9,7 @@ import { OutputPass } from './vendor/jsm/postprocessing/OutputPass.js';
 
 const BASE = '/multicut/walkthrough/';
 const $ = (id) => document.getElementById(id);
+const OPEN_AT = location.hash;   // read before the page rewrites the hash to the cut's name
 const fmt = (s) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, '0')}`;
 const [V, N, F] = await Promise.all(['variations.json', 'v3dub.json', 'focus.json'].map((f) => fetch(BASE + f + (f === 'focus.json' ? '?v=4' : '')).then((r) => r.json())));
 const COL = { general: '#a78bfa', math: '#38bdf8', evaluation: '#fbbf24', demos: '#f472b6' };
@@ -92,7 +93,7 @@ function placeCubes(t) { _wq.copy(world.quaternion).invert().multiply(camera.qua
     { const sw = 0.5 + 0.5 * Math.sin(t * (0.12 + 0.18 * cw[i].z * cw[i].z + 0.08 * cs[i]) + ph * 2.3), br = 0.15 + 0.85 * sw * sw * (3 - 2 * sw) + 1.6 * Math.pow(Math.max(0, Math.sin(t * 0.09 * cs[i] + ph * 3.1)), 10);   // each one swells and dims slowly over several seconds, and now and then flares   // each one breathes slowly and now and then catches the light
       _p.set(dp[3 * i], dp[3 * i + 1], dp[3 * i + 2]); const dist = _wp.copy(_p).applyMatrix4(world.matrixWorld).distanceTo(camera.position), near = Math.max(0, Math.min(1, (36 - dist) / 20));
       const L = br * lumI[i], on = Math.max(0, Math.min(1, (L - 0.25) / 0.9)), on2 = on * on * (3 - 2 * on);   // a square that is not lit all but disappears: dim, grey
-      cubes.setColorAt(i, _cc.copy(PAL[i % PAL.length]).lerp(GREY, 1 - on2).multiplyScalar(L * near * near * (0.08 + 0.92 * on2))); glows.setColorAt(i, _cc.copy(PAL[i % PAL.length]).multiplyScalar(L * (lumI[i] > 1.5 ? 0.7 : 0.4) * (0.12 + 0.88 * on2)));
+      cubes.setColorAt(i, _cc.copy(PAL[i % PAL.length]).lerp(GREY, 1 - on2).multiplyScalar(L * near * near * (0.08 + 0.92 * on2) * Math.max(0, Math.min(1, (dist - 4) / 8)))); glows.setColorAt(i, _cc.copy(PAL[i % PAL.length]).multiplyScalar(L * (lumI[i] > 1.5 ? 0.7 : 0.4) * (0.12 + 0.88 * on2) * Math.max(0, Math.min(1, (dist - 4) / 8))));   // one drifting right past the camera fades instead of flaring across the screen
       _s.setScalar(cs[i] * (0.7 + 0.35 * lumI[i])); _q.setFromAxisAngle(_zax, ph * 1.3 + t * 0.04 * cw[i].y).premultiply(_wq); glows.setMatrixAt(i, _m.compose(_p, _q, _s)); }   // each light's streaks sit at its own angle and turn very slowly   // each square rocks and turns but never goes edge-on, so none becomes a sliver
     // each keeps its own lean, so none ever faces you flat or turns edge-on; each turns and rocks at its own speed
     _e.set(cb[i] + Math.sin(t * 0.4 * cs[i] * rr[i] + ph) * 0.45, cb[NP + i] + Math.sin(t * 0.33 * cs[i] * rr[i] + ph * 1.7) * 0.45, t * (0.1 + 1.1 * Math.abs(cw[i].x)) * rr[i] * Math.sign(cw[i].x) + ph); _q.setFromEuler(_e).premultiply(_wq); _p.set(dp[3 * i], dp[3 * i + 1], dp[3 * i + 2]); _s.setScalar(cs[i]); cubes.setMatrixAt(i, _m.compose(_p, _q, _s)); } cubes.instanceMatrix.needsUpdate = true; cubes.instanceColor.needsUpdate = true; glows.instanceMatrix.needsUpdate = true; glows.instanceColor.needsUpdate = true; }
@@ -165,6 +166,8 @@ cells.forEach((c) => {
   const face = new THREE.Mesh(new THREE.PlaneGeometry(CW, CH), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
   const tface = new THREE.Mesh(new THREE.PlaneGeometry(CW, CH), new THREE.MeshBasicMaterial({ map: titleTex, alphaMap: roundA, transparent: true, opacity: 0, depthWrite: false }));
   tface.position.z = 0.003;
+  // a dark pane the shape of the piece, so the piece hides the tail behind it
+  const occ = new THREE.Mesh(new THREE.PlaneGeometry(CW, CH), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide })); occ.scale.setScalar(0.985); occ.position.z = -0.002; occ.renderOrder = -2;
   const light = new THREE.Mesh(new THREE.PlaneGeometry(CW * 2, CH * 2), new THREE.ShaderMaterial({ vertexShader: LIGHT_VS, fragmentShader: LIGHT_FS, side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
     uniforms: { uColor: { value: col.clone() }, uS: { value: new THREE.Vector2(1, 1) }, uI: { value: 0 }, uFill: { value: 0 }, uTime: { value: 0 }, uEdge: { value: 1 }, uHalo: { value: 0 }, uGain: { value: 1 } } }));
   light.position.z = 0.006; light.renderOrder = 5;   // drawn over the pane, so its glare can hide the title slide coming in
@@ -172,14 +175,14 @@ cells.forEach((c) => {
   const aura = new THREE.Mesh(light.geometry, new THREE.ShaderMaterial({ vertexShader: LIGHT_VS, fragmentShader: AURA_FS, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, toneMapped: false,
     uniforms: { uColor: { value: col.clone() }, uP: { value: [new THREE.Vector2(), new THREE.Vector2(), new THREE.Vector2(), new THREE.Vector2()] }, uI: { value: 0 }, uR: { value: 10 } } }));
   aura.renderOrder = -1; world.add(aura);
-  g.add(light, halo, face, tface); g.scale.setScalar(0.001);
-  g.position.copy(c.pos); g.userData = { c, col, base: 0.001, phase: Math.random() * 6.28, face, edge: halo, tface, light, aura, star, bloom: 0, glow: 0, hs: 1, vis: 1, held: false, hold: 0 };
+  g.add(light, halo, face, tface, occ); g.scale.setScalar(0.001);
+  g.position.copy(c.pos); g.userData = { c, col, base: 0.001, phase: Math.random() * 6.28, face, edge: halo, tface, occ, light, aura, star, bloom: 0, glow: 0, hs: 1, vis: 1, held: false, hold: 0 };
   c.card = g; c.home = c.pos.clone(); c.at = c.pos.clone(); world.add(g);
 });
 // bloom: only the brightest things (stars, rims, the travelling star) glow; the posters stay crisp
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 1.0, 0.6, 1.0); composer.addPass(bloom);
+const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 1.0, 0.38, 1.0); composer.addPass(bloom);
 // a wide soft knee: the glow grows in proportion to the rim's brightness instead of switching on at the threshold
 bloom.highPassUniforms['smoothWidth'].value = 1.8;
 composer.addPass(new OutputPass());
@@ -340,8 +343,88 @@ function pick() {
 // ---- the intro, and the same flight whenever a card is chosen: the card flies to the player and becomes the video
 const _tq = new THREE.Quaternion(), _ta = new THREE.Vector3(), _rt = new THREE.Vector3(), _up = new THREE.Vector3();
 // a comet tail of light behind the first flight
-const trail = Array.from({ length: 110 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); world.add(s); return s; });
-const trailPos = [];
+// the tail is a ribbon of fine streaks of light, as wide as the piece where it leaves it and drawn out to a point
+const TR_N = 220, trailGeo = new THREE.BufferGeometry();
+{ const u = new Float32Array(TR_N * 2), idx = []; for (let i = 0; i < TR_N; i++) { u[i * 2] = 0; u[i * 2 + 1] = 1; if (i < TR_N - 1) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); }
+  trailGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(TR_N * 6), 3)); trailGeo.setAttribute('aU', new THREE.BufferAttribute(u, 1));
+  trailGeo.setAttribute('aA', new THREE.BufferAttribute(new Float32Array(TR_N * 2), 1)); trailGeo.setAttribute('aB', new THREE.BufferAttribute(new Float32Array(TR_N * 2), 1)); trailGeo.setAttribute('aK', new THREE.BufferAttribute(new Float32Array(TR_N * 2), 1)); trailGeo.setAttribute('aL', new THREE.BufferAttribute(new Float32Array(TR_N * 2), 1)); trailGeo.setAttribute('aD', new THREE.BufferAttribute(new Float32Array(TR_N * 2), 1)); trailGeo.setIndex(idx); }
+const trailMesh = new THREE.Mesh(trailGeo, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, toneMapped: false, uniforms: { uColor: { value: new THREE.Color() }, uTime: { value: 0 } },
+  vertexShader: `attribute float aU; attribute float aA; attribute float aB; attribute float aK; attribute float aL; attribute float aD; varying float vU; varying float vA; varying float vB; varying float vK; varying float vL; varying float vD;
+    void main(){ vU = aU; vA = aA; vB = aB; vK = aK; vL = aL; vD = aD; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `uniform vec3 uColor; uniform float uTime; varying float vU; varying float vA; varying float vB; varying float vK; varying float vL; varying float vD;
+    float h2(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
+    float fbm(vec2 p){ return vn(p) * 0.55 + vn(p * 2.03 + 7.1) * 0.3 + vn(p * 4.1 + 3.7) * 0.15; }
+    void main(){ float x = vU, px = fwidth(x), c = abs(x - 0.5) * 2.0, d1 = 1.0 - vK;
+      float edge = smoothstep(0.0, 0.05 + px, x) * smoothstep(1.0, 0.95 - px, x);
+      // the light is laid down along the path and stays where it was left: a soft body, with fine filaments flowing through it
+      float body = pow(max(0.0, 1.0 - c * c), 1.4);
+      float n1 = fbm(vec2(x * 7.0, vD * 0.55)), n2 = fbm(vec2(x * 17.0 + 3.0, vD * 0.9 + 11.0));
+      float fine = smoothstep(0.14, 0.035, px);   // only where the ribbon is wide enough to hold them
+      float fil = (pow(1.0 - abs(2.0 * n1 - 1.0), 5.0) * 0.9 + pow(1.0 - abs(2.0 * n2 - 1.0), 7.0) * 0.55) * fine;
+      float rim = (exp(-pow((x - 0.035) / max(0.022, px), 2.0)) + exp(-pow((x - 0.965) / max(0.022, px), 2.0))) * 0.7;   // the piece's edges draw the brightest lines
+      float glow = body * (0.16 + 0.24 * fbm(vec2(x * 2.5, vD * 0.35)) + 0.3 * (1.0 - fine));
+      // waves of light leave the piece and run back along the tail, each one weaker the farther it has gone
+      float wave = pow(0.5 + 0.5 * sin(6.2832 * (d1 * 2.5 - uTime * 1.3)), 5.0) * vK * vK * vK;
+      float I = min(1.7, (glow + (fil * (0.45 + 0.55 * body) + rim * fine) * (0.35 + 0.65 * vL) * 0.8) * (1.0 + 0.7 * wave) * (1.0 + 0.6 * vK * vK * vK * vK));
+      // old light does not switch off: it thins into wisps that dim and drift apart
+      float thr = 1.0 - vL, er = fbm(vec2(x * 3.5, vD * 1.1 + 5.0)) * 0.7 + fil * 0.3;
+      float dis = clamp((er + 0.45 - thr * 1.5) / 0.45, 0.0, 1.0) * pow(vL, 0.8);
+      vec3 col = uColor * I + vec3(1.0) * I * I * 0.22;
+      gl_FragColor = vec4(col * vB, vA * edge * dis); }` }));
+trailMesh.frustumCulled = false; trailMesh.renderOrder = -3; world.add(trailMesh);
+const _ea = [0, 0], _eb = [0, 0], _tp = new THREE.Vector3(), _tt = new THREE.Vector3(), _tn = new THREE.Vector3(1, 0, 0), _tv = new THREE.Vector3();
+let trailFree = -1; const trailPos = [], trailCol = new THREE.Color(), _white = new THREE.Color(1, 1, 1);
+// it comes to rest leaning back into the depth and turned on its corner, so it reads as a diamond, never flat to the viewer
+const REST_Q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.95, 0.35, Math.PI / 4)), _rq = new THREE.Quaternion(), _iq = new THREE.Quaternion();
+const REST_GLOW = 0.55;   // how bright the intro piece is while it pauses before the flick
+const SPIRAL_S = 2.8, CHAIN_SPIN = Math.PI * 2, SPIN_RATE = CHAIN_SPIN * 3 / (0.58 * 2.2);   // first flight: spiral seconds; the spin it hands over with
+// the tail is a continuous streak: its lights are spaced evenly along the path flown, up to a fixed length on screen
+// the trail: copies of the piece itself, each flying the very same motion a moment later and each fainter than the one before
+const GH_N = 32, GH_GAP = 0.015, ghHist = [];
+const cornersOf = (g) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => new THREE.Vector3(x * g.scale.x * CW / 2, y * g.scale.y * CH / 2, 0).applyQuaternion(g.quaternion));
+const ghosts = Array.from({ length: GH_N }, (_, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(CW * 2, CH * 2), new THREE.ShaderMaterial({ vertexShader: LIGHT_VS, fragmentShader: LIGHT_FS, side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+  uniforms: { uColor: { value: new THREE.Color() }, uS: { value: new THREE.Vector2(1, 1) }, uI: { value: 0 }, uFill: { value: 0 }, uTime: { value: 0 }, uEdge: { value: 1 }, uHalo: { value: 0 }, uGain: { value: 1 } } }));
+  m.visible = false; m.frustumCulled = false; m.renderOrder = -3 - i * 0.01; world.add(m); return m; });
+function ghostsTo(g, L, t, keep) {
+  if (g) { ghHist.unshift({ p: g.position.clone(), q: g.quaternion.clone(), sx: g.scale.x, sy: g.scale.y, I: L.uI.value, F: L.uFill.value, G: L.uGain.value, E: L.uEdge.value, tm: t }); if (ghHist.length > 120) ghHist.pop(); }
+  const hd = ghHist[0]; if (!hd) return;
+  ghosts.forEach((m, i) => { const at = t - (i + 1) * GH_GAP; let j = 0; while (j < ghHist.length - 1 && ghHist[j + 1].tm > at) j++;
+    const A = ghHist[j], B = ghHist[j + 1]; if (!B || keep <= 0) { m.visible = false; return; }
+    const f = Math.max(0, Math.min(1, (A.tm - at) / Math.max(1e-4, A.tm - B.tm))), k = 1 - (i + 1) / (GH_N + 1);
+    m.position.copy(A.p).lerp(B.p, f); m.quaternion.copy(A.q).slerp(B.q, f); const sx = A.sx + (B.sx - A.sx) * f, sy = A.sy + (B.sy - A.sy) * f; m.scale.set(sx, sy, 1);
+    // a copy shows only once it has come clear of the piece, so as the piece slows they slip back into it and are gone
+    const sep = m.position.distanceTo(hd.p) / Math.max(1e-4, hd.sy * CH), out = Math.max(0, Math.min(1, (sep - 0.1) / 0.35)), wgt = Math.pow(k, 1.05) * out * keep;
+    const U = m.material.uniforms; U.uColor.value.copy(trailCol); U.uS.value.set(sx, sy); U.uTime.value = at; U.uEdge.value = A.E;
+    U.uI.value = (A.I + (B.I - A.I) * f) * wgt; U.uFill.value = (A.F + (B.F - A.F) * f) * wgt * 0.55; U.uGain.value = (1 + ((A.G + (B.G - A.G) * f) - 1) * wgt) * 1.5;   // the rim stays crisp and bright so each copy's shape reads, the inside lighter so they do not pile into a blur
+    m.visible = wgt > 0.003; });
+}
+function trailTo(p, fade, pt, t, size, bright, corners, mix) {
+  // each point of the tail remembers how big and bright the head was when it passed, so the tail grows and brightens with it
+  if (p) { const q = trailPos[0]; trailPos.unshift({ p: p.clone(), s: size, b: bright, tm: t, c: corners, m: mix, d: q ? q.d + q.p.distanceTo(p) / Math.max(0.05, size * CH) * 0.5 : 0 }); }   // d: how far along the path, counted in widths of the piece, so the light's grain keeps its proportions as the piece grows if (!trailPos.length) return; if (trailPos.length > 300) trailPos.pop();
+  const wpos = world.worldToLocal(camera.position.clone());
+  let tot = 0; const seglen = []; for (let j = 1; j < trailPos.length; j++) { const l = trailPos[j].p.distanceTo(trailPos[j - 1].p) / Math.max(1, trailPos[j].p.distanceTo(wpos) / 12); seglen.push(l); tot += l; }
+  const step = Math.min(tot, 9) / TR_N; let j = 0, acc = 0;
+  // once the piece has flown off, the end it left from is open: it draws in to a point and dims, the way the far end does
+  if (p) trailFree = -1; else if (trailFree < 0) trailFree = t;
+  const hd = trailPos[0], hs = hd.s * CH / Math.max(1, hd.p.distanceTo(wpos) / 12), hl = p ? 0 : hs * (0.5 + 5 * (t - trailFree));
+  const P = trailGeo.attributes.position, AA = trailGeo.attributes.aA, AB = trailGeo.attributes.aB, AK = trailGeo.attributes.aK, AL = trailGeo.attributes.aL, AD = trailGeo.attributes.aD; trailMesh.material.uniforms.uColor.value.copy(trailCol); trailMesh.material.uniforms.uTime.value = t;
+  // how far the piece reaches to either side of the path as you see it, so the tail leaves from its very edges
+  const ext = (Q, out) => { const d = 0.5 * Q.s * CH; let lo = 1e9, hi = -1e9; for (const o of Q.c) { const v = o.dot(_tn); if (v < lo) lo = v; if (v > hi) hi = v; } out[0] = lo + (-d - lo) * Q.m; out[1] = hi + (d - hi) * Q.m; };
+  for (let i = 0; i < TR_N; i++) { const want = i * step; while (j < seglen.length && acc + seglen[j] < want) { acc += seglen[j]; j++; }
+    if (j >= seglen.length) { P.setXYZ(i * 2, _tp.x, _tp.y, _tp.z); P.setXYZ(i * 2 + 1, _tp.x, _tp.y, _tp.z); AA.setX(i * 2, 0); AA.setX(i * 2 + 1, 0); continue; }
+    const f = seglen[j] ? (want - acc) / seglen[j] : 0, A = trailPos[j], B = trailPos[j + 1], k = 1 - i / TR_N;
+    _tp.copy(A.p).lerp(B.p, f);
+    // across the path as you see it, so the ribbon always shows its full width
+    { let j2 = j, a2 = acc; const w2 = want + Math.max(step * 3, 0.05); while (j2 < seglen.length - 1 && a2 + seglen[j2] < w2) { a2 += seglen[j2]; j2++; } const f2 = seglen[j2] ? Math.min(1, (w2 - a2) / seglen[j2]) : 0; _tt.copy(trailPos[j2].p).lerp(trailPos[j2 + 1].p, f2).sub(_tp).negate(); }   // the direction of the path over a short stretch, so it stays steady where the piece is barely moving
+    if (_tt.lengthSq() > 1e-12) { _tv.copy(_tp).sub(wpos); _tt.cross(_tv); if (_tt.lengthSq() > 1e-12) { _tt.normalize(); if (_tt.dot(_tn) < 0) _tt.negate(); _tn.copy(_tt); } }
+    // each bit of light lives a set time, so the tail goes out in order, from its far end to the piece
+    const sz = A.s + (B.s - A.s) * f, age = t - (A.tm + (B.tm - A.tm) * f), lf = Math.max(0, Math.min(1, (age - 0.2) / 1.4)), life = 1 - lf, br = Math.min(1.25, Math.min(A.b + (B.b - A.b) * f, hd.b) * 1.2 * (0.5 + 0.5 * Math.min(1, hd.b)));   // never brighter than the piece is now: as the piece calms, the light it left calms with it
+    ext(A, _ea); ext(B, _eb); const tp = Math.pow(k, 0.75) * (1 + 0.45 * lf), dd = A.d + (B.d - A.d) * f, hx = hl ? Math.min(1, want / hl) : 1, hc = hx * hx * (3 - 2 * hx), lo = (_ea[0] + (_eb[0] - _ea[0]) * f) * tp, hi = (_ea[1] + (_eb[1] - _ea[1]) * f) * tp, al = Math.pow(k, 1.1) * fade * Math.min(1, br * 2) * hc, hw = 0.25 + 0.75 * hc;
+    { const l2 = lo * hw, h2 = hi * hw; P.setXYZ(i * 2, _tp.x + _tn.x * l2, _tp.y + _tn.y * l2, _tp.z + _tn.z * l2); P.setXYZ(i * 2 + 1, _tp.x + _tn.x * h2, _tp.y + _tn.y * h2, _tp.z + _tn.z * h2); } AK.setX(i * 2, k); AK.setX(i * 2 + 1, k); AL.setX(i * 2, life); AL.setX(i * 2 + 1, life); AD.setX(i * 2, dd); AD.setX(i * 2 + 1, dd);
+    AA.setX(i * 2, al); AA.setX(i * 2 + 1, al); AB.setX(i * 2, br); AB.setX(i * 2 + 1, br); }
+  P.needsUpdate = true; AA.needsUpdate = true; AB.needsUpdate = true; AK.needsUpdate = true; AL.needsUpdate = true; AD.needsUpdate = true;
+}
 const intro = { on: false, t: 0, card: null, from: null, fromScale: 1, target: null };
 function playerTarget() {
   const wr = $('player').getBoundingClientRect(), fr = film.getBoundingClientRect(), dist = 12;
@@ -349,14 +432,16 @@ function playerTarget() {
   return { pos: screenToLocal(cx, cy, dist), scale: (wr.width * worldPerPx(dist)) / CW };
 }
 function flyIn(c, first) {
-  intro.on = true; intro.t = 0; intro.card = c; intro.first = !!first;
+  intro.on = true; intro.t = 0; intro.card = c; intro.first = !!first; intro.spiral = false; intro.chained = false; intro.square = false;
   const u = c.card.userData; u.held = false;
   intro.from = c.card.position.clone(); intro.fromScale = Math.max(c.card.scale.x, 0.02);
   intro.fromFace = u.face.material.opacity; intro.fromEdge = u.edge.material.opacity; intro.fromStar = u.star.material.opacity; intro.fromStarS = u.star.scale.x;
   if (first) {   // the first one comes from far away: a speck deep behind the player that spirals out toward you
     const pt = playerTarget(), cam = world.worldToLocal(camera.position.clone()), dir = pt.pos.clone().sub(cam).normalize();
-    intro.from = pt.pos.clone().addScaledVector(dir, 38); intro.fromScale = 0.02; intro.fromFace = 0; intro.fromEdge = 0; intro.fromStar = 0;
-    trail.forEach((s) => { s.material.color.set(COL[c.audience]); }); trailPos.length = 0;
+    intro.from = pt.pos.clone().addScaledVector(dir, 85);   // far down in depth, near the vanishing point intro.fromScale = 0.02; intro.fromFace = 0; intro.fromEdge = 0; intro.fromStar = 0;
+    intro.end = sideTarget(1);   // it winds in to where a suggested card sits, becomes a card there, then makes exactly the flight of a clicked card
+    intro.spiral = true; intro.chained = false; intro.square = false;
+    trailCol.set(COL[c.audience]); trailPos.length = 0; ghHist.length = 0; ghosts.forEach((m) => { m.visible = false; });
   }
   player.classList.add('hidden', 'pre'); $('src').classList.add('pre'); $('srchint').classList.add('pre');
   if (!first) show(c, false);
@@ -387,47 +472,62 @@ function frame() {
   for (let i = 0; i < NP * 3; i++) { pa[i] += dv[i] * dt; if (pa[i] > 32) pa[i] -= 64; else if (pa[i] < -32) pa[i] += 64; }
   placeCubes(t);
   const showNear = introDone && !narrow() && !intro.on;   // the suggestions come out only once the video has landed
-  if (intro.on) intro.t += dt / (intro.first ? 4.4 : 2.2);
+  if (intro.on) intro.t += dt / (intro.spiral ? SPIRAL_S : intro.chained ? 1.8 : 2.2);
+  if (intro.on && intro.spiral && intro.t >= 1) {   // the spiral hands over to the ordinary flight, from where it is and at the size it has
+    const u = intro.card.card.userData; intro.spiral = false; intro.chained = true; intro.square = true; intro.t = 0;
+    intro.from = intro.card.card.position.clone(); intro.fromScale = intro.card.card.scale.y; intro.fromFace = 0; intro.fromEdge = 0; intro.fromStar = 0;
+  }
   const facing = world.quaternion.clone().invert().multiply(camera.quaternion);
   const k1 = (r) => 1 - Math.exp(-dt * r);   // frame-rate independent easing toward a target
   cells.forEach((c) => {
     const g = c.card, u = g.userData, k = near.indexOf(c), fly = intro.on && intro.card === c;
     u.glow += ((c === hover && !fly ? 1 : 0) - u.glow) * k1(5.5);
     u.hs += ((c === hover ? 1.08 : 1) - u.hs) * k1(5);
+    u.occ.material.opacity = 0;
     if (fly) {
-      const pt = playerTarget(), T = Math.min(1, intro.t), sm = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-      // shrink into a small square glow where it is, travel to the middle, widen to the video's shape, then fade into the title slide
-      const s1 = sm(T / 0.18), a = intro.first ? sm((T - 0.02) / 0.62) : ease(sm((T - 0.12) / 0.43)), w = intro.first ? ease(sm((T - 0.6) / 0.14)) : ease(sm((T - 0.55) / 0.2)), f = intro.first ? sm((T - 0.74) / 0.26) : sm((T - 0.72) / 0.28);
-      c.at.copy(intro.from).lerp(pt.pos, a);
-      if (intro.first) {   // it winds in on a widening-then-closing spiral across the screen, two and a half turns, leaving a trail of light
-        const th = a * Math.PI * 5 + 0.6, dep = c.at.distanceTo(world.worldToLocal(_up.copy(camera.position))) / 12, R = 5.5 * Math.sin(Math.PI * Math.min(1, a * 1.05)) * dep;   // a spiral that stays wide on screen even while it is far away
+      const pt = playerTarget(), sm = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+      if (intro.spiral) {
+        // the first flight, part one: a speck far behind the player fades in and winds toward you on a spiral, spinning, leaving a trail of light
+        const S = Math.min(1, intro.t), full = (50 * worldPerPx(SIDE_DIST)) / CW, h = full * (0.03 + 0.97 * Math.pow(sm(S / 0.85), 1.6)), wd = h * 9 / 16, grow = 0.04 + 0.96 * Math.pow(sm(S / 0.8), 1.8), vel = 3 * (1 - S) * (1 - S), I0 = grow * (REST_GLOW + 2.2 * Math.min(1, vel * 4));   // it burns brightest while it is fast and calms as it slows to a stop
+        { const wr = player.getBoundingClientRect(), fr = film.getBoundingClientRect();   // where it comes to rest: left of the player, inside the visible screen
+          const x = Math.max(70, wr.left - fr.left - Math.min(140, wr.left * 0.55)), vy0 = Math.max(0, -fr.top), vy1 = Math.min(fr.height, window.innerHeight - fr.top);
+          intro.end = screenToLocal(x, Math.min(vy1 - 80, Math.max(vy0 + 80, wr.top - fr.top + wr.height * 0.3)), SIDE_DIST); }
+        const mv = 1 - Math.pow(1 - S, 3);   // it comes in fast and calms down as it arrives
+        c.at.copy(intro.from).lerp(intro.end, mv);
+        const th = mv * Math.PI * 1.1 + 2.2, dep = c.at.distanceTo(world.worldToLocal(_up.copy(camera.position))) / 12, R = 3.2 * Math.sin(Math.PI * mv) * Math.pow(dep, 0.35);   // the curve narrows with distance, so the path reads as coming out of the depth   // one wide sweeping curve, not a spiral
         _rt.set(1, 0, 0).applyQuaternion(facing); _up.set(0, 1, 0).applyQuaternion(facing);
         c.at.addScaledVector(_rt, Math.cos(th) * R * 1.5).addScaledVector(_up, Math.sin(th) * R * 0.8);
-        trailPos.unshift(c.at.clone()); const _wpos = world.worldToLocal(_up.copy(camera.position)).clone(); if (trailPos.length > 300) trailPos.pop();
-        const fade = 1 - sm((a - 0.8) / 0.18);
-        // the tail is a continuous streak: its lights are spaced evenly along the path it has flown, up to a fixed length on screen
-        let tot = 0; const seglen = []; for (let j = 1; j < trailPos.length; j++) { const l = trailPos[j].distanceTo(trailPos[j - 1]) / Math.max(1, trailPos[j].distanceTo(_wpos) / 12); seglen.push(l); tot += l; }
-        const tl = Math.min(tot, 9), step = tl / trail.length; let j = 0, acc = 0;
-        trail.forEach((s, i) => { const want = i * step; while (j < seglen.length && acc + seglen[j] < want) { acc += seglen[j]; j++; }
-          if (j >= seglen.length || !trailPos.length) { s.material.opacity = 0; return; }
-          const q = _cv.copy(trailPos[j]).lerp(trailPos[j + 1], seglen[j] ? (want - acc) / seglen[j] : 0), k = 1 - i / trail.length;
-          s.position.copy(q); s.scale.setScalar((0.35 + 0.25 * pt.scale) * (0.3 + 0.7 * k) * (0.7 + 0.3 * Math.sin(t * 20 + i)) * Math.max(1, q.distanceTo(_wpos) / 12)); s.material.opacity = 0.55 * k * k * fade; });
+        g.position.copy(c.at); u.occ.material.opacity = 1;
+        // it spins at the rate the ordinary flight starts at, so the hand-over is seamless
+        g.quaternion.copy(facing).multiply(REST_Q).multiply(_tq.setFromAxisAngle(_ta.set(0.35, 1, 0.25).normalize(), Math.PI * 48 * Math.pow(1 - S, 3)));   // spinning fast, slowing to rest just as it arrives, in the pose a clicked card starts from
+        g.scale.set(wd, h, 1);
+        u.face.material.opacity = 0; u.tface.material.opacity = 0; u.edge.material.opacity = 0; u.star.material.opacity = 0;
+        const L = u.light.material.uniforms; L.uS.value.set(wd, h); L.uTime.value = t; L.uI.value = Math.min(1.3, I0); L.uGain.value = 1 + 2.2 * Math.min(1.6, I0); L.uFill.value = 0.4 + 0.6 * Math.min(1.5, I0); ghostsTo(g, L, t, 1);
+        trailTo(c.at, 1, pt, t, h, I0 * 0.6, cornersOf(g), Math.max(0, Math.min(1, (2.69 * (1 - S) * (1 - S) - 0.15) / 0.5)));   // a soft wake of light under the copies gives the trail its body
+        u.aura.quaternion.copy(facing); setAura(u, g, Math.min(1.3, I0) * (0.6 + 1.2 * Math.min(1.3, I0)), 0.16);   // capped: past this the glow's own window shows as a square
+        u.vis = 1; return;
       }
-      g.position.copy(c.at);
+      const T = Math.min(1, intro.t);
+      // shrink into a small square glow where it is, travel to the middle, widen to the video's shape, then fade into the title slide
+      const s1 = sm(T / 0.18), a = intro.chained ? 1 - Math.pow(1 - sm((T - 0.06) / 0.42), 4) : ease(sm((T - 0.12) / 0.43)), w = ease(sm((T - 0.55) / 0.2));
+      c.at.copy(intro.from).lerp(pt.pos, a); g.position.copy(c.at);
+      if (intro.chained) u.occ.material.opacity = 1 - sm((T - 0.4) / 0.1);   // no new trail on the flick; what is left of the first one keeps dying away
       // it tumbles on the way, a turn and a half around a tilted axis, and settles flat just as it starts to widen
-      const spin = intro.first ? (1 - ease(sm(T / 0.68))) * Math.PI * 7 : (1 - ease(sm(T / 0.58))) * Math.PI * 3, wob = intro.first ? Math.sin(T * 7) * 0.9 * (1 - sm(T / 0.68)) : Math.sin(T * 9) * 0.25 * (1 - sm(T / 0.58));
-      g.quaternion.copy(facing).multiply(_tq.setFromAxisAngle(_ta.set(0.35 + wob, 1, 0.25).normalize(), spin));
-      const h0 = Math.max(0.02, intro.fromScale), hs = pt.scale * 0.12, hm = pt.scale * 0.21, ar = 1 - (7 / 16) * s1;
+      const spin = intro.chained ? Math.pow(1 - Math.min(1, T / 0.55), 3) * Math.PI * 12 : (1 - ease(sm(T / 0.58))) * Math.PI * 2, wob = Math.sin(T * 9) * 0.25 * (1 - sm(T / 0.58));
+      g.quaternion.copy(facing); if (intro.chained) g.quaternion.multiply(_rq.copy(REST_Q).slerp(_iq, ease(sm(T / 0.55))));   // the intro's lean unwinds as it flies in
+      g.quaternion.multiply(_tq.setFromAxisAngle(_ta.set(0.35 + wob, 1, 0.25).normalize(), spin));
+      const h0 = Math.max(0.02, intro.fromScale), hs = pt.scale * 0.12, hm = pt.scale * 0.21, ar = intro.square ? 9 / 16 : 1 - (7 / 16) * s1;
       const hT = h0 + (hs - h0) * s1 + (hm - hs) * a, hF = hT + (pt.scale - hm) * w, wF = hT * ar + (pt.scale - hm * ar) * w;
       g.scale.set(wF, hF, 1);
-      u.face.material.opacity = intro.fromFace * (1 - s1); u.tface.material.opacity = sm((T - (intro.first ? 0.74 : 0.75)) / 0.05);
+      u.face.material.opacity = intro.fromFace * (1 - s1); u.tface.material.opacity = sm((T - 0.75) / 0.05);
       u.edge.material.opacity = intro.fromEdge * (1 - s1);   // the flat rim gives way to the light
       // once it has its shape it flares to full brightness; the title slide comes in under the glare, and the glare fades off it
-      const Tw = intro.first ? 0.74 : 0.75, glare = sm((T - Tw + 0.08) / 0.1), gone = sm((T - Tw - 0.06) / (0.94 - Tw)), keep = 1 - gone;
-      const L = u.light.material.uniforms; L.uS.value.set(wF, hF); L.uTime.value = t; L.uI.value = sm(T / 0.12) * (1 - 0.55 * gone);
+      const Tw = 0.75, glare = sm((T - Tw + 0.08) / 0.1), gone = sm((T - Tw - 0.06) / (0.94 - Tw)), keep = 1 - gone, I0 = intro.chained ? REST_GLOW + (1 - REST_GLOW) * sm(T / 0.1) : sm(T / 0.12);
+      const L = u.light.material.uniforms; L.uS.value.set(wF, hF); L.uTime.value = t; L.uI.value = I0 * (1 - 0.55 * gone);
       L.uGain.value = 1 + 3.2 * keep + (intro.first ? 2.4 : 1) * Math.exp(-Math.pow((T - 0.64) / 0.06, 2)); L.uFill.value = keep * (1 + 7 * glare * keep);
-      // the light around it faces the viewer and keeps the pane's full size while it turns; it shrinks to a thin border as the title appears
-      u.aura.quaternion.copy(facing); setAura(u, g, sm(T / 0.12) * keep * (1.7 + 2.5 * glare * keep), 0.16);
+      if (intro.chained) { ghostsTo(T < 0.55 ? g : null, L, t, 1 - sm((T - 0.4) / 0.15));
+        if (T < 0.5) trailTo(c.at, 1, pt, t, hF, I0 * 0.55 * (1 - sm((T - 0.32) / 0.18)), cornersOf(g), Math.max(0, Math.min(1, 1 - T / 0.3))); else trailTo(null, 1, pt, t); }   // the copies follow it through the flick and are gone before it widens
+      u.aura.quaternion.copy(facing); setAura(u, g, I0 * keep * (1.7 + 2.5 * glare * keep), 0.16);
       u.star.position.copy(c.at); u.star.scale.setScalar(intro.fromStarS * (1 + 1.5 * sm(T / 0.15))); u.star.material.opacity = intro.fromStar * (1 - sm(T / 0.2));
       u.vis = 1; return;
     }
@@ -532,7 +632,8 @@ else {
 window.__mc = { dbg() { return near.map((c) => ({ n: c.name, b: +c.card.userData.bloom.toFixed(2), v: +c.card.userData.vis.toFixed(2), d: +c.at.distanceTo(sideTarget(near.indexOf(c))).toFixed(2) })).concat([{ introDone, cur: cur && cur.name }]); }, nearPos() { const fr = film.getBoundingClientRect(); return near.map((c) => { const q = c.card.getWorldPosition(new THREE.Vector3()).project(camera); return { name: c.name, x: ((q.x + 1) / 2) * fr.width + fr.left, y: ((1 - q.y) / 2) * fr.height + fr.top }; }); }, get hover() { return hover && hover.name; }, get cur() { return cur && cur.name; }, get intro() { return intro.on; } };
 if (!phone) requestAnimationFrame(frame);
 // "Watch the video" lands with the player in the middle of the screen
-document.querySelector('a.down[href="#film"]')?.addEventListener('click', (e) => {
-  const r = $('player').getBoundingClientRect(); if (!r.height) return; e.preventDefault();
-  window.scrollTo({ top: window.scrollY + r.top + r.height / 2 - window.innerHeight / 2, behavior: reduce ? 'auto' : 'smooth' });
-});
+// (also when the page is opened at #film: the browser's own jump puts the section's top edge at the top, which sits too high)
+function centerPlayer(smooth) { const r = $('player').getBoundingClientRect(); if (!r.height) return false; window.scrollTo({ top: window.scrollY + r.top + r.height / 2 - window.innerHeight / 2, behavior: smooth && !reduce ? 'smooth' : 'instant' }); return true; }
+document.querySelector('a.down[href="#film"]')?.addEventListener('click', (e) => { if (centerPlayer(true)) { e.preventDefault(); history.replaceState(null, '', '#film'); } });
+if (OPEN_AT) { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; centerPlayer(false); document.fonts.ready.then(() => centerPlayer(false)); [150, 500, 1200].forEach((ms) => setTimeout(() => centerPlayer(false), ms)); }
+window.addEventListener('hashchange', () => { if (location.hash === '#film') centerPlayer(true); });
