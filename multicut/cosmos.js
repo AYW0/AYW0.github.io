@@ -492,6 +492,8 @@ function frame() {
   }
   const facing = world.quaternion.clone().invert().multiply(camera.quaternion);
   const k1 = (r) => 1 - Math.exp(-dt * r);   // frame-rate independent easing toward a target
+  // while one of the lights under the player is pointed at, the others hold still and dim
+  world.userData.dimN = (world.userData.dimN || 0) + ((hover && near.indexOf(hover) >= 0 ? 1 : 0) - (world.userData.dimN || 0)) * k1(7); const dimN = world.userData.dimN;
   cells.forEach((c) => {
     const g = c.card, u = g.userData, k = near.indexOf(c), fly = intro.on && intro.card === c;
     u.glow += ((c === hover && !fly ? 1 : 0) - u.glow) * k1(5.5);
@@ -583,11 +585,11 @@ function frame() {
     g.position.copy(c.at); g.position.y += Math.sin(t * 1.1 + u.phase * 2) * worldPerPx(SIDE_DIST) * 7 * u.bloom;
     g.scale.set(Math.max(0.001, wN), Math.max(0.001, hN), 1); g.quaternion.copy(facing).multiply(_tq.setFromAxisAngle(_ta.set(0, 1, 0), u.rev)).multiply(REST_Q);
     u.face.material.opacity = 0; u.tface.material.opacity = 0; u.edge.material.opacity = 0;
-    { const IN = u.vis * u.bloom * (out ? u.app : 1) * REST_GLOW * (1.9 + 1.5 * Math.pow(0.5 + 0.5 * Math.sin(t * 1.5 + u.phase * 3), 3) + 2.2 * u.glow), L = u.light.material.uniforms;
-      L.uS.value.set(Math.max(1e-3, wN), Math.max(1e-3, hN)); L.uTime.value = t; L.uI.value = Math.min(1.3, IN);   // never a zero size: the light's shader divides by it L.uGain.value = 1 + 2.2 * Math.min(1.6, IN); L.uFill.value = IN > 0.001 ? 0.4 + 0.6 * Math.min(1.5, IN) : 0;
-      u.aura.quaternion.copy(facing); setAura(u, g, Math.min(1.3, IN) * (0.6 + 1.2 * Math.min(1.3, IN)), 0.16); }
-    { const pz = Math.pow(0.5 + 0.5 * Math.sin(t * 1.5 + u.phase * 3), 3), fx = Math.min(1, pz * pz * 1.15 + u.glow) * u.bloom * u.vis * (out ? u.app : 1);
-      u.star.position.copy(g.position); u.star.scale.setScalar((0.6 + 0.6 * u.bloom) * (1 - u.bloom) + u.bloom * worldPerPx(SIDE_DIST) * (70 + 90 * fx)); u.star.material.opacity = 0.9 * u.vis * (1 - u.bloom) * (0.7 + 0.3 * Math.sin(t * 1.1 + u.phase * 3)) + fx; }
+    { const IN = u.vis * u.bloom * (out ? u.app : 1) * REST_GLOW * ((1.9 + 0.5 * (1 - dimN) * Math.pow(0.5 + 0.5 * Math.sin(t * 1.5 + u.phase * 3), 3)) * (1 - 0.45 * dimN * (1 - Math.min(1, u.glow))) + 2.2 * u.glow), L = u.light.material.uniforms;
+      L.uS.value.set(Math.max(1e-3, wN), Math.max(1e-3, hN)); L.uTime.value = t; L.uI.value = Math.min(1.3, IN); L.uGain.value = 1 + (2.2 * Math.min(1.6, IN) + 1.2) * u.glow; L.uFill.value = IN > 0.001 ? (0.4 + 0.6 * Math.min(1.5, IN)) * (1 + 0.45 * u.glow) : 0;
+      u.aura.quaternion.copy(facing); setAura(u, g, Math.min(1.3, IN) * (0.6 + 1.2 * Math.min(1.3, IN)) * (1 + 0.3 * u.glow), 0.16); }
+    { const pz = Math.pow(0.5 + 0.5 * Math.sin(t * 1.5 + u.phase * 3), 3), fx = Math.min(1, pz * pz * 0.35 * (1 - dimN) + u.glow) * u.bloom * u.vis * (out ? u.app : 1);
+      u.star.position.copy(g.position); u.star.scale.setScalar((0.6 + 0.6 * u.bloom) * (1 - u.bloom) + u.bloom * worldPerPx(SIDE_DIST) * (70 + 90 * fx + 55 * u.glow)); u.star.material.opacity = 0.9 * u.vis * (1 - u.bloom) * (0.7 + 0.3 * Math.sin(t * 1.1 + u.phase * 3)) + fx; }
   });
   if (intro.on && intro.t >= 1 && !intro.spiral) {
     intro.on = false; const c = intro.card;
@@ -620,7 +622,7 @@ function placeLabels() {
   const fr = film.getBoundingClientRect(), wr = $('stagewrap').getBoundingClientRect();
   cells.forEach((c, i) => {
     const u = c.card.userData, d = labs[i], o = c === cur ? 0 : Math.max(0, (u.bloom * (u.app || 0) - 0.6) / 0.4);
-    d.style.opacity = o.toFixed(2); if (o <= 0) return;
+    d.style.opacity = (o * (c === hover ? 1 : 1 - 0.4 * (world.userData.dimN || 0))).toFixed(2); if (o <= 0) return;
     const p = sideTarget(near.indexOf(c) < 0 ? 0 : near.indexOf(c)).applyMatrix4(world.matrixWorld).project(camera);   // under its place in the row, steady while the light bobs and turns
     const half = d.offsetWidth / 2 + 12, px = Math.max(fr.left + half, Math.min(fr.right - half, ((p.x + 1) / 2) * fr.width + fr.left));   // kept on screen
     d.style.left = (px - wr.left) + 'px'; d.style.top = (((1 - p.y) / 2) * fr.height + fr.top - wr.top + 34) + 'px';

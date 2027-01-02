@@ -75,7 +75,7 @@
     /* the other opening (?space): no title screen; the title lies over the space, and the piece waits beside Watch */
     html.pre3d .film .stagewrap { visibility: hidden; }
     .cover { display: none; }
-    html.ov .film { margin-top: 0; padding-top: max(74px, calc(50vh - 64px - min(1000px, 100vw - 44px, (100vh - 270px) * 16 / 9) * 0.28125)); } html.ov .film::before { height: 150px; }   /* the title screen is still above; the page opens here, on the space */
+    html.ov .film { margin-top: 0; padding-top: max(74px, calc(50vh - 64px - min(1000px, 100vw - 44px, (100vh - 270px) * 16 / 9) * 0.28125)); } html.ov .film::before { height: 150px; } html.ov .film::after { height: 230px; }   /* the title screen is still above; the page opens here, on the space */
     html.ov .cover { display: flex; position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 100vh; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: "Roboto", system-ui, sans-serif; pointer-events: none; transition: opacity 0.7s ease; }
     html.ov .cover.gone { opacity: 0; visibility: hidden; transition: opacity 0.7s ease, visibility 0s 0.7s; }
     .cover h1 { margin: 0; font-size: clamp(56px, 7.2vw, 104px); font-weight: 900; color: #f5f4fb; line-height: 1; letter-spacing: -0.02em; text-shadow: 0 0 60px rgba(124,92,240,0.35); } .cover h1 i { font-style: normal; color: var(--violet); }
@@ -120,7 +120,7 @@
     .plab { position: absolute; z-index: 4; transform: translateX(-50%); pointer-events: none; white-space: nowrap; display: flex; flex-direction: column; align-items: center; gap: 5px; font: 700 15px/1 var(--display); color: var(--ink); letter-spacing: -0.005em; text-shadow: 0 1px 12px rgba(0,0,0,0.95); opacity: 0; }
     .plab em { order: -1; font: 600 10.5px/1 var(--body); font-style: normal; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); }
     .plab i { display: none; }
-    .plab { transition: color 0.4s; } .plab.hov { color: #fff; } .plab.now { left: 50%; bottom: calc(100% + 22px); flex-direction: row; align-items: baseline; gap: 0.32em; font: 500 26px/1.2 var(--display); letter-spacing: -0.015em; color: rgba(255,255,255,0.72); transition: opacity 0.35s; }
+    .plab { transition: color 0.3s, text-shadow 0.3s, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); } .plab em { transition: text-shadow 0.3s; } .plab.hov { color: #fff; transform: translateX(-50%) scale(1.07); text-shadow: 0 0 16px color-mix(in srgb, var(--c) 70%, transparent), 0 1px 12px rgba(0,0,0,0.95); } .plab.hov em { text-shadow: 0 0 12px var(--c); } .plab.now { left: 50%; bottom: calc(100% + 22px); flex-direction: row; align-items: baseline; gap: 0.32em; font: 500 26px/1.2 var(--display); letter-spacing: -0.015em; color: rgba(255,255,255,0.72); transition: opacity 0.35s; }
     .plab.now b { font-weight: 750; color: #fff; padding: 0 0.12em 3px; border-bottom: 1.5px solid rgba(255,255,255,0.35); } .plab.now b.f { color: var(--c); border-bottom-color: color-mix(in srgb, var(--c) 60%, transparent); }
     .orbtip { position: absolute; z-index: 5; pointer-events: none; transform: translate(-50%, calc(-100% - 18px)); padding: 9px 13px; border-radius: 12px; background: rgba(10,9,18,0.9); border: 1px solid var(--edge); backdrop-filter: blur(10px); white-space: nowrap; opacity: 0; transition: opacity 0.15s; }
     .orbtip.on { opacity: 1; } .orbtip b { display: block; font-family: var(--display); font-size: 15px; } .orbtip span { font-size: 12px; color: var(--muted); } .orbtip em { font-style: normal; color: var(--c); }
@@ -302,6 +302,6 @@
   </section>
 </main>
 <script>(function(){var s=document.getElementById("ttlstage");function f(){var w=innerWidth,hh=innerHeight,n=w<760;s.classList.toggle("narrow",n);s.style.setProperty("--s",(n?w/560:Math.min(w/960,hh/540)).toFixed(4));}f();addEventListener("resize",f);})();</script>
-<script type="module" src="cosmos.js?v=129"></script>
+<script type="module" src="cosmos.js?v=134"></script>
 </body>
 </html>
